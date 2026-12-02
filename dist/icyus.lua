@@ -187,4 +187,349 @@ icyus.motion = {
   ["spring_default"] = 0.42,
   ["spring_slow"] = 0.62,
 }
+
+-- The recipe: every role is a tone of a palette; the palettes come from the accent.
+icyus.tones = {0, 4, 6, 8, 10, 12, 14, 17, 20, 22, 24, 30, 35, 40, 50, 60, 70, 80, 85, 86, 87, 88, 90, 92, 94, 95, 96, 98, 99, 100}
+icyus.chroma_cap = {[0] = 0, [4] = 0.03, [6] = 0.04, [8] = 0.05, [10] = 0.06, [12] = 0.07, [14] = 0.075, [17] = 0.085, [20] = 0.095, [22] = 0.1, [24] = 0.105, [30] = 0.12, [35] = 0.13, [40] = 0.145, [50] = 0.16, [60] = 0.16, [70] = 0.15, [80] = 0.12, [85] = 0.1, [86] = 0.095, [87] = 0.09, [88] = 0.085, [90] = 0.07, [92] = 0.055, [94] = 0.042, [95] = 0.035, [96] = 0.028, [98] = 0.014, [99] = 0.007, [100] = 0}
+icyus.seeds = {
+  ["primary"] = { hue = 0, chroma = 1 },
+  ["secondary"] = { hue = 0, chroma = 0.33, max = 0.05, min = 0 },
+  ["tertiary"] = { hue = 165, chroma = 1.1, max = 0.16, min = 0, turn = true },
+  ["neutral"] = { hue = 0, chroma = 0, max = 0.012, min = 0.012 },
+  ["neutral-variant"] = { hue = 0, chroma = 0, max = 0.028, min = 0.028 },
+  ["error"] = { fixed = { 0.55, 0.19, 27 } },
+  ["success"] = { fixed = { 0.55, 0.13, 152 } },
+}
+icyus.recipe = {}
+icyus.recipe["light"] = {
+  ["surface"] = { "neutral", 98 },
+  ["surface_dim"] = { "neutral", 87 },
+  ["surface_bright"] = { "neutral", 98 },
+  ["surface_container_lowest"] = { "neutral", 100 },
+  ["surface_container_low"] = { "neutral", 96 },
+  ["surface_container"] = { "neutral", 94 },
+  ["surface_container_high"] = { "neutral", 92 },
+  ["surface_container_highest"] = { "neutral", 90 },
+  ["on_surface"] = { "neutral", 10 },
+  ["on_surface_variant"] = { "neutral-variant", 30 },
+  ["outline"] = { "neutral-variant", 50 },
+  ["outline_variant"] = { "neutral-variant", 80 },
+  ["rim"] = { "neutral-variant", 88 },
+  ["primary"] = { "primary", 40 },
+  ["on_primary"] = { "primary", 100 },
+  ["primary_container"] = { "primary", 90 },
+  ["on_primary_container"] = { "primary", 10 },
+  ["secondary"] = { "secondary", 40 },
+  ["on_secondary"] = { "secondary", 100 },
+  ["secondary_container"] = { "secondary", 90 },
+  ["on_secondary_container"] = { "secondary", 10 },
+  ["tertiary"] = { "tertiary", 40 },
+  ["on_tertiary"] = { "tertiary", 100 },
+  ["tertiary_container"] = { "tertiary", 90 },
+  ["on_tertiary_container"] = { "tertiary", 10 },
+  ["signal"] = { "tertiary", 50 },
+  ["error"] = { "error", 40 },
+  ["on_error"] = { "error", 100 },
+  ["error_container"] = { "error", 90 },
+  ["on_error_container"] = { "error", 10 },
+  ["success"] = { "success", 40 },
+  ["on_success"] = { "success", 100 },
+  ["success_container"] = { "success", 90 },
+  ["on_success_container"] = { "success", 10 },
+  ["inverse_surface"] = { "neutral", 20 },
+  ["inverse_on_surface"] = { "neutral", 95 },
+  ["inverse_primary"] = { "primary", 80 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+icyus.recipe["dark"] = {
+  ["surface"] = { "neutral", 6 },
+  ["surface_dim"] = { "neutral", 6 },
+  ["surface_bright"] = { "neutral", 24 },
+  ["surface_container_lowest"] = { "neutral", 4 },
+  ["surface_container_low"] = { "neutral", 10 },
+  ["surface_container"] = { "neutral", 12 },
+  ["surface_container_high"] = { "neutral", 17 },
+  ["surface_container_highest"] = { "neutral", 22 },
+  ["on_surface"] = { "neutral", 92 },
+  ["on_surface_variant"] = { "neutral-variant", 80 },
+  ["outline"] = { "neutral-variant", 60 },
+  ["outline_variant"] = { "neutral-variant", 30 },
+  ["rim"] = { "neutral-variant", 20 },
+  ["primary"] = { "primary", 80 },
+  ["on_primary"] = { "primary", 20 },
+  ["primary_container"] = { "primary", 30 },
+  ["on_primary_container"] = { "primary", 90 },
+  ["secondary"] = { "secondary", 80 },
+  ["on_secondary"] = { "secondary", 20 },
+  ["secondary_container"] = { "secondary", 30 },
+  ["on_secondary_container"] = { "secondary", 90 },
+  ["tertiary"] = { "tertiary", 80 },
+  ["on_tertiary"] = { "tertiary", 20 },
+  ["tertiary_container"] = { "tertiary", 30 },
+  ["on_tertiary_container"] = { "tertiary", 90 },
+  ["signal"] = { "tertiary", 80 },
+  ["error"] = { "error", 80 },
+  ["on_error"] = { "error", 20 },
+  ["error_container"] = { "error", 30 },
+  ["on_error_container"] = { "error", 90 },
+  ["success"] = { "success", 80 },
+  ["on_success"] = { "success", 20 },
+  ["success_container"] = { "success", 30 },
+  ["on_success_container"] = { "success", 90 },
+  ["inverse_surface"] = { "neutral", 90 },
+  ["inverse_on_surface"] = { "neutral", 20 },
+  ["inverse_primary"] = { "primary", 40 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+icyus.recipe["light-contrast"] = {
+  ["surface"] = { "neutral", 99 },
+  ["surface_dim"] = { "neutral", 85 },
+  ["surface_bright"] = { "neutral", 99 },
+  ["surface_container_lowest"] = { "neutral", 100 },
+  ["surface_container_low"] = { "neutral", 96 },
+  ["surface_container"] = { "neutral", 94 },
+  ["surface_container_high"] = { "neutral", 90 },
+  ["surface_container_highest"] = { "neutral", 86 },
+  ["on_surface"] = { "neutral", 0 },
+  ["on_surface_variant"] = { "neutral-variant", 20 },
+  ["outline"] = { "neutral-variant", 30 },
+  ["outline_variant"] = { "neutral-variant", 50 },
+  ["rim"] = { "neutral-variant", 60 },
+  ["primary"] = { "primary", 30 },
+  ["on_primary"] = { "primary", 100 },
+  ["primary_container"] = { "primary", 30 },
+  ["on_primary_container"] = { "primary", 100 },
+  ["secondary"] = { "secondary", 30 },
+  ["on_secondary"] = { "secondary", 100 },
+  ["secondary_container"] = { "secondary", 30 },
+  ["on_secondary_container"] = { "secondary", 100 },
+  ["tertiary"] = { "tertiary", 30 },
+  ["on_tertiary"] = { "tertiary", 100 },
+  ["tertiary_container"] = { "tertiary", 30 },
+  ["on_tertiary_container"] = { "tertiary", 100 },
+  ["signal"] = { "tertiary", 30 },
+  ["error"] = { "error", 30 },
+  ["on_error"] = { "error", 100 },
+  ["error_container"] = { "error", 30 },
+  ["on_error_container"] = { "error", 100 },
+  ["success"] = { "success", 30 },
+  ["on_success"] = { "success", 100 },
+  ["success_container"] = { "success", 30 },
+  ["on_success_container"] = { "success", 100 },
+  ["inverse_surface"] = { "neutral", 10 },
+  ["inverse_on_surface"] = { "neutral", 100 },
+  ["inverse_primary"] = { "primary", 90 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+icyus.recipe["dark-contrast"] = {
+  ["surface"] = { "neutral", 4 },
+  ["surface_dim"] = { "neutral", 4 },
+  ["surface_bright"] = { "neutral", 24 },
+  ["surface_container_lowest"] = { "neutral", 0 },
+  ["surface_container_low"] = { "neutral", 8 },
+  ["surface_container"] = { "neutral", 10 },
+  ["surface_container_high"] = { "neutral", 14 },
+  ["surface_container_highest"] = { "neutral", 20 },
+  ["on_surface"] = { "neutral", 100 },
+  ["on_surface_variant"] = { "neutral-variant", 92 },
+  ["outline"] = { "neutral-variant", 80 },
+  ["outline_variant"] = { "neutral-variant", 60 },
+  ["rim"] = { "neutral-variant", 50 },
+  ["primary"] = { "primary", 90 },
+  ["on_primary"] = { "primary", 0 },
+  ["primary_container"] = { "primary", 90 },
+  ["on_primary_container"] = { "primary", 0 },
+  ["secondary"] = { "secondary", 90 },
+  ["on_secondary"] = { "secondary", 0 },
+  ["secondary_container"] = { "secondary", 90 },
+  ["on_secondary_container"] = { "secondary", 0 },
+  ["tertiary"] = { "tertiary", 90 },
+  ["on_tertiary"] = { "tertiary", 0 },
+  ["tertiary_container"] = { "tertiary", 90 },
+  ["on_tertiary_container"] = { "tertiary", 0 },
+  ["signal"] = { "tertiary", 90 },
+  ["error"] = { "error", 90 },
+  ["on_error"] = { "error", 0 },
+  ["error_container"] = { "error", 90 },
+  ["on_error_container"] = { "error", 0 },
+  ["success"] = { "success", 90 },
+  ["on_success"] = { "success", 0 },
+  ["success_container"] = { "success", 90 },
+  ["on_success_container"] = { "success", 0 },
+  ["inverse_surface"] = { "neutral", 100 },
+  ["inverse_on_surface"] = { "neutral", 0 },
+  ["inverse_primary"] = { "primary", 30 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+icyus.recipe["dark-black"] = {
+  ["surface"] = { "neutral", 0 },
+  ["surface_dim"] = { "neutral", 0 },
+  ["surface_bright"] = { "neutral", 17 },
+  ["surface_container_lowest"] = { "neutral", 0 },
+  ["surface_container_low"] = { "neutral", 4 },
+  ["surface_container"] = { "neutral", 6 },
+  ["surface_container_high"] = { "neutral", 10 },
+  ["surface_container_highest"] = { "neutral", 14 },
+  ["on_surface"] = { "neutral", 92 },
+  ["on_surface_variant"] = { "neutral-variant", 80 },
+  ["outline"] = { "neutral-variant", 60 },
+  ["outline_variant"] = { "neutral-variant", 30 },
+  ["rim"] = { "neutral-variant", 20 },
+  ["primary"] = { "primary", 80 },
+  ["on_primary"] = { "primary", 20 },
+  ["primary_container"] = { "primary", 30 },
+  ["on_primary_container"] = { "primary", 90 },
+  ["secondary"] = { "secondary", 80 },
+  ["on_secondary"] = { "secondary", 20 },
+  ["secondary_container"] = { "secondary", 30 },
+  ["on_secondary_container"] = { "secondary", 90 },
+  ["tertiary"] = { "tertiary", 80 },
+  ["on_tertiary"] = { "tertiary", 20 },
+  ["tertiary_container"] = { "tertiary", 30 },
+  ["on_tertiary_container"] = { "tertiary", 90 },
+  ["signal"] = { "tertiary", 80 },
+  ["error"] = { "error", 80 },
+  ["on_error"] = { "error", 20 },
+  ["error_container"] = { "error", 30 },
+  ["on_error_container"] = { "error", 90 },
+  ["success"] = { "success", 80 },
+  ["on_success"] = { "success", 20 },
+  ["success_container"] = { "success", 30 },
+  ["on_success_container"] = { "success", 90 },
+  ["inverse_surface"] = { "neutral", 90 },
+  ["inverse_on_surface"] = { "neutral", 20 },
+  ["inverse_primary"] = { "primary", 40 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+icyus.recipe["dark-contrast-black"] = {
+  ["surface"] = { "neutral", 0 },
+  ["surface_dim"] = { "neutral", 0 },
+  ["surface_bright"] = { "neutral", 17 },
+  ["surface_container_lowest"] = { "neutral", 0 },
+  ["surface_container_low"] = { "neutral", 4 },
+  ["surface_container"] = { "neutral", 6 },
+  ["surface_container_high"] = { "neutral", 10 },
+  ["surface_container_highest"] = { "neutral", 14 },
+  ["on_surface"] = { "neutral", 100 },
+  ["on_surface_variant"] = { "neutral-variant", 92 },
+  ["outline"] = { "neutral-variant", 80 },
+  ["outline_variant"] = { "neutral-variant", 60 },
+  ["rim"] = { "neutral-variant", 50 },
+  ["primary"] = { "primary", 90 },
+  ["on_primary"] = { "primary", 0 },
+  ["primary_container"] = { "primary", 90 },
+  ["on_primary_container"] = { "primary", 0 },
+  ["secondary"] = { "secondary", 90 },
+  ["on_secondary"] = { "secondary", 0 },
+  ["secondary_container"] = { "secondary", 90 },
+  ["on_secondary_container"] = { "secondary", 0 },
+  ["tertiary"] = { "tertiary", 90 },
+  ["on_tertiary"] = { "tertiary", 0 },
+  ["tertiary_container"] = { "tertiary", 90 },
+  ["on_tertiary_container"] = { "tertiary", 0 },
+  ["signal"] = { "tertiary", 90 },
+  ["error"] = { "error", 90 },
+  ["on_error"] = { "error", 0 },
+  ["error_container"] = { "error", 90 },
+  ["on_error_container"] = { "error", 0 },
+  ["success"] = { "success", 90 },
+  ["on_success"] = { "success", 0 },
+  ["success_container"] = { "success", 90 },
+  ["on_success_container"] = { "success", 0 },
+  ["inverse_surface"] = { "neutral", 100 },
+  ["inverse_on_surface"] = { "neutral", 0 },
+  ["inverse_primary"] = { "primary", 30 },
+  ["scrim"] = { "neutral", 0 },
+  ["shadow"] = { "neutral", 0 },
+}
+
+local function lightness(t)  -- OKLab lightness of a tone (CIE L*)
+  local y = t > 8 and ((t + 16) / 116) ^ 3 or t / 903.3
+  return y ^ (1 / 3)
+end
+local function gamma(v)
+  if math.abs(v) <= 0.0031308 then return 12.92 * v end
+  local s = v < 0 and -1 or 1
+  return s * (1.055 * math.abs(v) ^ (1 / 2.4) - 0.055)
+end
+local function oklch_rgb(l, c, h)  -- h in degrees; sRGB 0-1, maybe outside
+  local a, b = c * math.cos(math.rad(h)), c * math.sin(math.rad(h))
+  local L = (l + 0.3963377774 * a + 0.2158037573 * b) ^ 3
+  local M = (l - 0.1055613458 * a - 0.0638541728 * b) ^ 3
+  local S = (l - 0.0894841775 * a - 1.2914855480 * b) ^ 3
+  return gamma(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S),
+         gamma(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S),
+         gamma(-0.0041960863 * L - 0.7034186147 * M + 1.7076147010 * S)
+end
+local function fits(r, g, b) local e = 1e-4 return r >= -e and g >= -e and b >= -e and r <= 1 + e and g <= 1 + e and b <= 1 + e end
+local function byte(v) return math.floor(math.max(0, math.min(1, v)) * 255 + 0.5) end
+
+-- A palette's colour at a tone (0 black to 100 white), its chroma lowered until it fits sRGB.
+function icyus.tone(t, c, h)
+  if t <= 0 then return 0x000000ff end
+  if t >= 100 then return 0xffffffff end
+  local l = lightness(t)
+  if not fits(oklch_rgb(l, c, h)) then
+    local lo, hi = 0, c
+    for _ = 1, 24 do
+      local mid = (lo + hi) / 2
+      if fits(oklch_rgb(l, mid, h)) then lo = mid else hi = mid end
+    end
+    c = lo
+  end
+  local r, g, b = oklch_rgb(l, c, h)
+  return (byte(r) << 24) | (byte(g) << 16) | (byte(b) << 8) | 0xff
+end
+
+-- An 0xRRGGBBAA colour's OKLCH: lightness, chroma, hue in degrees.
+function icyus.lch(rgba)
+  local function lin(v) v = v / 255 if v <= 0.04045 then return v / 12.92 end return ((v + 0.055) / 1.055) ^ 2.4 end
+  local function cbrt(x) return x < 0 and -((-x) ^ (1 / 3)) or x ^ (1 / 3) end
+  local R, G, B = lin((rgba >> 24) & 255), lin((rgba >> 16) & 255), lin((rgba >> 8) & 255)
+  local l = cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B)
+  local m = cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B)
+  local s = cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B)
+  local a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+  local b = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+  return 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, math.sqrt(a * a + b * b), math.deg(math.atan(b, a)) % 360
+end
+
+-- Every role for an accent (0xRRGGBBAA) in a mode ("light", "dark", "light-contrast",
+-- "dark-contrast", "dark-black", "dark-contrast-black"). turn: how far round the wheel the
+-- second colour is, in degrees (default 165).
+local cache = {}
+function icyus.roles_for(accent, mode, turn)
+  local key = string.format("%x/%s/%s", accent, mode, tostring(turn))
+  if cache[key] then return cache[key] end
+  local _, ac, ah = icyus.lch(accent)
+  local tones = {}
+  local function colour(palette, t)
+    local id = palette .. t
+    if tones[id] then return tones[id] end
+    local seed = icyus.seeds[palette]
+    local c, h
+    if seed.fixed then
+      c, h = seed.fixed[2], seed.fixed[3]
+    else
+      h = (ah + (seed.turn and turn or seed.hue)) % 360
+      c = ac * seed.chroma
+    end
+    -- as the tokens say: at most its max and what the tone can hold, then at least its min
+    c = math.min(c, seed.max or 1, icyus.chroma_cap[t])
+    if seed.min then c = math.max(c, seed.min) end
+    tones[id] = icyus.tone(t, c, h)
+    return tones[id]
+  end
+  turn = turn or icyus.seeds.tertiary.hue
+  local out = {}
+  for role, ref in pairs(icyus.recipe[mode] or icyus.recipe.light) do out[role] = colour(ref[1], ref[2]) end
+  cache[key] = out
+  return out
+end
+
 return icyus

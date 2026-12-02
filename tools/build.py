@@ -457,8 +457,128 @@ def lua_out(tokens, version):
             key = path.split(".", 1)[1].replace(".", "_")
             lines.append("  [%s] = %g," % (json.dumps(key), token["value"]["value"] / 1000))
     lines.append("}")
+    lines += lua_recipe(tokens)
     lines.append("return icyus")
     return "\n".join(lines) + "\n"
+
+
+def lua_recipe(tokens):
+    """The colour recipe in Lua, so an app can work the roles out from any accent, the same way
+    the CSS does: icyus.roles_for(accent, mode[, turn])."""
+    out = ["", "-- The recipe: every role is a tone of a palette; the palettes come from the accent.",
+           "icyus.tones = {%s}" % ", ".join(map(str, TONES)),
+           "icyus.chroma_cap = {%s}" % ", ".join("[%d] = %g" % (t, CHROMA_CAP[t]) for t in TONES),
+           "icyus.seeds = {"]
+    for name, token in seeds().items():
+        derive = token.get("$extensions", {}).get("dev.icyus.derive")
+        if name == "primary":
+            out.append("  [%s] = { hue = 0, chroma = 1 }," % json.dumps(name))
+        elif derive:
+            out.append("  [%s] = { hue = %g, chroma = %g, max = %g, min = %g%s }," % (
+                json.dumps(name), derive.get("hue", 0), derive.get("chroma", 1), derive.get("chromaMax", 1),
+                derive.get("chromaMin", 0), ", turn = true" if name == "tertiary" else ""))
+        else:
+            l, c, h = token["$value"]["components"]
+            out.append("  [%s] = { fixed = { %g, %g, %g } }," % (json.dumps(name), l, c, h))
+    out.append("}")
+    out.append("icyus.recipe = {}")
+    for mode in MODES + BLACK_MODES:
+        out.append("icyus.recipe[%s] = {" % json.dumps(mode))
+        for path, token in tokens.items():
+            if path.startswith("color.role."):
+                ref = ALIAS.match(mode_value(token, mode)).group(1).split(".")
+                out.append("  [%s] = { %s, %s }," % (json.dumps(path[11:].replace("-", "_")), json.dumps(ref[2]), ref[3]))
+        out.append("}")
+    out.append(LUA_FUNCTIONS)
+    return out
+
+
+LUA_FUNCTIONS = r'''
+local function lightness(t)  -- OKLab lightness of a tone (CIE L*)
+  local y = t > 8 and ((t + 16) / 116) ^ 3 or t / 903.3
+  return y ^ (1 / 3)
+end
+local function gamma(v)
+  if math.abs(v) <= 0.0031308 then return 12.92 * v end
+  local s = v < 0 and -1 or 1
+  return s * (1.055 * math.abs(v) ^ (1 / 2.4) - 0.055)
+end
+local function oklch_rgb(l, c, h)  -- h in degrees; sRGB 0-1, maybe outside
+  local a, b = c * math.cos(math.rad(h)), c * math.sin(math.rad(h))
+  local L = (l + 0.3963377774 * a + 0.2158037573 * b) ^ 3
+  local M = (l - 0.1055613458 * a - 0.0638541728 * b) ^ 3
+  local S = (l - 0.0894841775 * a - 1.2914855480 * b) ^ 3
+  return gamma(4.0767416621 * L - 3.3077115913 * M + 0.2309699292 * S),
+         gamma(-1.2684380046 * L + 2.6097574011 * M - 0.3413193965 * S),
+         gamma(-0.0041960863 * L - 0.7034186147 * M + 1.7076147010 * S)
+end
+local function fits(r, g, b) local e = 1e-4 return r >= -e and g >= -e and b >= -e and r <= 1 + e and g <= 1 + e and b <= 1 + e end
+local function byte(v) return math.floor(math.max(0, math.min(1, v)) * 255 + 0.5) end
+
+-- A palette's colour at a tone (0 black to 100 white), its chroma lowered until it fits sRGB.
+function icyus.tone(t, c, h)
+  if t <= 0 then return 0x000000ff end
+  if t >= 100 then return 0xffffffff end
+  local l = lightness(t)
+  if not fits(oklch_rgb(l, c, h)) then
+    local lo, hi = 0, c
+    for _ = 1, 24 do
+      local mid = (lo + hi) / 2
+      if fits(oklch_rgb(l, mid, h)) then lo = mid else hi = mid end
+    end
+    c = lo
+  end
+  local r, g, b = oklch_rgb(l, c, h)
+  return (byte(r) << 24) | (byte(g) << 16) | (byte(b) << 8) | 0xff
+end
+
+-- An 0xRRGGBBAA colour's OKLCH: lightness, chroma, hue in degrees.
+function icyus.lch(rgba)
+  local function lin(v) v = v / 255 if v <= 0.04045 then return v / 12.92 end return ((v + 0.055) / 1.055) ^ 2.4 end
+  local function cbrt(x) return x < 0 and -((-x) ^ (1 / 3)) or x ^ (1 / 3) end
+  local R, G, B = lin((rgba >> 24) & 255), lin((rgba >> 16) & 255), lin((rgba >> 8) & 255)
+  local l = cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B)
+  local m = cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B)
+  local s = cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B)
+  local a = 1.9779984951 * l - 2.4285922050 * m + 0.4505937099 * s
+  local b = 0.0259040371 * l + 0.7827717662 * m - 0.8086757660 * s
+  return 0.2104542553 * l + 0.7936177850 * m - 0.0040720468 * s, math.sqrt(a * a + b * b), math.deg(math.atan(b, a)) % 360
+end
+
+-- Every role for an accent (0xRRGGBBAA) in a mode ("light", "dark", "light-contrast",
+-- "dark-contrast", "dark-black", "dark-contrast-black"). turn: how far round the wheel the
+-- second colour is, in degrees (default 165).
+local cache = {}
+function icyus.roles_for(accent, mode, turn)
+  local key = string.format("%x/%s/%s", accent, mode, tostring(turn))
+  if cache[key] then return cache[key] end
+  local _, ac, ah = icyus.lch(accent)
+  local tones = {}
+  local function colour(palette, t)
+    local id = palette .. t
+    if tones[id] then return tones[id] end
+    local seed = icyus.seeds[palette]
+    local c, h
+    if seed.fixed then
+      c, h = seed.fixed[2], seed.fixed[3]
+    else
+      h = (ah + (seed.turn and turn or seed.hue)) % 360
+      c = ac * seed.chroma
+    end
+    -- as the tokens say: at most its max and what the tone can hold, then at least its min
+    c = math.min(c, seed.max or 1, icyus.chroma_cap[t])
+    if seed.min then c = math.max(c, seed.min) end
+    tones[id] = icyus.tone(t, c, h)
+    return tones[id]
+  end
+  turn = turn or icyus.seeds.tertiary.hue
+  local out = {}
+  for role, ref in pairs(icyus.recipe[mode] or icyus.recipe.light) do out[role] = colour(ref[1], ref[2]) end
+  cache[key] = out
+  return out
+end
+'''
+
 
 
 # Text on its ground must reach 4.5:1 (7:1 in the high-contrast modes); things that must be
