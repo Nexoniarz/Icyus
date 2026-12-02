@@ -17,7 +17,7 @@
   position: relative; isolation: isolate;
   display: flex; align-items: center; gap: var(--nv-space-3);
   min-block-size: var(--ic-row); box-sizing: border-box; padding: 0 var(--nv-space-4); overflow: hidden;
-  border: 0; border-radius: var(--ic-shape-full); background: none;
+  border: 0; border-radius: calc(var(--ic-row) / 2); background: none;
   color: var(--ic-color-on-surface-variant); text-decoration: none;
   font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); text-align: start; cursor: pointer;
   transition: border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),

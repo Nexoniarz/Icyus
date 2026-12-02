@@ -28,8 +28,8 @@
   </nav>
   <main class="site-main">
     <header class="site-top">
-<button class="nv-button nv-button--tonal nv-button--sm site-settings-button" type="button" popovertarget="site-settings">Look</button>
-<div id="site-settings" class="nv-menu site-settings" popover>
+<button class="nv-button nv-button--tonal nv-button--sm nv-menu-trigger site-settings-button" type="button" popovertarget="site-settings" style="--nv-anchor: --site-look">Look</button>
+<div id="site-settings" class="nv-menu site-settings" popover style="--nv-anchor: --site-look">
   <p class="ic-label-sm">Accent colour</p>
   <div class="site-accents">
     <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="nv-visually-hidden">Default</span></button>
@@ -128,7 +128,7 @@ Icyus keep working; they just look and move the new way.</p>
   <button class="nv-button nv-menu-trigger" type="button" popovertarget="site-menu" style="--nv-anchor: --site-menu">Open a menu</button>
   <div id="site-menu" class="nv-menu" popover style="--nv-anchor: --site-menu">
     <p class="nv-menu__label">File</p>
-    <button class="nv-menu__item" type="button" aria-current="true">New window</button>
+    <button class="nv-menu__item" type="button">New window</button>
     <button class="nv-menu__item" type="button">Open…</button>
     <button class="nv-menu__item" type="button">Save as…</button>
     <hr class="nv-divider">

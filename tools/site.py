@@ -107,8 +107,8 @@ def settings_panel():
     swatches = "".join('<button class="site-accent" type="button" data-seed="%s" style="--c:%s" title="%s"><span class="nv-visually-hidden">%s</span></button>'
                        % (c, c, e(n), e(n)) for n, c in ACCENTS)
     return """
-<button class="nv-button nv-button--tonal nv-button--sm site-settings-button" type="button" popovertarget="site-settings">Look</button>
-<div id="site-settings" class="nv-menu site-settings" popover>
+<button class="nv-button nv-button--tonal nv-button--sm nv-menu-trigger site-settings-button" type="button" popovertarget="site-settings" style="--nv-anchor: --site-look">Look</button>
+<div id="site-settings" class="nv-menu site-settings" popover style="--nv-anchor: --site-look">
   <p class="ic-label-sm">Accent colour</p>
   <div class="site-accents">
     <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="nv-visually-hidden">Default</span></button>
@@ -425,7 +425,7 @@ Icyus keep working; they just look and move the new way.</p>
   <button class="nv-button nv-menu-trigger" type="button" popovertarget="site-menu" style="--nv-anchor: --site-menu">Open a menu</button>
   <div id="site-menu" class="nv-menu" popover style="--nv-anchor: --site-menu">
     <p class="nv-menu__label">File</p>
-    <button class="nv-menu__item" type="button" aria-current="true">New window</button>
+    <button class="nv-menu__item" type="button">New window</button>
     <button class="nv-menu__item" type="button">Open…</button>
     <button class="nv-menu__item" type="button">Save as…</button>
     <hr class="nv-divider">
@@ -597,7 +597,12 @@ SITE_CSS = """
 .site-changelog { white-space: pre-wrap; font: var(--ic-type-body-md); padding: var(--ic-space-4); border-radius: var(--ic-shape-lg); background: var(--ic-color-surface-container-low); }
 @media (max-width: 760px) {
   .site { grid-template-columns: 1fr; }
-  .site-nav { position: static; inline-size: auto; block-size: auto; }
+  /* on a phone the pages are one scrolling row at the top */
+  .site-nav { position: static; inline-size: auto; block-size: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: var(--ic-space-2); }
+  .site-nav .nv-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
+  .site-nav .nv-nav__list { flex-direction: row; }
+  .site-nav .nv-nav__item { white-space: nowrap; }
+  .site-nav .site-version, .site-nav .nv-nav__spacer { display: none; }
   .site-type-row { grid-template-columns: 1fr; }
 }
 """

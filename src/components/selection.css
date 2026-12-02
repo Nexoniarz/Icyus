@@ -34,7 +34,6 @@
               border-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
 .nv-checkbox { border-radius: var(--ic-shape-xs); }
-.nv-checkbox:active { border-radius: 50%; }
 .nv-checkbox:checked, .nv-checkbox:indeterminate { background: var(--ic-color-primary); border-color: var(--ic-color-primary); }
 .nv-checkbox:checked::after {
   content: ""; position: absolute; inset: 1px 4px 4px; border: solid var(--ic-color-on-primary);

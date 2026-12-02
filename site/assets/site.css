@@ -69,6 +69,11 @@
 .site-changelog { white-space: pre-wrap; font: var(--ic-type-body-md); padding: var(--ic-space-4); border-radius: var(--ic-shape-lg); background: var(--ic-color-surface-container-low); }
 @media (max-width: 760px) {
   .site { grid-template-columns: 1fr; }
-  .site-nav { position: static; inline-size: auto; block-size: auto; }
+  /* on a phone the pages are one scrolling row at the top */
+  .site-nav { position: static; inline-size: auto; block-size: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: var(--ic-space-2); }
+  .site-nav .nv-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
+  .site-nav .nv-nav__list { flex-direction: row; }
+  .site-nav .nv-nav__item { white-space: nowrap; }
+  .site-nav .site-version, .site-nav .nv-nav__spacer { display: none; }
   .site-type-row { grid-template-columns: 1fr; }
 }

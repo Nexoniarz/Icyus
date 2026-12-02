@@ -19,7 +19,10 @@
 }
 .nv-card__header { padding: var(--nv-space-5) var(--nv-space-6) 0; }
 .nv-card__title { margin: 0; font: var(--ic-type-title-lg); letter-spacing: var(--ic-type-title-lg-tracking); font-stretch: var(--ic-type-title-lg-width); }
-.nv-card__subtitle { margin: var(--nv-space-1) 0 0; color: var(--ic-color-on-surface-variant); font: var(--ic-type-body-md); }
+/* the subtitle is the card's own text colour, a little faded: readable on any card, chosen ones included */
+.nv-card__subtitle { margin: var(--nv-space-1) 0 0; color: color-mix(in srgb, currentColor 78%, transparent); font: var(--ic-type-body-md); }
+:root[data-contrast="high"] .nv-card__subtitle { color: inherit; }
+@media (prefers-contrast: more) { :root:not([data-contrast="standard"]) .nv-card__subtitle { color: inherit; } }
 .nv-card__body { padding: var(--nv-space-4) var(--nv-space-6) var(--nv-space-6); }
 .nv-card__footer { display: flex; justify-content: flex-end; gap: var(--nv-space-2); padding: 0 var(--nv-space-6) var(--nv-space-5); }
 .nv-card--elevated { background: var(--ic-color-surface-container-low); box-shadow: var(--ic-elevation-1); }

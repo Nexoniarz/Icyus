@@ -13,7 +13,9 @@
   min-block-size: var(--ic-control-md);
   padding: 0 var(--nv-space-6);
   border: 1px solid var(--ic-color-outline-variant);
-  border-radius: var(--ic-shape-full);
+  --_h: var(--ic-control-md);
+  --_pill: calc(var(--_h) / 2); /* half the height: a real pill, not 999px, so presses animate smoothly */
+  border-radius: var(--_pill);
   background: var(--_bg);
   color: var(--_fg);
   font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking);
@@ -56,14 +58,14 @@
   --_bg: var(--ic-color-primary-container); --_fg: var(--ic-color-on-primary-container); border-color: transparent;
 }
 .nv-button--float { box-shadow: var(--ic-elevation-3); }
-.nv-button--sm { min-block-size: var(--ic-control-sm); padding-inline: var(--nv-space-4); font: var(--ic-type-label-md); }
-.nv-button--lg { min-block-size: var(--ic-control-lg); padding-inline: var(--nv-space-8); font: var(--ic-type-title-md); }
+.nv-button--sm { --_h: var(--ic-control-sm); min-block-size: var(--_h); padding-inline: var(--nv-space-4); font: var(--ic-type-label-md); }
+.nv-button--lg { --_h: var(--ic-control-lg); min-block-size: var(--_h); padding-inline: var(--nv-space-8); font: var(--ic-type-title-md); }
 .nv-button--icon {
   --_fg: var(--ic-color-on-surface-variant);
   inline-size: var(--ic-control-md); padding: 0; border-color: transparent;
 }
 .nv-button--icon.nv-button--sm { inline-size: var(--ic-control-sm); }
-.nv-button--pill { border-radius: var(--ic-shape-full); }
+.nv-button--pill { border-radius: var(--_pill); }
 .nv-button--block { display: flex; inline-size: 100%; }
 .nv-button__icon { inline-size: 18px; block-size: 18px; flex: none; }
 .nv-button--icon .nv-button__icon { inline-size: 24px; block-size: 24px; }
@@ -75,9 +77,9 @@
   --_bg: var(--ic-color-surface-container-highest); --_fg: var(--ic-color-on-surface-variant);
   border-color: transparent; border-radius: var(--ic-shape-sm); padding-inline: var(--nv-space-4);
 }
-.nv-button-group > .nv-button:first-child { border-start-start-radius: var(--ic-shape-full); border-end-start-radius: var(--ic-shape-full); }
-.nv-button-group > .nv-button:last-child { border-start-end-radius: var(--ic-shape-full); border-end-end-radius: var(--ic-shape-full); }
+.nv-button-group > .nv-button:first-child { border-start-start-radius: var(--_pill); border-end-start-radius: var(--_pill); }
+.nv-button-group > .nv-button:last-child { border-start-end-radius: var(--_pill); border-end-end-radius: var(--_pill); }
 .nv-button-group > .nv-button[aria-pressed="true"] {
   --_bg: var(--ic-color-primary); --_fg: var(--ic-color-on-primary);
-  border-radius: var(--ic-shape-full); border-start-end-radius: var(--ic-shape-drift);
+  border-radius: var(--_pill); border-start-end-radius: var(--ic-shape-drift);
 }
