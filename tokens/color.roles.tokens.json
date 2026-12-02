@@ -1,0 +1,453 @@
+{
+  "$description": "What each colour is for. Each one has a value for light mode, dark mode, and high-contrast light and dark (in $extensions). In your own work, use these names, not the raw palette tones, so dark mode and the accent keep working.",
+  "color": {
+    "role": {
+      "$type": "color",
+      "surface": {
+        "$value": "{color.palette.neutral.98}",
+        "$description": "The page background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.6}",
+            "light-contrast": "{color.palette.neutral.99}",
+            "dark-contrast": "{color.palette.neutral.4}"
+          }
+        }
+      },
+      "surface-dim": {
+        "$value": "{color.palette.neutral.87}",
+        "$description": "A slightly darker background, for things behind the main content.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.6}",
+            "light-contrast": "{color.palette.neutral.85}",
+            "dark-contrast": "{color.palette.neutral.4}"
+          }
+        }
+      },
+      "surface-bright": {
+        "$value": "{color.palette.neutral.98}",
+        "$description": "A slightly brighter background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.24}",
+            "light-contrast": "{color.palette.neutral.99}",
+            "dark-contrast": "{color.palette.neutral.24}"
+          }
+        }
+      },
+      "surface-container-lowest": {
+        "$value": "{color.palette.neutral.100}",
+        "$description": "The lightest box colour (darkest in dark mode). For areas sunk into the page.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.4}",
+            "light-contrast": "{color.palette.neutral.100}",
+            "dark-contrast": "{color.palette.neutral.0}"
+          }
+        }
+      },
+      "surface-container-low": {
+        "$value": "{color.palette.neutral.96}",
+        "$description": "Cards, side panels, the side bar.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.10}",
+            "light-contrast": "{color.palette.neutral.96}",
+            "dark-contrast": "{color.palette.neutral.8}"
+          }
+        }
+      },
+      "surface-container": {
+        "$value": "{color.palette.neutral.94}",
+        "$description": "Toolbars and menus.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.12}",
+            "light-contrast": "{color.palette.neutral.94}",
+            "dark-contrast": "{color.palette.neutral.10}"
+          }
+        }
+      },
+      "surface-container-high": {
+        "$value": "{color.palette.neutral.92}",
+        "$description": "Dialogs and other panels that float above.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.17}",
+            "light-contrast": "{color.palette.neutral.90}",
+            "dark-contrast": "{color.palette.neutral.14}"
+          }
+        }
+      },
+      "surface-container-highest": {
+        "$value": "{color.palette.neutral.90}",
+        "$description": "Text fields, slider tracks and the most raised boxes.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.22}",
+            "light-contrast": "{color.palette.neutral.86}",
+            "dark-contrast": "{color.palette.neutral.20}"
+          }
+        }
+      },
+      "on-surface": {
+        "$value": "{color.palette.neutral.10}",
+        "$description": "Main text and icons.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.92}",
+            "light-contrast": "{color.palette.neutral.0}",
+            "dark-contrast": "{color.palette.neutral.100}"
+          }
+        }
+      },
+      "on-surface-variant": {
+        "$value": "{color.palette.neutral-variant.30}",
+        "$description": "Less important text and icons: hints, captions.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral-variant.80}",
+            "light-contrast": "{color.palette.neutral-variant.20}",
+            "dark-contrast": "{color.palette.neutral-variant.92}"
+          }
+        }
+      },
+      "outline": {
+        "$value": "{color.palette.neutral-variant.50}",
+        "$description": "Borders you need to see, like around a text field or an outlined button.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral-variant.60}",
+            "light-contrast": "{color.palette.neutral-variant.30}",
+            "dark-contrast": "{color.palette.neutral-variant.80}"
+          }
+        }
+      },
+      "outline-variant": {
+        "$value": "{color.palette.neutral-variant.80}",
+        "$description": "Light borders and divider lines.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral-variant.30}",
+            "light-contrast": "{color.palette.neutral-variant.50}",
+            "dark-contrast": "{color.palette.neutral-variant.60}"
+          }
+        }
+      },
+      "rim": {
+        "$value": "{color.palette.neutral-variant.88}",
+        "$description": "The thin edge around cards and panels, so flat boxes still have a clear shape.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral-variant.20}",
+            "light-contrast": "{color.palette.neutral-variant.60}",
+            "dark-contrast": "{color.palette.neutral-variant.50}"
+          }
+        }
+      },
+      "primary": {
+        "$value": "{color.palette.primary.40}",
+        "$description": "The accent: main buttons, links, things you've chosen.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.primary.80}",
+            "light-contrast": "{color.palette.primary.30}",
+            "dark-contrast": "{color.palette.primary.90}"
+          }
+        }
+      },
+      "on-primary": {
+        "$value": "{color.palette.primary.100}",
+        "$description": "Text and icons on top of the accent colour.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.primary.20}",
+            "light-contrast": "{color.palette.primary.100}",
+            "dark-contrast": "{color.palette.primary.0}"
+          }
+        }
+      },
+      "primary-container": {
+        "$value": "{color.palette.primary.90}",
+        "$description": "A soft accent background: tonal buttons, highlighted things.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.primary.30}",
+            "light-contrast": "{color.palette.primary.30}",
+            "dark-contrast": "{color.palette.primary.90}"
+          }
+        }
+      },
+      "on-primary-container": {
+        "$value": "{color.palette.primary.10}",
+        "$description": "Text and icons on the soft accent background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.primary.90}",
+            "light-contrast": "{color.palette.primary.100}",
+            "dark-contrast": "{color.palette.primary.0}"
+          }
+        }
+      },
+      "secondary": {
+        "$value": "{color.palette.secondary.40}",
+        "$description": "A quieter accent, for less important highlights.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.secondary.80}",
+            "light-contrast": "{color.palette.secondary.30}",
+            "dark-contrast": "{color.palette.secondary.90}"
+          }
+        }
+      },
+      "on-secondary": {
+        "$value": "{color.palette.secondary.100}",
+        "$description": "Text and icons on top of the quieter accent.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.secondary.20}",
+            "light-contrast": "{color.palette.secondary.100}",
+            "dark-contrast": "{color.palette.secondary.0}"
+          }
+        }
+      },
+      "secondary-container": {
+        "$value": "{color.palette.secondary.90}",
+        "$description": "Background of chosen things that shouldn't shout: the current page in navigation, a selected chip.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.secondary.30}",
+            "light-contrast": "{color.palette.secondary.30}",
+            "dark-contrast": "{color.palette.secondary.90}"
+          }
+        }
+      },
+      "on-secondary-container": {
+        "$value": "{color.palette.secondary.10}",
+        "$description": "Text and icons on that background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.secondary.90}",
+            "light-contrast": "{color.palette.secondary.100}",
+            "dark-contrast": "{color.palette.secondary.0}"
+          }
+        }
+      },
+      "tertiary": {
+        "$value": "{color.palette.tertiary.40}",
+        "$description": "The opposite colour to the accent (amber for a blue accent).",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.tertiary.80}",
+            "light-contrast": "{color.palette.tertiary.30}",
+            "dark-contrast": "{color.palette.tertiary.90}"
+          }
+        }
+      },
+      "on-tertiary": {
+        "$value": "{color.palette.tertiary.100}",
+        "$description": "Text and icons on top of the opposite colour.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.tertiary.20}",
+            "light-contrast": "{color.palette.tertiary.100}",
+            "dark-contrast": "{color.palette.tertiary.0}"
+          }
+        }
+      },
+      "tertiary-container": {
+        "$value": "{color.palette.tertiary.90}",
+        "$description": "A soft background in the opposite colour.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.tertiary.30}",
+            "light-contrast": "{color.palette.tertiary.30}",
+            "dark-contrast": "{color.palette.tertiary.90}"
+          }
+        }
+      },
+      "on-tertiary-container": {
+        "$value": "{color.palette.tertiary.10}",
+        "$description": "Text and icons on that soft background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.tertiary.90}",
+            "light-contrast": "{color.palette.tertiary.100}",
+            "dark-contrast": "{color.palette.tertiary.0}"
+          }
+        }
+      },
+      "signal": {
+        "$value": "{color.palette.tertiary.50}",
+        "$description": "Shows 'you are here': the focus ring, the current step, progress. In the opposite colour to the accent, so it always stands out.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.tertiary.80}",
+            "light-contrast": "{color.palette.tertiary.30}",
+            "dark-contrast": "{color.palette.tertiary.90}"
+          }
+        }
+      },
+      "error": {
+        "$value": "{color.palette.error.40}",
+        "$description": "Errors and actions that delete things.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.error.80}",
+            "light-contrast": "{color.palette.error.30}",
+            "dark-contrast": "{color.palette.error.90}"
+          }
+        }
+      },
+      "on-error": {
+        "$value": "{color.palette.error.100}",
+        "$description": "Text and icons on top of the error colour.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.error.20}",
+            "light-contrast": "{color.palette.error.100}",
+            "dark-contrast": "{color.palette.error.0}"
+          }
+        }
+      },
+      "error-container": {
+        "$value": "{color.palette.error.90}",
+        "$description": "A soft red background, for error messages.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.error.30}",
+            "light-contrast": "{color.palette.error.30}",
+            "dark-contrast": "{color.palette.error.90}"
+          }
+        }
+      },
+      "on-error-container": {
+        "$value": "{color.palette.error.10}",
+        "$description": "Text on the soft red background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.error.90}",
+            "light-contrast": "{color.palette.error.100}",
+            "dark-contrast": "{color.palette.error.0}"
+          }
+        }
+      },
+      "success": {
+        "$value": "{color.palette.success.40}",
+        "$description": "Things that worked or are safe.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.success.80}",
+            "light-contrast": "{color.palette.success.30}",
+            "dark-contrast": "{color.palette.success.90}"
+          }
+        }
+      },
+      "on-success": {
+        "$value": "{color.palette.success.100}",
+        "$description": "Text and icons on top of the success colour.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.success.20}",
+            "light-contrast": "{color.palette.success.100}",
+            "dark-contrast": "{color.palette.success.0}"
+          }
+        }
+      },
+      "success-container": {
+        "$value": "{color.palette.success.90}",
+        "$description": "A soft green background, for success messages.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.success.30}",
+            "light-contrast": "{color.palette.success.30}",
+            "dark-contrast": "{color.palette.success.90}"
+          }
+        }
+      },
+      "on-success-container": {
+        "$value": "{color.palette.success.10}",
+        "$description": "Text on the soft green background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.success.90}",
+            "light-contrast": "{color.palette.success.100}",
+            "dark-contrast": "{color.palette.success.0}"
+          }
+        }
+      },
+      "inverse-surface": {
+        "$value": "{color.palette.neutral.20}",
+        "$description": "The opposite of the background (dark in light mode): tooltips, short notices.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.90}",
+            "light-contrast": "{color.palette.neutral.10}",
+            "dark-contrast": "{color.palette.neutral.100}"
+          }
+        }
+      },
+      "inverse-on-surface": {
+        "$value": "{color.palette.neutral.95}",
+        "$description": "Text on the opposite background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.20}",
+            "light-contrast": "{color.palette.neutral.100}",
+            "dark-contrast": "{color.palette.neutral.0}"
+          }
+        }
+      },
+      "inverse-primary": {
+        "$value": "{color.palette.primary.80}",
+        "$description": "The accent, for use on the opposite background.",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.primary.40}",
+            "light-contrast": "{color.palette.primary.90}",
+            "dark-contrast": "{color.palette.primary.30}"
+          }
+        }
+      },
+      "scrim": {
+        "$value": "{color.palette.neutral.0}",
+        "$description": "The dimming behind a dialog (used see-through).",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.0}",
+            "light-contrast": "{color.palette.neutral.0}",
+            "dark-contrast": "{color.palette.neutral.0}"
+          }
+        }
+      },
+      "shadow": {
+        "$value": "{color.palette.neutral.0}",
+        "$description": "Shadow colour (used see-through).",
+        "$extensions": {
+          "dev.icyus.modes": {
+            "dark": "{color.palette.neutral.0}",
+            "light-contrast": "{color.palette.neutral.0}",
+            "dark-contrast": "{color.palette.neutral.0}"
+          }
+        }
+      }
+    },
+    "gradient": {
+      "$type": "gradient",
+      "dawn": {
+        "$value": [
+          {
+            "color": "{color.role.primary}",
+            "position": 0
+          },
+          {
+            "color": "{color.role.signal}",
+            "position": 1
+          }
+        ],
+        "$description": "A fade from the accent to its opposite colour. Use it once per screen at most: a hero area, a progress bar, the line under the current tab."
+      }
+    }
+  }
+}

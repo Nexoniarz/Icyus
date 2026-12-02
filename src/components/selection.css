@@ -1,0 +1,70 @@
+.nv-choice { display: inline-flex; align-items: center; gap: var(--nv-space-3); cursor: pointer; }
+
+/* Switch: a track and a round handle. The handle grows when it's on, and grows more while you
+   press it; it moves with a spring. */
+.nv-switch {
+  appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  inline-size: 52px; block-size: 32px; border-radius: var(--ic-shape-full);
+  background: var(--ic-color-surface-container-highest);
+  box-shadow: inset 0 0 0 2px var(--ic-color-outline);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
+              box-shadow var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-switch::before {
+  content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 16px;
+  inline-size: 16px; block-size: 16px; border-radius: 50%;
+  background: var(--ic-color-outline);
+  translate: -50% -50%;
+  transition: inset-inline-start var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              block-size var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-switch:checked { background: var(--ic-color-primary); box-shadow: none; }
+.nv-switch:checked::before { inset-inline-start: 36px; inline-size: 24px; block-size: 24px; background: var(--ic-color-on-primary); }
+.nv-switch:active::before { inline-size: 28px; block-size: 28px; }
+.nv-switch:hover::before { background: var(--ic-color-on-surface-variant); }
+.nv-switch:checked:hover::before { background: var(--ic-color-primary-container); }
+
+.nv-checkbox, .nv-radio {
+  appearance: none; flex: none; margin: 0; cursor: pointer; position: relative;
+  inline-size: 18px; block-size: 18px;
+  border: 2px solid var(--ic-color-on-surface-variant);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
+              border-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-checkbox { border-radius: var(--ic-shape-xs); }
+.nv-checkbox:active { border-radius: 50%; }
+.nv-checkbox:checked, .nv-checkbox:indeterminate { background: var(--ic-color-primary); border-color: var(--ic-color-primary); }
+.nv-checkbox:checked::after {
+  content: ""; position: absolute; inset: 1px 4px 4px; border: solid var(--ic-color-on-primary);
+  border-width: 0 2px 2px 0; rotate: 45deg;
+}
+.nv-checkbox:indeterminate::after { content: ""; position: absolute; inset: 6px 2px; background: var(--ic-color-on-primary); }
+.nv-radio { border-radius: 50%; }
+.nv-radio::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ic-color-primary); scale: 0;
+  transition: scale var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-radio:checked { border-color: var(--ic-color-primary); }
+.nv-radio:checked::after { scale: 1; }
+.nv-checkbox:hover, .nv-radio:hover { box-shadow: 0 0 0 11px color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
+
+/* slider: a thick active track, a line of a handle with a gap around it */
+.nv-slider {
+  appearance: none; margin: 0; block-size: 44px; background: transparent; cursor: pointer;
+  --_thumb: 4px;
+  --_fill: var(--nv-slider-pos, 50%);
+}
+.nv-slider::-webkit-slider-runnable-track {
+  block-size: 16px; border-radius: var(--ic-shape-full);
+  /* the filled part fades from the accent towards its opposite colour */
+  background: linear-gradient(to right, var(--ic-color-primary) 40%, color-mix(in oklab, var(--ic-color-primary), var(--ic-color-signal) 70%)) 0 0 / var(--_fill) 100% no-repeat,
+              var(--ic-color-secondary-container);
+}
+.nv-slider::-webkit-slider-thumb {
+  appearance: none; inline-size: 4px; block-size: 44px; margin-block-start: -14px; border-radius: 2px;
+  background: var(--ic-color-primary); box-shadow: 0 0 0 6px var(--ic-color-surface-container-low);
+  transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-slider:active::-webkit-slider-thumb { inline-size: 2px; }

@@ -1,0 +1,119 @@
+{
+  "$description": "The starting colours. You pick one colour, the accent, and every other colour is made from it. To change it on a page, set --ic-seed to any colour. The blue here is just the default. Red for errors and green for success don't change with the accent, so they always mean the same thing.",
+  "color": {
+    "seed": {
+      "$type": "color",
+      "primary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.135,
+            259
+          ]
+        },
+        "$description": "The accent. Used for buttons, links and anything you've chosen. Pick any colour; blue is the default."
+      },
+      "secondary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.045,
+            259
+          ]
+        },
+        "$extensions": {
+          "dev.icyus.derive": {
+            "from": "primary",
+            "hue": 0,
+            "chroma": 0.33,
+            "chromaMax": 0.05
+          }
+        },
+        "$description": "A softer, greyer version of the accent. Used for chosen things that shouldn't shout, like the current page in a menu."
+      },
+      "tertiary": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.62,
+            0.15,
+            64
+          ]
+        },
+        "$extensions": {
+          "dev.icyus.derive": {
+            "from": "primary",
+            "hue": 165,
+            "chroma": 1.1,
+            "chromaMax": 0.16
+          }
+        },
+        "$description": "The colour opposite the accent on the colour wheel (a blue accent gets a warm amber). Used only for 'you are here': the focus ring, the current step, progress."
+      },
+      "neutral": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.012,
+            259
+          ]
+        },
+        "$extensions": {
+          "dev.icyus.derive": {
+            "from": "primary",
+            "hue": 0,
+            "chroma": 0,
+            "chromaMax": 0.012,
+            "chromaMin": 0.012
+          }
+        },
+        "$description": "Grey with a tiny hint of the accent. Used for backgrounds and text."
+      },
+      "neutral-variant": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.5,
+            0.028,
+            259
+          ]
+        },
+        "$extensions": {
+          "dev.icyus.derive": {
+            "from": "primary",
+            "hue": 0,
+            "chroma": 0,
+            "chromaMax": 0.028,
+            "chromaMin": 0.028
+          }
+        },
+        "$description": "Grey with a little more of the accent. Used for secondary text, borders and thin edges."
+      },
+      "error": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.55,
+            0.19,
+            27
+          ]
+        },
+        "$description": "Red, for errors and for actions that delete things. Doesn't change with the accent."
+      },
+      "success": {
+        "$value": {
+          "colorSpace": "oklch",
+          "components": [
+            0.55,
+            0.13,
+            152
+          ]
+        },
+        "$description": "Green, for things that worked. Doesn't change with the accent."
+      }
+    }
+  }
+}

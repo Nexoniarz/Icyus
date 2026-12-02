@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Versions · Icyus</title>
+<script>
+(() => {
+  try {
+    const s = JSON.parse(localStorage.getItem("icyus-site") || "{}"), r = document.documentElement;
+    if (s.seed) r.style.setProperty("--ic-seed", s.seed);
+    for (const k of ["theme", "contrast", "motion", "density"]) if (s[k]) r.dataset[k] = s[k];
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/icyus.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/icyus.js" defer></script>
+<script src="assets/motion.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <nav class="nv-nav nv-nav--vertical site-nav" aria-label="Pages">
+    <a class="nv-nav__brand site-brand" href="index.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
+    <ul class="nv-nav__list"><li><a class="nv-nav__item" href="index.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Start</a></li><li><a class="nv-nav__item" href="color.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r="1.3"/><circle cx="14.5" cy="8.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/></svg>Colour</a></li><li><a class="nv-nav__item" href="type.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Type</a></li><li><a class="nv-nav__item" href="shape-motion.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c4 0 4-8 8-8s4 8 8 8"/></svg>Shape and motion</a></li><li><a class="nv-nav__item" href="components.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Components</a></li><li><a class="nv-nav__item" href="tokens.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>Tokens</a></li><li><a class="nv-nav__item" href="versions.html" aria-current="page"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg>Versions</a></li></ul>
+    <span class="nv-nav__spacer"></span>
+    <p class="site-version">Version 2.0.0-alpha.1</p>
+  </nav>
+  <main class="site-main">
+    <header class="site-top">
+<button class="nv-button nv-button--tonal nv-button--sm site-settings-button" type="button" popovertarget="site-settings">Look</button>
+<div id="site-settings" class="nv-menu site-settings" popover>
+  <p class="ic-label-sm">Accent colour</p>
+  <div class="site-accents">
+    <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="nv-visually-hidden">Default</span></button>
+    <button class="site-accent" type="button" data-seed="#3b63b0" style="--c:#3b63b0" title="Polar blue"><span class="nv-visually-hidden">Polar blue</span></button><button class="site-accent" type="button" data-seed="#00796b" style="--c:#00796b" title="Teal"><span class="nv-visually-hidden">Teal</span></button><button class="site-accent" type="button" data-seed="#4e7a2a" style="--c:#4e7a2a" title="Moss"><span class="nv-visually-hidden">Moss</span></button><button class="site-accent" type="button" data-seed="#9a6b00" style="--c:#9a6b00" title="Ochre"><span class="nv-visually-hidden">Ochre</span></button><button class="site-accent" type="button" data-seed="#c2452d" style="--c:#c2452d" title="Coral"><span class="nv-visually-hidden">Coral</span></button><button class="site-accent" type="button" data-seed="#b2386b" style="--c:#b2386b" title="Rose"><span class="nv-visually-hidden">Rose</span></button><button class="site-accent" type="button" data-seed="#6d4fc2" style="--c:#6d4fc2" title="Violet"><span class="nv-visually-hidden">Violet</span></button><button class="site-accent" type="button" data-seed="#56606e" style="--c:#56606e" title="Slate"><span class="nv-visually-hidden">Slate</span></button>
+    <label class="site-accent site-accent--any" title="Any colour"><input id="site-seed" type="color" aria-label="Any colour"></label>
+  </div>
+  <p class="ic-label-sm">Appearance</p>
+  <div class="nv-button-group" role="group" aria-label="Appearance"><button class="nv-button nv-button--sm" type="button" data-set="theme:">System</button><button class="nv-button nv-button--sm" type="button" data-set="theme:light">Light</button><button class="nv-button nv-button--sm" type="button" data-set="theme:dark">Dark</button></div>
+  <p class="ic-label-sm">Contrast</p>
+  <div class="nv-button-group" role="group" aria-label="Contrast"><button class="nv-button nv-button--sm" type="button" data-set="contrast:">System</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:standard">Standard</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:high">High</button></div>
+  <p class="ic-label-sm">Motion</p>
+  <div class="nv-button-group" role="group" aria-label="Motion"><button class="nv-button nv-button--sm" type="button" data-set="motion:">Springy</button><button class="nv-button nv-button--sm" type="button" data-set="motion:productive">Plain</button></div>
+  <p class="ic-label-sm">Size</p>
+  <div class="nv-button-group" role="group" aria-label="Size"><button class="nv-button nv-button--sm" type="button" data-set="density:">Comfortable</button><button class="nv-button nv-button--sm" type="button" data-set="density:compact">Compact</button></div>
+</div></header>
+    
+<h1>Versions</h1>
+<p class="site-lede">Each released version of Icyus keeps a copy of its site, so you can always see how a version looked.
+Version numbers follow <a href="https://semver.org/">semantic versioning</a>: the first number goes up when something
+changes in a way that could break your work.</p>
+<ul class="site-versions" data-ic-arrive><li class="nv-card site-version-card"><div class="nv-card__body"><h3>2.0.0-alpha.1</h3><p>This site, as it is now.</p></div></li></ul>
+<section class="site-section"><h2>What changed</h2><pre class="site-changelog"># Changelog
+
+All notable changes to Icyus. Versions follow semantic versioning: the first number goes up when a
+change could break your work, the second for new things, the third for fixes.
+
+## 2.0.0-alpha.1
+
+The first look at Icyus 2, a new design system that replaces the first Icyus.
+
+- Built on Material 3 Expressive: colour roles, round shapes, springy motion, corners that change when pressed.
+- Any accent colour: set `--ic-seed` and every colour follows, live. Blue is only the default.
+- The colour opposite the accent marks &quot;you are here&quot;: the focus ring, the current step, progress.
+- Chosen things get one sharper corner on the reading side (&quot;drift&quot;).
+- New motion: things grow into place with springs, presses ripple, indicators grow from where you start reading.
+  The first Icyus&#x27;s sliding and gliding is gone.
+- Mona Sans with wide, bold headings.
+- Tokens in the DTCG format, built into CSS, JSON and Lua. The build checks text contrast in four colour modes with 24 accents.
+- Light, dark and high-contrast modes, plain motion, and a compact size.
+- Keeps the first Icyus&#x27;s `nv-` class names, so existing pages keep working.
+- A documentation site with a page per version.
+</pre></section>
+
+  </main>
+</div>
+<script>
+(() => {
+  const r = document.documentElement, key = "icyus-site";
+  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
+  const save = (k, v) => { const s = load(); if (v) s[k] = v; else delete s[k]; localStorage.setItem(key, JSON.stringify(s)); };
+  const show = () => {
+    const s = load();
+    document.querySelectorAll("[data-set]").forEach((b) => {
+      const [k, v] = b.dataset.set.split(":");
+      b.setAttribute("aria-pressed", String((s[k] || "") === v));
+    });
+    document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String((s.seed || "") === b.dataset.seed)));
+    const pick = document.getElementById("site-seed");
+    if (pick) pick.value = s.seed || getComputedStyle(r).getPropertyValue("--ic-palette-primary-40").trim().slice(0, 7) || "#3b63b0";
+    document.querySelectorAll("[data-live]").forEach((el) => {
+      el.textContent = getComputedStyle(el.parentElement.querySelector(".swatch-chip") || r).backgroundColor;
+    });
+  };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-set], [data-seed]");
+    if (!b) return;
+    if (b.dataset.seed !== undefined) {
+      const v = b.dataset.seed;
+      if (v) r.style.setProperty("--ic-seed", v); else r.style.removeProperty("--ic-seed");
+      save("seed", v);
+    } else {
+      const [k, v] = b.dataset.set.split(":");
+      if (v) r.dataset[k] = v; else delete r.dataset[k];
+      save(k, v);
+    }
+    show();
+  });
+  document.addEventListener("input", (ev) => {
+    if (ev.target.id !== "site-seed") return;
+    r.style.setProperty("--ic-seed", ev.target.value);
+    save("seed", ev.target.value);
+    document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  });
+  show();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,525 @@
+{
+  "$description": "The basics: spacing, corner shapes, motion, shadows, hover and press strength, and control sizes.",
+  "space": {
+    "$type": "dimension",
+    "$description": "Spacing, in steps of 4 pixels.",
+    "0": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "0-5": {
+      "$value": {
+        "value": 2,
+        "unit": "px"
+      }
+    },
+    "1": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "1-5": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      }
+    },
+    "2": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "3": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "4": {
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      }
+    },
+    "5": {
+      "$value": {
+        "value": 20,
+        "unit": "px"
+      }
+    },
+    "6": {
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      }
+    },
+    "8": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      }
+    },
+    "10": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      }
+    },
+    "12": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      }
+    },
+    "16": {
+      "$value": {
+        "value": 64,
+        "unit": "px"
+      }
+    },
+    "20": {
+      "$value": {
+        "value": 80,
+        "unit": "px"
+      }
+    }
+  },
+  "shape": {
+    "$type": "dimension",
+    "$description": "How round corners are. Mostly round, like Material 3 Expressive. One Icyus touch: when something is chosen, its top corner on the reading side gets sharper ('drift'), so it looks like it points forward. While you press something, all its corners get a bit sharper.",
+    "none": {
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      }
+    },
+    "xs": {
+      "$value": {
+        "value": 4,
+        "unit": "px"
+      }
+    },
+    "sm": {
+      "$value": {
+        "value": 8,
+        "unit": "px"
+      }
+    },
+    "md": {
+      "$value": {
+        "value": 12,
+        "unit": "px"
+      }
+    },
+    "lg": {
+      "$value": {
+        "value": 18,
+        "unit": "px"
+      }
+    },
+    "xl": {
+      "$value": {
+        "value": 28,
+        "unit": "px"
+      }
+    },
+    "2xl": {
+      "$value": {
+        "value": 36,
+        "unit": "px"
+      }
+    },
+    "full": {
+      "$value": {
+        "value": 999,
+        "unit": "px"
+      }
+    },
+    "drift": {
+      "$value": {
+        "value": 6,
+        "unit": "px"
+      },
+      "$description": "The sharper corner of a chosen item."
+    },
+    "press": {
+      "$value": {
+        "value": 10,
+        "unit": "px"
+      },
+      "$description": "All corners while you press something."
+    }
+  },
+  "motion": {
+    "duration": {
+      "$type": "duration",
+      "instant": {
+        "$value": {
+          "value": 80,
+          "unit": "ms"
+        }
+      },
+      "quick": {
+        "$value": {
+          "value": 140,
+          "unit": "ms"
+        },
+        "$description": "Colour and fade changes, like hover."
+      },
+      "short": {
+        "$value": {
+          "value": 220,
+          "unit": "ms"
+        }
+      },
+      "medium": {
+        "$value": {
+          "value": 340,
+          "unit": "ms"
+        }
+      },
+      "long": {
+        "$value": {
+          "value": 500,
+          "unit": "ms"
+        }
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "standard": {
+        "$value": [
+          0.2,
+          0,
+          0,
+          1
+        ],
+        "$description": "Plain, quick movement with no bounce. Used in 'productive' motion mode."
+      },
+      "enter": {
+        "$value": [
+          0.05,
+          0.7,
+          0.1,
+          1
+        ],
+        "$description": "Things appearing."
+      },
+      "exit": {
+        "$value": [
+          0.3,
+          0,
+          0.8,
+          0.15
+        ],
+        "$description": "Things going away."
+      },
+      "effects": {
+        "$value": [
+          0.31,
+          0.94,
+          0.34,
+          1
+        ],
+        "$description": "Colour and fade changes."
+      }
+    },
+    "spring": {
+      "$type": "duration",
+      "$description": "Springy movement, like Material 3 Expressive: things move a little past where they're going and settle. Each spring is set by how stiff and how damped it is; the build turns that into a CSS easing.",
+      "fast": {
+        "$value": {
+          "value": 260,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "dev.icyus.spring": {
+            "stiffness": 1400,
+            "damping": 0.6
+          }
+        },
+        "$description": "Small things: switches, checkboxes, presses."
+      },
+      "default": {
+        "$value": {
+          "value": 420,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "dev.icyus.spring": {
+            "stiffness": 700,
+            "damping": 0.65
+          }
+        },
+        "$description": "Most things: selection indicators, cards, dialogs."
+      },
+      "slow": {
+        "$value": {
+          "value": 620,
+          "unit": "ms"
+        },
+        "$extensions": {
+          "dev.icyus.spring": {
+            "stiffness": 300,
+            "damping": 0.75
+          }
+        },
+        "$description": "Big moves, like whole pages or panels sliding in."
+      }
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "$description": "Shadows. Icyus is mostly flat: boxes are told apart by colour and a thin edge. Only things that float above the page get a shadow.",
+    "0": {
+      "$value": {
+        "color": "#00000000",
+        "offsetX": {
+          "value": 0,
+          "unit": "px"
+        },
+        "offsetY": {
+          "value": 0,
+          "unit": "px"
+        },
+        "blur": {
+          "value": 0,
+          "unit": "px"
+        },
+        "spread": {
+          "value": 0,
+          "unit": "px"
+        }
+      }
+    },
+    "1": {
+      "$value": [
+        {
+          "color": "#0b14244d",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 1,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 2,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "#0b142426",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Slightly raised, like a main button under the mouse."
+    },
+    "2": {
+      "$value": [
+        {
+          "color": "#0b14243d",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 4,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "#0b142424",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 20,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -2,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Menus and dropdowns."
+    },
+    "3": {
+      "$value": [
+        {
+          "color": "#0b14243d",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 4,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 8,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "#0b142433",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 18,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 44,
+            "unit": "px"
+          },
+          "spread": {
+            "value": -6,
+            "unit": "px"
+          }
+        }
+      ],
+      "$description": "Dialogs."
+    }
+  },
+  "state": {
+    "$type": "number",
+    "$description": "How strong the tint is when you hover, focus or press something: the text colour laid over it at this opacity.",
+    "hover": {
+      "$value": 0.08
+    },
+    "focus": {
+      "$value": 0.1
+    },
+    "pressed": {
+      "$value": 0.12
+    },
+    "dragged": {
+      "$value": 0.16
+    },
+    "disabled-content": {
+      "$value": 0.38
+    },
+    "disabled-container": {
+      "$value": 0.12
+    }
+  },
+  "density": {
+    "$type": "dimension",
+    "$description": "Sizes of buttons, fields and rows. The normal size is $value; the smaller 'compact' size is in $extensions (turned on with data-density=\"compact\").",
+    "control-sm": {
+      "$value": {
+        "value": 32,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.icyus.modes": {
+          "compact": {
+            "value": 28,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "control-md": {
+      "$value": {
+        "value": 40,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.icyus.modes": {
+          "compact": {
+            "value": 32,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "control-lg": {
+      "$value": {
+        "value": 52,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.icyus.modes": {
+          "compact": {
+            "value": 44,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "field": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.icyus.modes": {
+          "compact": {
+            "value": 36,
+            "unit": "px"
+          }
+        }
+      }
+    },
+    "row": {
+      "$value": {
+        "value": 48,
+        "unit": "px"
+      },
+      "$extensions": {
+        "dev.icyus.modes": {
+          "compact": {
+            "value": 36,
+            "unit": "px"
+          }
+        }
+      }
+    }
+  }
+}

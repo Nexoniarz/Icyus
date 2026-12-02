@@ -1,0 +1,1519 @@
+/* Icyus 2.0.0-alpha.1: Polar Dawn. Built by tools/build.py from tokens/ (Design Tokens 2025.10). Apache-2.0;
+   Mona Sans under the SIL Open Font License 1.1 (fonts/OFL-MonaSans.txt). */
+
+/* Mona Sans (variable: weight, width, optical size) and Mona Sans Mono, in fonts/ next to this file.
+   On disk, so shown at once: never first in another font. */
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/MonaSans.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: normal;
+  font-display: block;
+}
+@font-face {
+  font-family: "Mona Sans";
+  src: url("fonts/MonaSans-Italic.woff2") format("woff2");
+  font-weight: 200 900;
+  font-stretch: 75% 125%;
+  font-style: italic;
+  font-display: block;
+}
+@font-face {
+  font-family: "Mona Sans Mono";
+  src: url("fonts/MonaSansMono.woff2") format("woff2");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: block;
+}
+
+/* ---- tokens ---- */
+
+:root {
+  --ic-seed: #2f61af;
+  --ic-seed-error: #c9302d;
+  --ic-seed-success: #22864a;
+  --ic-palette-primary-0: #000000;
+  --ic-palette-primary-4: oklch(from var(--ic-seed) 0.1642 clamp(0, c, 0.03) h);
+  --ic-palette-primary-6: oklch(from var(--ic-seed) 0.1880 clamp(0, c, 0.04) h);
+  --ic-palette-primary-8: oklch(from var(--ic-seed) 0.2069 clamp(0, c, 0.05) h);
+  --ic-palette-primary-10: oklch(from var(--ic-seed) 0.2241 clamp(0, c, 0.06) h);
+  --ic-palette-primary-12: oklch(from var(--ic-seed) 0.2414 clamp(0, c, 0.07) h);
+  --ic-palette-primary-14: oklch(from var(--ic-seed) 0.2586 clamp(0, c, 0.075) h);
+  --ic-palette-primary-17: oklch(from var(--ic-seed) 0.2845 clamp(0, c, 0.085) h);
+  --ic-palette-primary-20: oklch(from var(--ic-seed) 0.3103 clamp(0, c, 0.095) h);
+  --ic-palette-primary-22: oklch(from var(--ic-seed) 0.3276 clamp(0, c, 0.1) h);
+  --ic-palette-primary-24: oklch(from var(--ic-seed) 0.3448 clamp(0, c, 0.105) h);
+  --ic-palette-primary-30: oklch(from var(--ic-seed) 0.3966 clamp(0, c, 0.12) h);
+  --ic-palette-primary-35: oklch(from var(--ic-seed) 0.4397 clamp(0, c, 0.13) h);
+  --ic-palette-primary-40: oklch(from var(--ic-seed) 0.4828 clamp(0, c, 0.145) h);
+  --ic-palette-primary-50: oklch(from var(--ic-seed) 0.5690 clamp(0, c, 0.16) h);
+  --ic-palette-primary-60: oklch(from var(--ic-seed) 0.6552 clamp(0, c, 0.16) h);
+  --ic-palette-primary-70: oklch(from var(--ic-seed) 0.7414 clamp(0, c, 0.15) h);
+  --ic-palette-primary-80: oklch(from var(--ic-seed) 0.8276 clamp(0, c, 0.12) h);
+  --ic-palette-primary-85: oklch(from var(--ic-seed) 0.8707 clamp(0, c, 0.1) h);
+  --ic-palette-primary-86: oklch(from var(--ic-seed) 0.8793 clamp(0, c, 0.095) h);
+  --ic-palette-primary-87: oklch(from var(--ic-seed) 0.8879 clamp(0, c, 0.09) h);
+  --ic-palette-primary-88: oklch(from var(--ic-seed) 0.8966 clamp(0, c, 0.085) h);
+  --ic-palette-primary-90: oklch(from var(--ic-seed) 0.9138 clamp(0, c, 0.07) h);
+  --ic-palette-primary-92: oklch(from var(--ic-seed) 0.9310 clamp(0, c, 0.055) h);
+  --ic-palette-primary-94: oklch(from var(--ic-seed) 0.9483 clamp(0, c, 0.042) h);
+  --ic-palette-primary-95: oklch(from var(--ic-seed) 0.9569 clamp(0, c, 0.035) h);
+  --ic-palette-primary-96: oklch(from var(--ic-seed) 0.9655 clamp(0, c, 0.028) h);
+  --ic-palette-primary-98: oklch(from var(--ic-seed) 0.9828 clamp(0, c, 0.014) h);
+  --ic-palette-primary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, c, 0.007) h);
+  --ic-palette-primary-100: #ffffff;
+  --ic-palette-secondary-0: #000000;
+  --ic-palette-secondary-4: oklch(from var(--ic-seed) 0.1642 clamp(0, calc(c * 0.33), 0.03) h);
+  --ic-palette-secondary-6: oklch(from var(--ic-seed) 0.1880 clamp(0, calc(c * 0.33), 0.04) h);
+  --ic-palette-secondary-8: oklch(from var(--ic-seed) 0.2069 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-10: oklch(from var(--ic-seed) 0.2241 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-12: oklch(from var(--ic-seed) 0.2414 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-14: oklch(from var(--ic-seed) 0.2586 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-17: oklch(from var(--ic-seed) 0.2845 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-20: oklch(from var(--ic-seed) 0.3103 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-22: oklch(from var(--ic-seed) 0.3276 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-24: oklch(from var(--ic-seed) 0.3448 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-30: oklch(from var(--ic-seed) 0.3966 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-35: oklch(from var(--ic-seed) 0.4397 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-40: oklch(from var(--ic-seed) 0.4828 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-50: oklch(from var(--ic-seed) 0.5690 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-60: oklch(from var(--ic-seed) 0.6552 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-70: oklch(from var(--ic-seed) 0.7414 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-80: oklch(from var(--ic-seed) 0.8276 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-85: oklch(from var(--ic-seed) 0.8707 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-86: oklch(from var(--ic-seed) 0.8793 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-87: oklch(from var(--ic-seed) 0.8879 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-88: oklch(from var(--ic-seed) 0.8966 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-90: oklch(from var(--ic-seed) 0.9138 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-92: oklch(from var(--ic-seed) 0.9310 clamp(0, calc(c * 0.33), 0.05) h);
+  --ic-palette-secondary-94: oklch(from var(--ic-seed) 0.9483 clamp(0, calc(c * 0.33), 0.042) h);
+  --ic-palette-secondary-95: oklch(from var(--ic-seed) 0.9569 clamp(0, calc(c * 0.33), 0.035) h);
+  --ic-palette-secondary-96: oklch(from var(--ic-seed) 0.9655 clamp(0, calc(c * 0.33), 0.028) h);
+  --ic-palette-secondary-98: oklch(from var(--ic-seed) 0.9828 clamp(0, calc(c * 0.33), 0.014) h);
+  --ic-palette-secondary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, calc(c * 0.33), 0.007) h);
+  --ic-palette-secondary-100: #ffffff;
+  --ic-palette-tertiary-0: #000000;
+  --ic-palette-tertiary-4: oklch(from var(--ic-seed) 0.1642 clamp(0, calc(c * 1.1), 0.03) calc(h + 165));
+  --ic-palette-tertiary-6: oklch(from var(--ic-seed) 0.1880 clamp(0, calc(c * 1.1), 0.04) calc(h + 165));
+  --ic-palette-tertiary-8: oklch(from var(--ic-seed) 0.2069 clamp(0, calc(c * 1.1), 0.05) calc(h + 165));
+  --ic-palette-tertiary-10: oklch(from var(--ic-seed) 0.2241 clamp(0, calc(c * 1.1), 0.06) calc(h + 165));
+  --ic-palette-tertiary-12: oklch(from var(--ic-seed) 0.2414 clamp(0, calc(c * 1.1), 0.07) calc(h + 165));
+  --ic-palette-tertiary-14: oklch(from var(--ic-seed) 0.2586 clamp(0, calc(c * 1.1), 0.075) calc(h + 165));
+  --ic-palette-tertiary-17: oklch(from var(--ic-seed) 0.2845 clamp(0, calc(c * 1.1), 0.085) calc(h + 165));
+  --ic-palette-tertiary-20: oklch(from var(--ic-seed) 0.3103 clamp(0, calc(c * 1.1), 0.095) calc(h + 165));
+  --ic-palette-tertiary-22: oklch(from var(--ic-seed) 0.3276 clamp(0, calc(c * 1.1), 0.1) calc(h + 165));
+  --ic-palette-tertiary-24: oklch(from var(--ic-seed) 0.3448 clamp(0, calc(c * 1.1), 0.105) calc(h + 165));
+  --ic-palette-tertiary-30: oklch(from var(--ic-seed) 0.3966 clamp(0, calc(c * 1.1), 0.12) calc(h + 165));
+  --ic-palette-tertiary-35: oklch(from var(--ic-seed) 0.4397 clamp(0, calc(c * 1.1), 0.13) calc(h + 165));
+  --ic-palette-tertiary-40: oklch(from var(--ic-seed) 0.4828 clamp(0, calc(c * 1.1), 0.145) calc(h + 165));
+  --ic-palette-tertiary-50: oklch(from var(--ic-seed) 0.5690 clamp(0, calc(c * 1.1), 0.16) calc(h + 165));
+  --ic-palette-tertiary-60: oklch(from var(--ic-seed) 0.6552 clamp(0, calc(c * 1.1), 0.16) calc(h + 165));
+  --ic-palette-tertiary-70: oklch(from var(--ic-seed) 0.7414 clamp(0, calc(c * 1.1), 0.15) calc(h + 165));
+  --ic-palette-tertiary-80: oklch(from var(--ic-seed) 0.8276 clamp(0, calc(c * 1.1), 0.12) calc(h + 165));
+  --ic-palette-tertiary-85: oklch(from var(--ic-seed) 0.8707 clamp(0, calc(c * 1.1), 0.1) calc(h + 165));
+  --ic-palette-tertiary-86: oklch(from var(--ic-seed) 0.8793 clamp(0, calc(c * 1.1), 0.095) calc(h + 165));
+  --ic-palette-tertiary-87: oklch(from var(--ic-seed) 0.8879 clamp(0, calc(c * 1.1), 0.09) calc(h + 165));
+  --ic-palette-tertiary-88: oklch(from var(--ic-seed) 0.8966 clamp(0, calc(c * 1.1), 0.085) calc(h + 165));
+  --ic-palette-tertiary-90: oklch(from var(--ic-seed) 0.9138 clamp(0, calc(c * 1.1), 0.07) calc(h + 165));
+  --ic-palette-tertiary-92: oklch(from var(--ic-seed) 0.9310 clamp(0, calc(c * 1.1), 0.055) calc(h + 165));
+  --ic-palette-tertiary-94: oklch(from var(--ic-seed) 0.9483 clamp(0, calc(c * 1.1), 0.042) calc(h + 165));
+  --ic-palette-tertiary-95: oklch(from var(--ic-seed) 0.9569 clamp(0, calc(c * 1.1), 0.035) calc(h + 165));
+  --ic-palette-tertiary-96: oklch(from var(--ic-seed) 0.9655 clamp(0, calc(c * 1.1), 0.028) calc(h + 165));
+  --ic-palette-tertiary-98: oklch(from var(--ic-seed) 0.9828 clamp(0, calc(c * 1.1), 0.014) calc(h + 165));
+  --ic-palette-tertiary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, calc(c * 1.1), 0.007) calc(h + 165));
+  --ic-palette-tertiary-100: #ffffff;
+  --ic-palette-neutral-0: #000000;
+  --ic-palette-neutral-4: oklch(from var(--ic-seed) 0.1642 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-6: oklch(from var(--ic-seed) 0.1880 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-8: oklch(from var(--ic-seed) 0.2069 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-10: oklch(from var(--ic-seed) 0.2241 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-12: oklch(from var(--ic-seed) 0.2414 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-14: oklch(from var(--ic-seed) 0.2586 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-17: oklch(from var(--ic-seed) 0.2845 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-20: oklch(from var(--ic-seed) 0.3103 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-22: oklch(from var(--ic-seed) 0.3276 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-24: oklch(from var(--ic-seed) 0.3448 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-30: oklch(from var(--ic-seed) 0.3966 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-35: oklch(from var(--ic-seed) 0.4397 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-40: oklch(from var(--ic-seed) 0.4828 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-50: oklch(from var(--ic-seed) 0.5690 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-60: oklch(from var(--ic-seed) 0.6552 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-70: oklch(from var(--ic-seed) 0.7414 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-80: oklch(from var(--ic-seed) 0.8276 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-85: oklch(from var(--ic-seed) 0.8707 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-86: oklch(from var(--ic-seed) 0.8793 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-87: oklch(from var(--ic-seed) 0.8879 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-88: oklch(from var(--ic-seed) 0.8966 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-90: oklch(from var(--ic-seed) 0.9138 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-92: oklch(from var(--ic-seed) 0.9310 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-94: oklch(from var(--ic-seed) 0.9483 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-95: oklch(from var(--ic-seed) 0.9569 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-96: oklch(from var(--ic-seed) 0.9655 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-98: oklch(from var(--ic-seed) 0.9828 clamp(0.012, calc(c * 0), 0.012) h);
+  --ic-palette-neutral-99: oklch(from var(--ic-seed) 0.9914 clamp(0.012, calc(c * 0), 0.007) h);
+  --ic-palette-neutral-100: #ffffff;
+  --ic-palette-neutral-variant-0: #000000;
+  --ic-palette-neutral-variant-4: oklch(from var(--ic-seed) 0.1642 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-6: oklch(from var(--ic-seed) 0.1880 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-8: oklch(from var(--ic-seed) 0.2069 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-10: oklch(from var(--ic-seed) 0.2241 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-12: oklch(from var(--ic-seed) 0.2414 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-14: oklch(from var(--ic-seed) 0.2586 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-17: oklch(from var(--ic-seed) 0.2845 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-20: oklch(from var(--ic-seed) 0.3103 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-22: oklch(from var(--ic-seed) 0.3276 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-24: oklch(from var(--ic-seed) 0.3448 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-30: oklch(from var(--ic-seed) 0.3966 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-35: oklch(from var(--ic-seed) 0.4397 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-40: oklch(from var(--ic-seed) 0.4828 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-50: oklch(from var(--ic-seed) 0.5690 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-60: oklch(from var(--ic-seed) 0.6552 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-70: oklch(from var(--ic-seed) 0.7414 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-80: oklch(from var(--ic-seed) 0.8276 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-85: oklch(from var(--ic-seed) 0.8707 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-86: oklch(from var(--ic-seed) 0.8793 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-87: oklch(from var(--ic-seed) 0.8879 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-88: oklch(from var(--ic-seed) 0.8966 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-90: oklch(from var(--ic-seed) 0.9138 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-92: oklch(from var(--ic-seed) 0.9310 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-94: oklch(from var(--ic-seed) 0.9483 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-95: oklch(from var(--ic-seed) 0.9569 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-96: oklch(from var(--ic-seed) 0.9655 clamp(0.028, calc(c * 0), 0.028) h);
+  --ic-palette-neutral-variant-98: oklch(from var(--ic-seed) 0.9828 clamp(0.028, calc(c * 0), 0.014) h);
+  --ic-palette-neutral-variant-99: oklch(from var(--ic-seed) 0.9914 clamp(0.028, calc(c * 0), 0.007) h);
+  --ic-palette-neutral-variant-100: #ffffff;
+  --ic-palette-error-0: #000000;
+  --ic-palette-error-4: oklch(from var(--ic-seed-error) 0.1642 clamp(0, c, 0.03) h);
+  --ic-palette-error-6: oklch(from var(--ic-seed-error) 0.1880 clamp(0, c, 0.04) h);
+  --ic-palette-error-8: oklch(from var(--ic-seed-error) 0.2069 clamp(0, c, 0.05) h);
+  --ic-palette-error-10: oklch(from var(--ic-seed-error) 0.2241 clamp(0, c, 0.06) h);
+  --ic-palette-error-12: oklch(from var(--ic-seed-error) 0.2414 clamp(0, c, 0.07) h);
+  --ic-palette-error-14: oklch(from var(--ic-seed-error) 0.2586 clamp(0, c, 0.075) h);
+  --ic-palette-error-17: oklch(from var(--ic-seed-error) 0.2845 clamp(0, c, 0.085) h);
+  --ic-palette-error-20: oklch(from var(--ic-seed-error) 0.3103 clamp(0, c, 0.095) h);
+  --ic-palette-error-22: oklch(from var(--ic-seed-error) 0.3276 clamp(0, c, 0.1) h);
+  --ic-palette-error-24: oklch(from var(--ic-seed-error) 0.3448 clamp(0, c, 0.105) h);
+  --ic-palette-error-30: oklch(from var(--ic-seed-error) 0.3966 clamp(0, c, 0.12) h);
+  --ic-palette-error-35: oklch(from var(--ic-seed-error) 0.4397 clamp(0, c, 0.13) h);
+  --ic-palette-error-40: oklch(from var(--ic-seed-error) 0.4828 clamp(0, c, 0.145) h);
+  --ic-palette-error-50: oklch(from var(--ic-seed-error) 0.5690 clamp(0, c, 0.16) h);
+  --ic-palette-error-60: oklch(from var(--ic-seed-error) 0.6552 clamp(0, c, 0.16) h);
+  --ic-palette-error-70: oklch(from var(--ic-seed-error) 0.7414 clamp(0, c, 0.15) h);
+  --ic-palette-error-80: oklch(from var(--ic-seed-error) 0.8276 clamp(0, c, 0.12) h);
+  --ic-palette-error-85: oklch(from var(--ic-seed-error) 0.8707 clamp(0, c, 0.1) h);
+  --ic-palette-error-86: oklch(from var(--ic-seed-error) 0.8793 clamp(0, c, 0.095) h);
+  --ic-palette-error-87: oklch(from var(--ic-seed-error) 0.8879 clamp(0, c, 0.09) h);
+  --ic-palette-error-88: oklch(from var(--ic-seed-error) 0.8966 clamp(0, c, 0.085) h);
+  --ic-palette-error-90: oklch(from var(--ic-seed-error) 0.9138 clamp(0, c, 0.07) h);
+  --ic-palette-error-92: oklch(from var(--ic-seed-error) 0.9310 clamp(0, c, 0.055) h);
+  --ic-palette-error-94: oklch(from var(--ic-seed-error) 0.9483 clamp(0, c, 0.042) h);
+  --ic-palette-error-95: oklch(from var(--ic-seed-error) 0.9569 clamp(0, c, 0.035) h);
+  --ic-palette-error-96: oklch(from var(--ic-seed-error) 0.9655 clamp(0, c, 0.028) h);
+  --ic-palette-error-98: oklch(from var(--ic-seed-error) 0.9828 clamp(0, c, 0.014) h);
+  --ic-palette-error-99: oklch(from var(--ic-seed-error) 0.9914 clamp(0, c, 0.007) h);
+  --ic-palette-error-100: #ffffff;
+  --ic-palette-success-0: #000000;
+  --ic-palette-success-4: oklch(from var(--ic-seed-success) 0.1642 clamp(0, c, 0.03) h);
+  --ic-palette-success-6: oklch(from var(--ic-seed-success) 0.1880 clamp(0, c, 0.04) h);
+  --ic-palette-success-8: oklch(from var(--ic-seed-success) 0.2069 clamp(0, c, 0.05) h);
+  --ic-palette-success-10: oklch(from var(--ic-seed-success) 0.2241 clamp(0, c, 0.06) h);
+  --ic-palette-success-12: oklch(from var(--ic-seed-success) 0.2414 clamp(0, c, 0.07) h);
+  --ic-palette-success-14: oklch(from var(--ic-seed-success) 0.2586 clamp(0, c, 0.075) h);
+  --ic-palette-success-17: oklch(from var(--ic-seed-success) 0.2845 clamp(0, c, 0.085) h);
+  --ic-palette-success-20: oklch(from var(--ic-seed-success) 0.3103 clamp(0, c, 0.095) h);
+  --ic-palette-success-22: oklch(from var(--ic-seed-success) 0.3276 clamp(0, c, 0.1) h);
+  --ic-palette-success-24: oklch(from var(--ic-seed-success) 0.3448 clamp(0, c, 0.105) h);
+  --ic-palette-success-30: oklch(from var(--ic-seed-success) 0.3966 clamp(0, c, 0.12) h);
+  --ic-palette-success-35: oklch(from var(--ic-seed-success) 0.4397 clamp(0, c, 0.13) h);
+  --ic-palette-success-40: oklch(from var(--ic-seed-success) 0.4828 clamp(0, c, 0.145) h);
+  --ic-palette-success-50: oklch(from var(--ic-seed-success) 0.5690 clamp(0, c, 0.16) h);
+  --ic-palette-success-60: oklch(from var(--ic-seed-success) 0.6552 clamp(0, c, 0.16) h);
+  --ic-palette-success-70: oklch(from var(--ic-seed-success) 0.7414 clamp(0, c, 0.15) h);
+  --ic-palette-success-80: oklch(from var(--ic-seed-success) 0.8276 clamp(0, c, 0.12) h);
+  --ic-palette-success-85: oklch(from var(--ic-seed-success) 0.8707 clamp(0, c, 0.1) h);
+  --ic-palette-success-86: oklch(from var(--ic-seed-success) 0.8793 clamp(0, c, 0.095) h);
+  --ic-palette-success-87: oklch(from var(--ic-seed-success) 0.8879 clamp(0, c, 0.09) h);
+  --ic-palette-success-88: oklch(from var(--ic-seed-success) 0.8966 clamp(0, c, 0.085) h);
+  --ic-palette-success-90: oklch(from var(--ic-seed-success) 0.9138 clamp(0, c, 0.07) h);
+  --ic-palette-success-92: oklch(from var(--ic-seed-success) 0.9310 clamp(0, c, 0.055) h);
+  --ic-palette-success-94: oklch(from var(--ic-seed-success) 0.9483 clamp(0, c, 0.042) h);
+  --ic-palette-success-95: oklch(from var(--ic-seed-success) 0.9569 clamp(0, c, 0.035) h);
+  --ic-palette-success-96: oklch(from var(--ic-seed-success) 0.9655 clamp(0, c, 0.028) h);
+  --ic-palette-success-98: oklch(from var(--ic-seed-success) 0.9828 clamp(0, c, 0.014) h);
+  --ic-palette-success-99: oklch(from var(--ic-seed-success) 0.9914 clamp(0, c, 0.007) h);
+  --ic-palette-success-100: #ffffff;
+  --ic-space-0: 0px;
+  --ic-space-0-5: 2px;
+  --ic-space-1: 4px;
+  --ic-space-1-5: 6px;
+  --ic-space-2: 8px;
+  --ic-space-3: 12px;
+  --ic-space-4: 16px;
+  --ic-space-5: 20px;
+  --ic-space-6: 24px;
+  --ic-space-8: 32px;
+  --ic-space-10: 40px;
+  --ic-space-12: 48px;
+  --ic-space-16: 64px;
+  --ic-space-20: 80px;
+  --ic-shape-none: 0px;
+  --ic-shape-xs: 4px;
+  --ic-shape-sm: 8px;
+  --ic-shape-md: 12px;
+  --ic-shape-lg: 18px;
+  --ic-shape-xl: 28px;
+  --ic-shape-2xl: 36px;
+  --ic-shape-full: 999px;
+  --ic-shape-drift: 6px;
+  --ic-shape-press: 10px;
+  --ic-duration-instant: 80ms;
+  --ic-duration-quick: 140ms;
+  --ic-duration-short: 220ms;
+  --ic-duration-medium: 340ms;
+  --ic-duration-long: 500ms;
+  --ic-easing-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ic-easing-enter: cubic-bezier(0.05, 0.7, 0.1, 1);
+  --ic-easing-exit: cubic-bezier(0.3, 0, 0.8, 0.15);
+  --ic-easing-effects: cubic-bezier(0.31, 0.94, 0.34, 1);
+  --ic-spring-fast: linear(0, 0.052 4%, 0.179 7%, 0.343 11%, 0.515 14%, 0.676 18%, 0.814 21%, 0.923 25%, 1.002 29%, 1.054 32%, 1.083 36%, 1.094 39%, 1.092 43%, 1.082 46%, 1.067 50%, 1.051 54%, 1.035 57%, 1.021 61%, 1.01 64%, 1.002 68%, 0.996 71%, 0.993 75%, 0.991 79%, 0.991 82%, 0.992 86%, 0.993 89%, 0.995 93%, 0.996 96%, 1);
+  --ic-spring-fast-duration: 260ms;
+  --ic-spring-default: linear(0, 0.066 4%, 0.219 7%, 0.405 11%, 0.588 14%, 0.748 18%, 0.874 21%, 0.964 25%, 1.022 29%, 1.055 32%, 1.067 36%, 1.066 39%, 1.058 43%, 1.046 46%, 1.033 50%, 1.021 54%, 1.012 57%, 1.005 61%, 1 64%, 0.997 68%, 0.996 71%, 0.995 75%, 0.996 79%, 0.997 82%, 0.997 86%, 0.998 89%, 0.999 93%, 0.999 96%, 1);
+  --ic-spring-default-duration: 420ms;
+  --ic-spring-slow: linear(0, 0.061 4%, 0.198 7%, 0.365 11%, 0.528 14%, 0.672 18%, 0.79 21%, 0.879 25%, 0.943 29%, 0.985 32%, 1.01 36%, 1.023 39%, 1.028 43%, 1.028 46%, 1.024 50%, 1.02 54%, 1.015 57%, 1.011 61%, 1.007 64%, 1.004 68%, 1.002 71%, 1.001 75%, 1 79%, 0.999 82%, 0.999 86%, 0.999 89%, 0.999 93%, 0.999 96%, 1);
+  --ic-spring-slow-duration: 620ms;
+  --ic-elevation-0: 0px 0px 0px 0px #00000000;
+  --ic-elevation-1: 0px 1px 2px 0px #0b14244d, 0px 2px 6px 0px #0b142426;
+  --ic-elevation-2: 0px 2px 4px 0px #0b14243d, 0px 8px 20px -2px #0b142424;
+  --ic-elevation-3: 0px 4px 8px 0px #0b14243d, 0px 18px 44px -6px #0b142433;
+  --ic-state-hover: 0.08;
+  --ic-state-focus: 0.1;
+  --ic-state-pressed: 0.12;
+  --ic-state-dragged: 0.16;
+  --ic-state-disabled-content: 0.38;
+  --ic-state-disabled-container: 0.12;
+  --ic-control-sm: 32px;
+  --ic-control-md: 40px;
+  --ic-control-lg: 52px;
+  --ic-field: 48px;
+  --ic-row: 48px;
+  --ic-font-sans: "Mona Sans", system-ui, sans-serif;
+  --ic-font-mono: "Mona Sans Mono", ui-monospace, monospace;
+  --ic-weight-regular: 400;
+  --ic-weight-medium: 520;
+  --ic-weight-semibold: 620;
+  --ic-weight-bold: 720;
+  --ic-weight-heavy: 780;
+  --ic-type-display-lg: 780 57px/1.05 var(--ic-font-sans);
+  --ic-type-display-lg-size: 57px;
+  --ic-type-display-lg-weight: 780;
+  --ic-type-display-lg-line: 1.05;
+  --ic-type-display-lg-tracking: -0.035em;
+  --ic-type-display-lg-width: 125%;
+  --ic-type-display-md: 780 45px/1.08 var(--ic-font-sans);
+  --ic-type-display-md-size: 45px;
+  --ic-type-display-md-weight: 780;
+  --ic-type-display-md-line: 1.08;
+  --ic-type-display-md-tracking: -0.03em;
+  --ic-type-display-md-width: 125%;
+  --ic-type-display-sm: 720 36px/1.1 var(--ic-font-sans);
+  --ic-type-display-sm-size: 36px;
+  --ic-type-display-sm-weight: 720;
+  --ic-type-display-sm-line: 1.1;
+  --ic-type-display-sm-tracking: -0.025em;
+  --ic-type-display-sm-width: 118%;
+  --ic-type-headline-lg: 720 32px/1.15 var(--ic-font-sans);
+  --ic-type-headline-lg-size: 32px;
+  --ic-type-headline-lg-weight: 720;
+  --ic-type-headline-lg-line: 1.15;
+  --ic-type-headline-lg-tracking: -0.02em;
+  --ic-type-headline-lg-width: 112%;
+  --ic-type-headline-md: 720 28px/1.2 var(--ic-font-sans);
+  --ic-type-headline-md-size: 28px;
+  --ic-type-headline-md-weight: 720;
+  --ic-type-headline-md-line: 1.2;
+  --ic-type-headline-md-tracking: -0.015em;
+  --ic-type-headline-md-width: 110%;
+  --ic-type-headline-sm: 620 24px/1.25 var(--ic-font-sans);
+  --ic-type-headline-sm-size: 24px;
+  --ic-type-headline-sm-weight: 620;
+  --ic-type-headline-sm-line: 1.25;
+  --ic-type-headline-sm-tracking: -0.01em;
+  --ic-type-headline-sm-width: 108%;
+  --ic-type-title-lg: 620 20px/1.3 var(--ic-font-sans);
+  --ic-type-title-lg-size: 20px;
+  --ic-type-title-lg-weight: 620;
+  --ic-type-title-lg-line: 1.3;
+  --ic-type-title-lg-tracking: -0.005em;
+  --ic-type-title-lg-width: 104%;
+  --ic-type-title-md: 620 16px/1.4 var(--ic-font-sans);
+  --ic-type-title-md-size: 16px;
+  --ic-type-title-md-weight: 620;
+  --ic-type-title-md-line: 1.4;
+  --ic-type-title-md-tracking: 0em;
+  --ic-type-title-md-width: 100%;
+  --ic-type-title-sm: 620 14px/1.4 var(--ic-font-sans);
+  --ic-type-title-sm-size: 14px;
+  --ic-type-title-sm-weight: 620;
+  --ic-type-title-sm-line: 1.4;
+  --ic-type-title-sm-tracking: 0.005em;
+  --ic-type-title-sm-width: 100%;
+  --ic-type-body-lg: 400 16px/1.55 var(--ic-font-sans);
+  --ic-type-body-lg-size: 16px;
+  --ic-type-body-lg-weight: 400;
+  --ic-type-body-lg-line: 1.55;
+  --ic-type-body-lg-tracking: 0em;
+  --ic-type-body-lg-width: 100%;
+  --ic-type-body-md: 400 14px/1.5 var(--ic-font-sans);
+  --ic-type-body-md-size: 14px;
+  --ic-type-body-md-weight: 400;
+  --ic-type-body-md-line: 1.5;
+  --ic-type-body-md-tracking: 0.005em;
+  --ic-type-body-md-width: 100%;
+  --ic-type-body-sm: 400 12px/1.45 var(--ic-font-sans);
+  --ic-type-body-sm-size: 12px;
+  --ic-type-body-sm-weight: 400;
+  --ic-type-body-sm-line: 1.45;
+  --ic-type-body-sm-tracking: 0.01em;
+  --ic-type-body-sm-width: 100%;
+  --ic-type-label-lg: 520 14px/1.3 var(--ic-font-sans);
+  --ic-type-label-lg-size: 14px;
+  --ic-type-label-lg-weight: 520;
+  --ic-type-label-lg-line: 1.3;
+  --ic-type-label-lg-tracking: 0.01em;
+  --ic-type-label-lg-width: 100%;
+  --ic-type-label-md: 520 12px/1.3 var(--ic-font-sans);
+  --ic-type-label-md-size: 12px;
+  --ic-type-label-md-weight: 520;
+  --ic-type-label-md-line: 1.3;
+  --ic-type-label-md-tracking: 0.02em;
+  --ic-type-label-md-width: 100%;
+  --ic-type-label-sm: 620 11px/1.3 var(--ic-font-sans);
+  --ic-type-label-sm-size: 11px;
+  --ic-type-label-sm-weight: 620;
+  --ic-type-label-sm-line: 1.3;
+  --ic-type-label-sm-tracking: 0.04em;
+  --ic-type-label-sm-width: 106%;
+  color-scheme: light;
+  --ic-color-surface: var(--ic-palette-neutral-98);
+  --ic-color-surface-dim: var(--ic-palette-neutral-87);
+  --ic-color-surface-bright: var(--ic-palette-neutral-98);
+  --ic-color-surface-container-lowest: var(--ic-palette-neutral-100);
+  --ic-color-surface-container-low: var(--ic-palette-neutral-96);
+  --ic-color-surface-container: var(--ic-palette-neutral-94);
+  --ic-color-surface-container-high: var(--ic-palette-neutral-92);
+  --ic-color-surface-container-highest: var(--ic-palette-neutral-90);
+  --ic-color-on-surface: var(--ic-palette-neutral-10);
+  --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-30);
+  --ic-color-outline: var(--ic-palette-neutral-variant-50);
+  --ic-color-outline-variant: var(--ic-palette-neutral-variant-80);
+  --ic-color-rim: var(--ic-palette-neutral-variant-88);
+  --ic-color-primary: var(--ic-palette-primary-40);
+  --ic-color-on-primary: var(--ic-palette-primary-100);
+  --ic-color-primary-container: var(--ic-palette-primary-90);
+  --ic-color-on-primary-container: var(--ic-palette-primary-10);
+  --ic-color-secondary: var(--ic-palette-secondary-40);
+  --ic-color-on-secondary: var(--ic-palette-secondary-100);
+  --ic-color-secondary-container: var(--ic-palette-secondary-90);
+  --ic-color-on-secondary-container: var(--ic-palette-secondary-10);
+  --ic-color-tertiary: var(--ic-palette-tertiary-40);
+  --ic-color-on-tertiary: var(--ic-palette-tertiary-100);
+  --ic-color-tertiary-container: var(--ic-palette-tertiary-90);
+  --ic-color-on-tertiary-container: var(--ic-palette-tertiary-10);
+  --ic-color-signal: var(--ic-palette-tertiary-50);
+  --ic-color-error: var(--ic-palette-error-40);
+  --ic-color-on-error: var(--ic-palette-error-100);
+  --ic-color-error-container: var(--ic-palette-error-90);
+  --ic-color-on-error-container: var(--ic-palette-error-10);
+  --ic-color-success: var(--ic-palette-success-40);
+  --ic-color-on-success: var(--ic-palette-success-100);
+  --ic-color-success-container: var(--ic-palette-success-90);
+  --ic-color-on-success-container: var(--ic-palette-success-10);
+  --ic-color-inverse-surface: var(--ic-palette-neutral-20);
+  --ic-color-inverse-on-surface: var(--ic-palette-neutral-95);
+  --ic-color-inverse-primary: var(--ic-palette-primary-80);
+  --ic-color-scrim: var(--ic-palette-neutral-0);
+  --ic-color-shadow: var(--ic-palette-neutral-0);
+  --ic-color-gradient-dawn: var(--ic-color-primary) 0%, var(--ic-color-signal) 100%;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ic-color-surface: var(--ic-palette-neutral-6);
+    --ic-color-surface-dim: var(--ic-palette-neutral-6);
+    --ic-color-surface-bright: var(--ic-palette-neutral-24);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-4);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-10);
+    --ic-color-surface-container: var(--ic-palette-neutral-12);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-17);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-22);
+    --ic-color-on-surface: var(--ic-palette-neutral-92);
+    --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-80);
+    --ic-color-outline: var(--ic-palette-neutral-variant-60);
+    --ic-color-outline-variant: var(--ic-palette-neutral-variant-30);
+    --ic-color-rim: var(--ic-palette-neutral-variant-20);
+    --ic-color-primary: var(--ic-palette-primary-80);
+    --ic-color-on-primary: var(--ic-palette-primary-20);
+    --ic-color-primary-container: var(--ic-palette-primary-30);
+    --ic-color-on-primary-container: var(--ic-palette-primary-90);
+    --ic-color-secondary: var(--ic-palette-secondary-80);
+    --ic-color-on-secondary: var(--ic-palette-secondary-20);
+    --ic-color-secondary-container: var(--ic-palette-secondary-30);
+    --ic-color-on-secondary-container: var(--ic-palette-secondary-90);
+    --ic-color-tertiary: var(--ic-palette-tertiary-80);
+    --ic-color-on-tertiary: var(--ic-palette-tertiary-20);
+    --ic-color-tertiary-container: var(--ic-palette-tertiary-30);
+    --ic-color-on-tertiary-container: var(--ic-palette-tertiary-90);
+    --ic-color-signal: var(--ic-palette-tertiary-80);
+    --ic-color-error: var(--ic-palette-error-80);
+    --ic-color-on-error: var(--ic-palette-error-20);
+    --ic-color-error-container: var(--ic-palette-error-30);
+    --ic-color-on-error-container: var(--ic-palette-error-90);
+    --ic-color-success: var(--ic-palette-success-80);
+    --ic-color-on-success: var(--ic-palette-success-20);
+    --ic-color-success-container: var(--ic-palette-success-30);
+    --ic-color-on-success-container: var(--ic-palette-success-90);
+    --ic-color-inverse-surface: var(--ic-palette-neutral-90);
+    --ic-color-inverse-on-surface: var(--ic-palette-neutral-20);
+    --ic-color-inverse-primary: var(--ic-palette-primary-40);
+    --ic-color-scrim: var(--ic-palette-neutral-0);
+    --ic-color-shadow: var(--ic-palette-neutral-0);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --ic-color-surface: var(--ic-palette-neutral-6);
+  --ic-color-surface-dim: var(--ic-palette-neutral-6);
+  --ic-color-surface-bright: var(--ic-palette-neutral-24);
+  --ic-color-surface-container-lowest: var(--ic-palette-neutral-4);
+  --ic-color-surface-container-low: var(--ic-palette-neutral-10);
+  --ic-color-surface-container: var(--ic-palette-neutral-12);
+  --ic-color-surface-container-high: var(--ic-palette-neutral-17);
+  --ic-color-surface-container-highest: var(--ic-palette-neutral-22);
+  --ic-color-on-surface: var(--ic-palette-neutral-92);
+  --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-80);
+  --ic-color-outline: var(--ic-palette-neutral-variant-60);
+  --ic-color-outline-variant: var(--ic-palette-neutral-variant-30);
+  --ic-color-rim: var(--ic-palette-neutral-variant-20);
+  --ic-color-primary: var(--ic-palette-primary-80);
+  --ic-color-on-primary: var(--ic-palette-primary-20);
+  --ic-color-primary-container: var(--ic-palette-primary-30);
+  --ic-color-on-primary-container: var(--ic-palette-primary-90);
+  --ic-color-secondary: var(--ic-palette-secondary-80);
+  --ic-color-on-secondary: var(--ic-palette-secondary-20);
+  --ic-color-secondary-container: var(--ic-palette-secondary-30);
+  --ic-color-on-secondary-container: var(--ic-palette-secondary-90);
+  --ic-color-tertiary: var(--ic-palette-tertiary-80);
+  --ic-color-on-tertiary: var(--ic-palette-tertiary-20);
+  --ic-color-tertiary-container: var(--ic-palette-tertiary-30);
+  --ic-color-on-tertiary-container: var(--ic-palette-tertiary-90);
+  --ic-color-signal: var(--ic-palette-tertiary-80);
+  --ic-color-error: var(--ic-palette-error-80);
+  --ic-color-on-error: var(--ic-palette-error-20);
+  --ic-color-error-container: var(--ic-palette-error-30);
+  --ic-color-on-error-container: var(--ic-palette-error-90);
+  --ic-color-success: var(--ic-palette-success-80);
+  --ic-color-on-success: var(--ic-palette-success-20);
+  --ic-color-success-container: var(--ic-palette-success-30);
+  --ic-color-on-success-container: var(--ic-palette-success-90);
+  --ic-color-inverse-surface: var(--ic-palette-neutral-90);
+  --ic-color-inverse-on-surface: var(--ic-palette-neutral-20);
+  --ic-color-inverse-primary: var(--ic-palette-primary-40);
+  --ic-color-scrim: var(--ic-palette-neutral-0);
+  --ic-color-shadow: var(--ic-palette-neutral-0);
+  color-scheme: dark;
+}
+:root[data-contrast="high"]:not([data-theme="dark"]) {
+  --ic-color-surface: var(--ic-palette-neutral-99);
+  --ic-color-surface-dim: var(--ic-palette-neutral-85);
+  --ic-color-surface-bright: var(--ic-palette-neutral-99);
+  --ic-color-surface-container-lowest: var(--ic-palette-neutral-100);
+  --ic-color-surface-container-low: var(--ic-palette-neutral-96);
+  --ic-color-surface-container: var(--ic-palette-neutral-94);
+  --ic-color-surface-container-high: var(--ic-palette-neutral-90);
+  --ic-color-surface-container-highest: var(--ic-palette-neutral-86);
+  --ic-color-on-surface: var(--ic-palette-neutral-0);
+  --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-20);
+  --ic-color-outline: var(--ic-palette-neutral-variant-30);
+  --ic-color-outline-variant: var(--ic-palette-neutral-variant-50);
+  --ic-color-rim: var(--ic-palette-neutral-variant-60);
+  --ic-color-primary: var(--ic-palette-primary-30);
+  --ic-color-on-primary: var(--ic-palette-primary-100);
+  --ic-color-primary-container: var(--ic-palette-primary-30);
+  --ic-color-on-primary-container: var(--ic-palette-primary-100);
+  --ic-color-secondary: var(--ic-palette-secondary-30);
+  --ic-color-on-secondary: var(--ic-palette-secondary-100);
+  --ic-color-secondary-container: var(--ic-palette-secondary-30);
+  --ic-color-on-secondary-container: var(--ic-palette-secondary-100);
+  --ic-color-tertiary: var(--ic-palette-tertiary-30);
+  --ic-color-on-tertiary: var(--ic-palette-tertiary-100);
+  --ic-color-tertiary-container: var(--ic-palette-tertiary-30);
+  --ic-color-on-tertiary-container: var(--ic-palette-tertiary-100);
+  --ic-color-signal: var(--ic-palette-tertiary-30);
+  --ic-color-error: var(--ic-palette-error-30);
+  --ic-color-on-error: var(--ic-palette-error-100);
+  --ic-color-error-container: var(--ic-palette-error-30);
+  --ic-color-on-error-container: var(--ic-palette-error-100);
+  --ic-color-success: var(--ic-palette-success-30);
+  --ic-color-on-success: var(--ic-palette-success-100);
+  --ic-color-success-container: var(--ic-palette-success-30);
+  --ic-color-on-success-container: var(--ic-palette-success-100);
+  --ic-color-inverse-surface: var(--ic-palette-neutral-10);
+  --ic-color-inverse-on-surface: var(--ic-palette-neutral-100);
+  --ic-color-inverse-primary: var(--ic-palette-primary-90);
+  --ic-color-scrim: var(--ic-palette-neutral-0);
+  --ic-color-shadow: var(--ic-palette-neutral-0);
+  color-scheme: light;
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="standard"]):not([data-theme="dark"]) {
+    --ic-color-surface: var(--ic-palette-neutral-99);
+    --ic-color-surface-dim: var(--ic-palette-neutral-85);
+    --ic-color-surface-bright: var(--ic-palette-neutral-99);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-100);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-96);
+    --ic-color-surface-container: var(--ic-palette-neutral-94);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-90);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-86);
+    --ic-color-on-surface: var(--ic-palette-neutral-0);
+    --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-20);
+    --ic-color-outline: var(--ic-palette-neutral-variant-30);
+    --ic-color-outline-variant: var(--ic-palette-neutral-variant-50);
+    --ic-color-rim: var(--ic-palette-neutral-variant-60);
+    --ic-color-primary: var(--ic-palette-primary-30);
+    --ic-color-on-primary: var(--ic-palette-primary-100);
+    --ic-color-primary-container: var(--ic-palette-primary-30);
+    --ic-color-on-primary-container: var(--ic-palette-primary-100);
+    --ic-color-secondary: var(--ic-palette-secondary-30);
+    --ic-color-on-secondary: var(--ic-palette-secondary-100);
+    --ic-color-secondary-container: var(--ic-palette-secondary-30);
+    --ic-color-on-secondary-container: var(--ic-palette-secondary-100);
+    --ic-color-tertiary: var(--ic-palette-tertiary-30);
+    --ic-color-on-tertiary: var(--ic-palette-tertiary-100);
+    --ic-color-tertiary-container: var(--ic-palette-tertiary-30);
+    --ic-color-on-tertiary-container: var(--ic-palette-tertiary-100);
+    --ic-color-signal: var(--ic-palette-tertiary-30);
+    --ic-color-error: var(--ic-palette-error-30);
+    --ic-color-on-error: var(--ic-palette-error-100);
+    --ic-color-error-container: var(--ic-palette-error-30);
+    --ic-color-on-error-container: var(--ic-palette-error-100);
+    --ic-color-success: var(--ic-palette-success-30);
+    --ic-color-on-success: var(--ic-palette-success-100);
+    --ic-color-success-container: var(--ic-palette-success-30);
+    --ic-color-on-success-container: var(--ic-palette-success-100);
+    --ic-color-inverse-surface: var(--ic-palette-neutral-10);
+    --ic-color-inverse-on-surface: var(--ic-palette-neutral-100);
+    --ic-color-inverse-primary: var(--ic-palette-primary-90);
+    --ic-color-scrim: var(--ic-palette-neutral-0);
+    --ic-color-shadow: var(--ic-palette-neutral-0);
+    color-scheme: light;
+  }
+}
+:root[data-contrast="high"][data-theme="dark"] {
+  --ic-color-surface: var(--ic-palette-neutral-4);
+  --ic-color-surface-dim: var(--ic-palette-neutral-4);
+  --ic-color-surface-bright: var(--ic-palette-neutral-24);
+  --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+  --ic-color-surface-container-low: var(--ic-palette-neutral-8);
+  --ic-color-surface-container: var(--ic-palette-neutral-10);
+  --ic-color-surface-container-high: var(--ic-palette-neutral-14);
+  --ic-color-surface-container-highest: var(--ic-palette-neutral-20);
+  --ic-color-on-surface: var(--ic-palette-neutral-100);
+  --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-92);
+  --ic-color-outline: var(--ic-palette-neutral-variant-80);
+  --ic-color-outline-variant: var(--ic-palette-neutral-variant-60);
+  --ic-color-rim: var(--ic-palette-neutral-variant-50);
+  --ic-color-primary: var(--ic-palette-primary-90);
+  --ic-color-on-primary: var(--ic-palette-primary-0);
+  --ic-color-primary-container: var(--ic-palette-primary-90);
+  --ic-color-on-primary-container: var(--ic-palette-primary-0);
+  --ic-color-secondary: var(--ic-palette-secondary-90);
+  --ic-color-on-secondary: var(--ic-palette-secondary-0);
+  --ic-color-secondary-container: var(--ic-palette-secondary-90);
+  --ic-color-on-secondary-container: var(--ic-palette-secondary-0);
+  --ic-color-tertiary: var(--ic-palette-tertiary-90);
+  --ic-color-on-tertiary: var(--ic-palette-tertiary-0);
+  --ic-color-tertiary-container: var(--ic-palette-tertiary-90);
+  --ic-color-on-tertiary-container: var(--ic-palette-tertiary-0);
+  --ic-color-signal: var(--ic-palette-tertiary-90);
+  --ic-color-error: var(--ic-palette-error-90);
+  --ic-color-on-error: var(--ic-palette-error-0);
+  --ic-color-error-container: var(--ic-palette-error-90);
+  --ic-color-on-error-container: var(--ic-palette-error-0);
+  --ic-color-success: var(--ic-palette-success-90);
+  --ic-color-on-success: var(--ic-palette-success-0);
+  --ic-color-success-container: var(--ic-palette-success-90);
+  --ic-color-on-success-container: var(--ic-palette-success-0);
+  --ic-color-inverse-surface: var(--ic-palette-neutral-100);
+  --ic-color-inverse-on-surface: var(--ic-palette-neutral-0);
+  --ic-color-inverse-primary: var(--ic-palette-primary-30);
+  --ic-color-scrim: var(--ic-palette-neutral-0);
+  --ic-color-shadow: var(--ic-palette-neutral-0);
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-contrast="high"]:not([data-theme="light"]) {
+    --ic-color-surface: var(--ic-palette-neutral-4);
+    --ic-color-surface-dim: var(--ic-palette-neutral-4);
+    --ic-color-surface-bright: var(--ic-palette-neutral-24);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-8);
+    --ic-color-surface-container: var(--ic-palette-neutral-10);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-14);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-20);
+    --ic-color-on-surface: var(--ic-palette-neutral-100);
+    --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-92);
+    --ic-color-outline: var(--ic-palette-neutral-variant-80);
+    --ic-color-outline-variant: var(--ic-palette-neutral-variant-60);
+    --ic-color-rim: var(--ic-palette-neutral-variant-50);
+    --ic-color-primary: var(--ic-palette-primary-90);
+    --ic-color-on-primary: var(--ic-palette-primary-0);
+    --ic-color-primary-container: var(--ic-palette-primary-90);
+    --ic-color-on-primary-container: var(--ic-palette-primary-0);
+    --ic-color-secondary: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary: var(--ic-palette-secondary-0);
+    --ic-color-secondary-container: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary-container: var(--ic-palette-secondary-0);
+    --ic-color-tertiary: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary: var(--ic-palette-tertiary-0);
+    --ic-color-tertiary-container: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary-container: var(--ic-palette-tertiary-0);
+    --ic-color-signal: var(--ic-palette-tertiary-90);
+    --ic-color-error: var(--ic-palette-error-90);
+    --ic-color-on-error: var(--ic-palette-error-0);
+    --ic-color-error-container: var(--ic-palette-error-90);
+    --ic-color-on-error-container: var(--ic-palette-error-0);
+    --ic-color-success: var(--ic-palette-success-90);
+    --ic-color-on-success: var(--ic-palette-success-0);
+    --ic-color-success-container: var(--ic-palette-success-90);
+    --ic-color-on-success-container: var(--ic-palette-success-0);
+    --ic-color-inverse-surface: var(--ic-palette-neutral-100);
+    --ic-color-inverse-on-surface: var(--ic-palette-neutral-0);
+    --ic-color-inverse-primary: var(--ic-palette-primary-30);
+    --ic-color-scrim: var(--ic-palette-neutral-0);
+    --ic-color-shadow: var(--ic-palette-neutral-0);
+    color-scheme: dark;
+  }
+}
+@media (prefers-contrast: more) {
+  :root:not([data-contrast="standard"])[data-theme="dark"] {
+    --ic-color-surface: var(--ic-palette-neutral-4);
+    --ic-color-surface-dim: var(--ic-palette-neutral-4);
+    --ic-color-surface-bright: var(--ic-palette-neutral-24);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-8);
+    --ic-color-surface-container: var(--ic-palette-neutral-10);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-14);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-20);
+    --ic-color-on-surface: var(--ic-palette-neutral-100);
+    --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-92);
+    --ic-color-outline: var(--ic-palette-neutral-variant-80);
+    --ic-color-outline-variant: var(--ic-palette-neutral-variant-60);
+    --ic-color-rim: var(--ic-palette-neutral-variant-50);
+    --ic-color-primary: var(--ic-palette-primary-90);
+    --ic-color-on-primary: var(--ic-palette-primary-0);
+    --ic-color-primary-container: var(--ic-palette-primary-90);
+    --ic-color-on-primary-container: var(--ic-palette-primary-0);
+    --ic-color-secondary: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary: var(--ic-palette-secondary-0);
+    --ic-color-secondary-container: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary-container: var(--ic-palette-secondary-0);
+    --ic-color-tertiary: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary: var(--ic-palette-tertiary-0);
+    --ic-color-tertiary-container: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary-container: var(--ic-palette-tertiary-0);
+    --ic-color-signal: var(--ic-palette-tertiary-90);
+    --ic-color-error: var(--ic-palette-error-90);
+    --ic-color-on-error: var(--ic-palette-error-0);
+    --ic-color-error-container: var(--ic-palette-error-90);
+    --ic-color-on-error-container: var(--ic-palette-error-0);
+    --ic-color-success: var(--ic-palette-success-90);
+    --ic-color-on-success: var(--ic-palette-success-0);
+    --ic-color-success-container: var(--ic-palette-success-90);
+    --ic-color-on-success-container: var(--ic-palette-success-0);
+    --ic-color-inverse-surface: var(--ic-palette-neutral-100);
+    --ic-color-inverse-on-surface: var(--ic-palette-neutral-0);
+    --ic-color-inverse-primary: var(--ic-palette-primary-30);
+    --ic-color-scrim: var(--ic-palette-neutral-0);
+    --ic-color-shadow: var(--ic-palette-neutral-0);
+    color-scheme: dark;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  :root:not([data-contrast="standard"]):not([data-theme="light"]) {
+    --ic-color-surface: var(--ic-palette-neutral-4);
+    --ic-color-surface-dim: var(--ic-palette-neutral-4);
+    --ic-color-surface-bright: var(--ic-palette-neutral-24);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-8);
+    --ic-color-surface-container: var(--ic-palette-neutral-10);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-14);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-20);
+    --ic-color-on-surface: var(--ic-palette-neutral-100);
+    --ic-color-on-surface-variant: var(--ic-palette-neutral-variant-92);
+    --ic-color-outline: var(--ic-palette-neutral-variant-80);
+    --ic-color-outline-variant: var(--ic-palette-neutral-variant-60);
+    --ic-color-rim: var(--ic-palette-neutral-variant-50);
+    --ic-color-primary: var(--ic-palette-primary-90);
+    --ic-color-on-primary: var(--ic-palette-primary-0);
+    --ic-color-primary-container: var(--ic-palette-primary-90);
+    --ic-color-on-primary-container: var(--ic-palette-primary-0);
+    --ic-color-secondary: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary: var(--ic-palette-secondary-0);
+    --ic-color-secondary-container: var(--ic-palette-secondary-90);
+    --ic-color-on-secondary-container: var(--ic-palette-secondary-0);
+    --ic-color-tertiary: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary: var(--ic-palette-tertiary-0);
+    --ic-color-tertiary-container: var(--ic-palette-tertiary-90);
+    --ic-color-on-tertiary-container: var(--ic-palette-tertiary-0);
+    --ic-color-signal: var(--ic-palette-tertiary-90);
+    --ic-color-error: var(--ic-palette-error-90);
+    --ic-color-on-error: var(--ic-palette-error-0);
+    --ic-color-error-container: var(--ic-palette-error-90);
+    --ic-color-on-error-container: var(--ic-palette-error-0);
+    --ic-color-success: var(--ic-palette-success-90);
+    --ic-color-on-success: var(--ic-palette-success-0);
+    --ic-color-success-container: var(--ic-palette-success-90);
+    --ic-color-on-success-container: var(--ic-palette-success-0);
+    --ic-color-inverse-surface: var(--ic-palette-neutral-100);
+    --ic-color-inverse-on-surface: var(--ic-palette-neutral-0);
+    --ic-color-inverse-primary: var(--ic-palette-primary-30);
+    --ic-color-scrim: var(--ic-palette-neutral-0);
+    --ic-color-shadow: var(--ic-palette-neutral-0);
+    color-scheme: dark;
+  }
+}
+[data-density="compact"] {
+  --ic-control-sm: 28px;
+  --ic-control-md: 32px;
+  --ic-control-lg: 44px;
+  --ic-field: 36px;
+  --ic-row: 36px;
+}
+[data-motion="productive"] {
+  --ic-spring-fast: var(--ic-easing-standard);
+  --ic-spring-default: var(--ic-easing-standard);
+  --ic-spring-slow: var(--ic-easing-standard);
+  --ic-spring-fast-duration: var(--ic-duration-quick);
+  --ic-spring-default-duration: var(--ic-duration-short);
+  --ic-spring-slow-duration: var(--ic-duration-medium);
+}
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ic-spring-fast: var(--ic-easing-standard);
+    --ic-spring-default: var(--ic-easing-standard);
+    --ic-spring-slow: var(--ic-easing-standard);
+    --ic-spring-fast-duration: var(--ic-duration-quick);
+    --ic-spring-default-duration: var(--ic-duration-short);
+    --ic-spring-slow-duration: var(--ic-duration-medium);
+  }
+}
+
+/* ---- compat ---- */
+/* The nv-* names the components (and products written for the first Icyus) use, given Icyus 2's
+   values. The first Icyus's own motion (a marker travelling between items, content gliding in
+   from the side, driven by icyus.js) is off: Icyus 2 moves its own way (base.css, motion.js). */
+:root {
+  --nv-brand: var(--ic-color-primary);
+  --nv-color-background: var(--ic-color-surface);
+  --nv-color-background-subtle: var(--ic-color-surface-container-low);
+  --nv-color-surface: var(--ic-color-surface-container-low);
+  --nv-color-surface-hover: color-mix(in srgb, var(--ic-color-on-surface) 8%, var(--ic-color-surface-container-low));
+  --nv-color-surface-elevated: var(--ic-color-surface-container-high);
+  --nv-color-surface-inset: var(--ic-color-surface-container-highest);
+  --nv-color-text-primary: var(--ic-color-on-surface);
+  --nv-color-text-secondary: var(--ic-color-on-surface-variant);
+  --nv-color-text-tertiary: color-mix(in srgb, var(--ic-color-on-surface-variant) 75%, transparent);
+  --nv-color-accent: var(--ic-color-primary);
+  --nv-color-accent-text: var(--ic-color-primary);
+  --nv-color-border: var(--ic-color-outline-variant);
+  --nv-color-border-subtle: var(--ic-color-rim);
+  --nv-color-border-strong: var(--ic-color-outline);
+  --nv-color-material-border: var(--ic-color-rim);
+  --nv-color-material-frosted: var(--ic-color-surface-container-high);
+  --nv-color-danger: var(--ic-color-error);
+  --nv-color-danger-text: var(--ic-color-error);
+  --nv-color-success-text: var(--ic-color-success);
+  --nv-color-focus-ring: var(--ic-color-signal);
+  --nv-color-shadow-ambient: rgb(0 0 0 / 0.2);
+  --nv-focus-ring: 0 0 0 2px var(--ic-color-surface), 0 0 0 4px var(--ic-color-signal);
+
+  --nv-font-family-sans: var(--ic-font-sans);
+  --nv-font-family-mono: var(--ic-font-mono);
+  --nv-font-mono: var(--ic-font-mono);
+  --nv-font-size-xs: var(--ic-type-body-sm-size);
+  --nv-font-size-sm: var(--ic-type-body-md-size);
+  --nv-font-size-md: var(--ic-type-body-lg-size);
+  --nv-font-size-lg: 1.125rem;
+  --nv-font-size-xl: var(--ic-type-title-lg-size);
+  --nv-font-size-2xl: var(--ic-type-headline-md-size);
+  --nv-font-size-3xl: var(--ic-type-display-sm-size);
+  --nv-font-size-4xl: var(--ic-type-display-md-size);
+
+  --nv-space-0-5: var(--ic-space-0-5);
+  --nv-space-1: var(--ic-space-1);
+  --nv-space-1-5: var(--ic-space-1-5);
+  --nv-space-1_5: var(--ic-space-1-5);
+  --nv-space-2: var(--ic-space-2);
+  --nv-space-3: var(--ic-space-3);
+  --nv-space-4: var(--ic-space-4);
+  --nv-space-5: var(--ic-space-5);
+  --nv-space-6: var(--ic-space-6);
+  --nv-space-8: var(--ic-space-8);
+  --nv-space-10: var(--ic-space-10);
+  --nv-space-12: var(--ic-space-12);
+  --nv-space-16: var(--ic-space-16);
+
+  --nv-radius-sm: var(--ic-shape-sm);
+  --nv-radius-md: var(--ic-shape-md);
+  --nv-radius-lg: var(--ic-shape-lg);
+  --nv-radius-xl: var(--ic-shape-xl);
+  --nv-radius-full: var(--ic-shape-full);
+
+  --nv-duration-quick: var(--ic-duration-quick);
+  --nv-duration-fast: var(--ic-duration-quick);
+  --nv-ease-standard: var(--ic-easing-effects);
+  --nv-ease-spring: var(--ic-spring-fast);
+  --nv-ease-emphasized: var(--ic-spring-default);
+  --nv-ease-entrance: var(--ic-easing-enter);
+  --nv-lift-hover: 0px;
+  --nv-press-scale: 1;
+  --nv-duration-travel: 0ms;
+  --nv-duration-expand: 0ms;
+  --nv-travel-lg: 0px;
+  --nv-travel-md: 0px;
+}
+
+
+/* ---- base ---- */
+html {
+  background: var(--ic-color-surface);
+  color: var(--ic-color-on-surface);
+  font: var(--ic-type-body-lg);
+  letter-spacing: var(--ic-type-body-lg-tracking);
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--ic-color-primary);
+  accent-color: var(--ic-color-primary);
+}
+body { background: var(--ic-color-surface); margin: 0; }
+a { color: var(--ic-color-primary); text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+::selection { background: var(--ic-color-primary-container); color: var(--ic-color-on-primary-container); }
+button, input, select, textarea { font: inherit; color: inherit; letter-spacing: inherit; }
+code, kbd, samp, pre { font-family: var(--ic-font-mono); font-size: 0.92em; font-variant-ligatures: none; }
+kbd {
+  display: inline-block; padding: 0 0.4em; border-radius: var(--ic-shape-xs);
+  background: var(--ic-color-surface-container-highest); box-shadow: inset 0 -1px 0 var(--ic-color-outline-variant);
+}
+
+/* The focus ring is the 'you are here' colour (signal): the accent's opposite, so it shows on
+   anything, the accent included. A gap of the page's colour keeps it apart from what it rings. */
+:focus-visible {
+  outline: 2px solid var(--ic-color-signal);
+  outline-offset: 2px;
+}
+
+/* ---- text styles: the type scale as classes, and the headings that use it ---- */
+.ic-display-lg, .ic-display-md, .ic-display-sm, .ic-headline-lg, .ic-headline-md, .ic-headline-sm,
+.ic-title-lg, .ic-title-md, .ic-title-sm, .ic-body-lg, .ic-body-md, .ic-body-sm, .ic-label-lg, .ic-label-md, .ic-label-sm,
+h1, h2, h3, h4 { margin: 0; text-wrap: balance; }
+.ic-display-lg { font: var(--ic-type-display-lg); letter-spacing: var(--ic-type-display-lg-tracking); font-stretch: var(--ic-type-display-lg-width); }
+.ic-display-md { font: var(--ic-type-display-md); letter-spacing: var(--ic-type-display-md-tracking); font-stretch: var(--ic-type-display-md-width); }
+.ic-display-sm { font: var(--ic-type-display-sm); letter-spacing: var(--ic-type-display-sm-tracking); font-stretch: var(--ic-type-display-sm-width); }
+h1, .ic-headline-lg { font: var(--ic-type-headline-lg); letter-spacing: var(--ic-type-headline-lg-tracking); font-stretch: var(--ic-type-headline-lg-width); }
+h2, .ic-headline-md { font: var(--ic-type-headline-md); letter-spacing: var(--ic-type-headline-md-tracking); font-stretch: var(--ic-type-headline-md-width); }
+.ic-headline-sm { font: var(--ic-type-headline-sm); letter-spacing: var(--ic-type-headline-sm-tracking); font-stretch: var(--ic-type-headline-sm-width); }
+h3, .ic-title-lg { font: var(--ic-type-title-lg); letter-spacing: var(--ic-type-title-lg-tracking); font-stretch: var(--ic-type-title-lg-width); }
+h4, .ic-title-md { font: var(--ic-type-title-md); letter-spacing: var(--ic-type-title-md-tracking); }
+.ic-title-sm { font: var(--ic-type-title-sm); letter-spacing: var(--ic-type-title-sm-tracking); }
+.ic-body-lg { font: var(--ic-type-body-lg); letter-spacing: var(--ic-type-body-lg-tracking); }
+.ic-body-md { font: var(--ic-type-body-md); letter-spacing: var(--ic-type-body-md-tracking); }
+.ic-body-sm { font: var(--ic-type-body-sm); letter-spacing: var(--ic-type-body-sm-tracking); }
+.ic-label-lg { font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); }
+.ic-label-md { font: var(--ic-type-label-md); letter-spacing: var(--ic-type-label-md-tracking); }
+.ic-label-sm { font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); font-stretch: var(--ic-type-label-sm-width); text-transform: uppercase; }
+
+.nv-text-secondary, .ic-text-secondary { color: var(--ic-color-on-surface-variant); }
+.nv-text-danger { color: var(--ic-color-error); }
+.nv-visually-hidden {
+  position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+.nv-stack { display: flex; flex-direction: column; gap: var(--nv-space-4); }
+.nv-stack--loose { gap: var(--nv-space-6); }
+.nv-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nv-space-2); }
+.nv-divider { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--nv-space-2) 0; }
+
+/* ---- motion ----
+   Things that appear grow in from a little smaller with a spring, settling into place: never
+   slide in from the side. Lists come in one after another (icyus.js marks them; so does
+   motion.js for [data-ic-arrive] lists). */
+.nv-reveal-group > [data-nv-reveal="pending"], [data-ic-arrive] > .ic-pending { opacity: 0; }
+.nv-reveal-group > [data-nv-reveal="shown"], [data-ic-arrive] > .ic-shown {
+  animation: ic-arrive var(--ic-spring-default-duration) var(--ic-spring-default) calc(var(--nv-reveal-index, var(--ic-index, 0)) * 35ms) backwards;
+}
+@keyframes ic-arrive { from { opacity: 0; scale: 0.94; } }
+
+/* the ripple: a press spreads out from where it was pressed (motion.js adds the wave) */
+.ic-wave {
+  position: absolute; z-index: -1; pointer-events: none;
+  inline-size: var(--ic-wave-size); block-size: var(--ic-wave-size);
+  inset-inline-start: var(--ic-wave-x); inset-block-start: var(--ic-wave-y);
+  margin: calc(var(--ic-wave-size) / -2) 0 0 calc(var(--ic-wave-size) / -2);
+  border-radius: 50%; background: currentColor; opacity: var(--ic-state-pressed);
+  animation: ic-wave var(--ic-spring-slow-duration) var(--ic-easing-enter) forwards;
+}
+.ic-wave.ic-wave--out { animation: ic-wave var(--ic-spring-slow-duration) var(--ic-easing-enter) forwards, ic-wave-out var(--ic-duration-short) var(--ic-easing-effects) forwards; }
+@keyframes ic-wave { from { scale: 0.1; } to { scale: 1; } }
+@keyframes ic-wave-out { to { opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-wave { display: none; }
+  .nv-reveal-group > [data-nv-reveal="shown"], [data-ic-arrive] > .ic-shown { animation: none; }
+}
+
+
+/* ---- button ---- */
+/* Pills, as Material 3 Expressive. Under the pointer a state layer; pressed, a ripple from the
+   press and every corner tightens (shape morphing). The main button 'drifts' under the pointer:
+   its forward corner sharpens, so it leans the way you read. */
+
+.nv-button {
+  --_bg: transparent;
+  --_fg: var(--ic-color-primary);
+  --_layer: var(--_fg);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--nv-space-2);
+  box-sizing: border-box;
+  min-block-size: var(--ic-control-md);
+  padding: 0 var(--nv-space-6);
+  border: 1px solid var(--ic-color-outline-variant);
+  border-radius: var(--ic-shape-full);
+  background: var(--_bg);
+  color: var(--_fg);
+  font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  overflow: hidden;
+  transition: border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
+              box-shadow var(--ic-duration-quick) var(--ic-easing-effects),
+              background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-button::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--_layer); opacity: 0;
+  transition: opacity var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-button:hover::before { opacity: var(--ic-state-hover); }
+.nv-button:focus-visible::before { opacity: var(--ic-state-focus); }
+.nv-button:active::before { opacity: var(--ic-state-pressed); }
+.nv-button:active:not(:disabled) { border-radius: var(--ic-shape-press); }
+.nv-button:disabled, .nv-button[aria-disabled="true"] {
+  cursor: default; opacity: 0.38; pointer-events: none;
+}
+.nv-button[aria-busy="true"] { cursor: progress; opacity: 0.7; }
+
+.nv-button--primary {
+  --_bg: var(--ic-color-primary); --_fg: var(--ic-color-on-primary);
+  border-color: transparent;
+}
+.nv-button--primary:hover { box-shadow: var(--ic-elevation-1); border-start-end-radius: var(--ic-shape-drift); }
+.nv-button--subtle {
+  --_bg: var(--ic-color-secondary-container); --_fg: var(--ic-color-on-secondary-container);
+  border-color: transparent;
+}
+.nv-button--ghost { border-color: transparent; padding-inline: var(--nv-space-3); }
+.nv-button--danger {
+  --_bg: var(--ic-color-error); --_fg: var(--ic-color-on-error); border-color: transparent;
+}
+/* no glass in Icyus: the first Icyus's frosted button is a tonal one here */
+.nv-button--frosted, .nv-button--tonal {
+  --_bg: var(--ic-color-primary-container); --_fg: var(--ic-color-on-primary-container); border-color: transparent;
+}
+.nv-button--float { box-shadow: var(--ic-elevation-3); }
+.nv-button--sm { min-block-size: var(--ic-control-sm); padding-inline: var(--nv-space-4); font: var(--ic-type-label-md); }
+.nv-button--lg { min-block-size: var(--ic-control-lg); padding-inline: var(--nv-space-8); font: var(--ic-type-title-md); }
+.nv-button--icon {
+  --_fg: var(--ic-color-on-surface-variant);
+  inline-size: var(--ic-control-md); padding: 0; border-color: transparent;
+}
+.nv-button--icon.nv-button--sm { inline-size: var(--ic-control-sm); }
+.nv-button--pill { border-radius: var(--ic-shape-full); }
+.nv-button--block { display: flex; inline-size: 100%; }
+.nv-button__icon { inline-size: 18px; block-size: 18px; flex: none; }
+.nv-button--icon .nv-button__icon { inline-size: 24px; block-size: 24px; }
+
+/* A connected button group: one row, the outer corners round; the chosen one filled, round,
+   and drifted. */
+.nv-button-group { display: inline-flex; gap: 2px; }
+.nv-button-group > .nv-button {
+  --_bg: var(--ic-color-surface-container-highest); --_fg: var(--ic-color-on-surface-variant);
+  border-color: transparent; border-radius: var(--ic-shape-sm); padding-inline: var(--nv-space-4);
+}
+.nv-button-group > .nv-button:first-child { border-start-start-radius: var(--ic-shape-full); border-end-start-radius: var(--ic-shape-full); }
+.nv-button-group > .nv-button:last-child { border-start-end-radius: var(--ic-shape-full); border-end-end-radius: var(--ic-shape-full); }
+.nv-button-group > .nv-button[aria-pressed="true"] {
+  --_bg: var(--ic-color-primary); --_fg: var(--ic-color-on-primary);
+  border-radius: var(--ic-shape-full); border-start-end-radius: var(--ic-shape-drift);
+}
+
+
+/* ---- card ---- */
+/* Cards are flat: a box colour and a thin edge, no shadow unless they float. A card you can
+   click gets a hover tint, a ripple, and tighter corners while pressed. A chosen card fills with
+   the calm accent, and its forward corner gets sharper ('drift'). */
+.nv-card {
+  --nv-card-tint: var(--ic-color-primary);
+  position: relative;
+  display: flex; flex-direction: column;
+  box-sizing: border-box;
+  border: 0; /* a card may be a <button>: not its default 3D edge */
+  border-radius: var(--ic-shape-lg);
+  background: var(--ic-color-surface-container-low);
+  box-shadow: inset 0 0 0 1px var(--ic-color-rim);
+  color: var(--ic-color-on-surface);
+  text-align: start;
+  transition: box-shadow var(--ic-duration-quick) var(--ic-easing-effects),
+              border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
+              background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-card__header { padding: var(--nv-space-5) var(--nv-space-6) 0; }
+.nv-card__title { margin: 0; font: var(--ic-type-title-lg); letter-spacing: var(--ic-type-title-lg-tracking); font-stretch: var(--ic-type-title-lg-width); }
+.nv-card__subtitle { margin: var(--nv-space-1) 0 0; color: var(--ic-color-on-surface-variant); font: var(--ic-type-body-md); }
+.nv-card__body { padding: var(--nv-space-4) var(--nv-space-6) var(--nv-space-6); }
+.nv-card__footer { display: flex; justify-content: flex-end; gap: var(--nv-space-2); padding: 0 var(--nv-space-6) var(--nv-space-5); }
+.nv-card--elevated { background: var(--ic-color-surface-container-low); box-shadow: var(--ic-elevation-1); }
+.nv-card--floating { background: var(--ic-color-surface-container-high); box-shadow: var(--ic-elevation-3); border-radius: var(--ic-shape-xl); }
+.nv-card--inset { background: var(--ic-color-surface-container-highest); box-shadow: none; border-radius: var(--ic-shape-lg); }
+.nv-card--outlined { background: transparent; box-shadow: inset 0 0 0 1px var(--ic-color-outline-variant); }
+.nv-card--flush > .nv-card__body { padding: 0; }
+.nv-card--interactive { cursor: pointer; isolation: isolate; overflow: hidden; }
+.nv-card--interactive::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  background: var(--ic-color-on-surface); opacity: 0;
+  transition: opacity var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-card--interactive:hover::after { opacity: var(--ic-state-hover); }
+.nv-card--interactive:active::after { opacity: var(--ic-state-pressed); }
+.nv-card--interactive:active { border-radius: var(--ic-shape-md); }
+/* the one that is chosen */
+.nv-card--glow, .nv-card--lit, .nv-card[aria-checked="true"], .nv-card[aria-pressed="true"] {
+  background: var(--ic-color-secondary-container);
+  color: var(--ic-color-on-secondary-container);
+  box-shadow: inset 0 0 0 2px var(--ic-color-primary);
+  border-start-end-radius: var(--ic-shape-drift);
+}
+/* No glass in Icyus: the first Icyus's frosted and glass looks are solid here. */
+.nv-card--frosted { background: var(--ic-color-surface-container); }
+
+.nv-surface, .nv-material-solid { background: var(--ic-color-surface-container-low); border-radius: var(--ic-shape-lg); }
+.nv-material-elevated { background: var(--ic-color-surface-container-high); box-shadow: var(--ic-elevation-1); }
+.nv-material-inset { background: var(--ic-color-surface-container-highest); }
+.nv-material-glaze, .nv-material-frost-ice, .nv-material-frosted, .nv-material-clear-ice, .nv-material-glass, .nv-material-deep-ice {
+  background: var(--ic-color-surface-container-high);
+  color: var(--ic-color-on-surface);
+}
+
+/* An area to show something off. The bright one has a soft glow of the accent and its opposite
+   colour in two corners: use it once per screen at most. */
+.nv-bed {
+  border-radius: var(--ic-shape-xl);
+  background: var(--ic-color-surface-container);
+}
+.nv-bed--quiet { background: var(--ic-color-surface-container-low); }
+.nv-bed--vivid, .ic-hero {
+  background:
+    radial-gradient(90% 120% at 100% 0%, color-mix(in oklab, var(--ic-color-tertiary-container) 85%, transparent), transparent 60%),
+    radial-gradient(80% 100% at 0% 100%, var(--ic-color-primary-container), transparent 70%),
+    var(--ic-color-surface-container);
+}
+
+
+/* ---- field ---- */
+/* Text fields are filled boxes with rounded corners and no border line; a hover tint, and when
+   you type in one, a 2px accent line around it. */
+
+.nv-field { display: flex; flex-direction: column; gap: var(--nv-space-1); }
+.nv-field__label { font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); color: var(--ic-color-on-surface-variant); }
+.nv-field__hint { font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }
+.nv-field__error { margin: 0; font: var(--ic-type-body-sm); color: var(--ic-color-error); min-block-size: 1em; }
+
+.nv-input {
+  box-sizing: border-box;
+  min-block-size: var(--ic-field);
+  padding: 0 var(--nv-space-4);
+  border: 0;
+  border-radius: var(--ic-shape-md);
+  background: var(--ic-color-surface-container-highest);
+  color: var(--ic-color-on-surface);
+  font: var(--ic-type-body-lg);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
+              box-shadow var(--ic-duration-quick) var(--ic-easing-effects);
+}
+textarea.nv-input { padding-block: var(--nv-space-3); }
+.nv-input::placeholder { color: var(--ic-color-on-surface-variant); }
+.nv-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 6%, var(--ic-color-surface-container-highest)); }
+.nv-input:focus, .nv-input:focus-visible {
+  outline: none; box-shadow: inset 0 0 0 2px var(--ic-color-primary);
+}
+.nv-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-error); }
+.nv-input:disabled { opacity: 0.38; }
+.nv-input--sm { min-block-size: var(--ic-control-md); font: var(--ic-type-body-md); }
+.nv-input--lg { min-block-size: var(--ic-control-lg); }
+input[type="search"].nv-input { border-radius: var(--ic-shape-full); background: var(--ic-color-surface-container-high); }
+input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, var(--ic-color-surface-container-high)); }
+.nv-input--color {
+  inline-size: 48px; padding: 4px; border-radius: var(--ic-shape-md); cursor: pointer;
+}
+.nv-input--color::-webkit-color-swatch-wrapper { padding: 0; }
+.nv-input--color::-webkit-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
+
+.nv-input-group { display: flex; align-items: center; position: relative; }
+.nv-input-group > .nv-input { flex: 1; }
+.nv-input-group__affix { position: absolute; inset-inline-end: var(--nv-space-4); color: var(--ic-color-on-surface-variant); }
+.nv-input-group__affix:first-child { inset-inline: var(--nv-space-4) auto; }
+
+.nv-select { position: relative; display: block; }
+.nv-select > select.nv-input { appearance: none; inline-size: 100%; padding-inline-end: 40px; }
+.nv-select::after {
+  content: ""; position: absolute; inset-inline-end: 18px; inset-block-start: 50%;
+  border: 5px solid transparent; border-block-start-color: var(--ic-color-on-surface-variant);
+  translate: 0 -25%; pointer-events: none;
+}
+
+/* the picker: a field that opens a list, its arrow turning */
+.nv-picker {
+  display: flex; align-items: center; justify-content: space-between; text-align: start; cursor: pointer;
+  padding-inline-end: 44px; position: relative;
+}
+.nv-picker::after {
+  content: ""; position: absolute; inset-inline-end: 18px; inset-block-start: 50%;
+  border: 5px solid transparent; border-block-start-color: var(--ic-color-on-surface-variant);
+  translate: 0 -25%;
+  transition: rotate var(--ic-spring-fast-duration) var(--ic-spring-fast), translate var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-picker[aria-expanded="true"]::after { rotate: 180deg; translate: 0 -75%; }
+.nv-picker[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-primary); border-end-start-radius: var(--ic-shape-xs); border-end-end-radius: var(--ic-shape-xs); }
+.nv-picker[data-empty] { color: var(--ic-color-on-surface-variant); }
+
+
+/* ---- selection ---- */
+.nv-choice { display: inline-flex; align-items: center; gap: var(--nv-space-3); cursor: pointer; }
+
+/* Switch: a track and a round handle. The handle grows when it's on, and grows more while you
+   press it; it moves with a spring. */
+.nv-switch {
+  appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
+  inline-size: 52px; block-size: 32px; border-radius: var(--ic-shape-full);
+  background: var(--ic-color-surface-container-highest);
+  box-shadow: inset 0 0 0 2px var(--ic-color-outline);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
+              box-shadow var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-switch::before {
+  content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 16px;
+  inline-size: 16px; block-size: 16px; border-radius: 50%;
+  background: var(--ic-color-outline);
+  translate: -50% -50%;
+  transition: inset-inline-start var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              block-size var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-switch:checked { background: var(--ic-color-primary); box-shadow: none; }
+.nv-switch:checked::before { inset-inline-start: 36px; inline-size: 24px; block-size: 24px; background: var(--ic-color-on-primary); }
+.nv-switch:active::before { inline-size: 28px; block-size: 28px; }
+.nv-switch:hover::before { background: var(--ic-color-on-surface-variant); }
+.nv-switch:checked:hover::before { background: var(--ic-color-primary-container); }
+
+.nv-checkbox, .nv-radio {
+  appearance: none; flex: none; margin: 0; cursor: pointer; position: relative;
+  inline-size: 18px; block-size: 18px;
+  border: 2px solid var(--ic-color-on-surface-variant);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
+              border-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-checkbox { border-radius: var(--ic-shape-xs); }
+.nv-checkbox:active { border-radius: 50%; }
+.nv-checkbox:checked, .nv-checkbox:indeterminate { background: var(--ic-color-primary); border-color: var(--ic-color-primary); }
+.nv-checkbox:checked::after {
+  content: ""; position: absolute; inset: 1px 4px 4px; border: solid var(--ic-color-on-primary);
+  border-width: 0 2px 2px 0; rotate: 45deg;
+}
+.nv-checkbox:indeterminate::after { content: ""; position: absolute; inset: 6px 2px; background: var(--ic-color-on-primary); }
+.nv-radio { border-radius: 50%; }
+.nv-radio::after {
+  content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ic-color-primary); scale: 0;
+  transition: scale var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-radio:checked { border-color: var(--ic-color-primary); }
+.nv-radio:checked::after { scale: 1; }
+.nv-checkbox:hover, .nv-radio:hover { box-shadow: 0 0 0 11px color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
+
+/* slider: a thick active track, a line of a handle with a gap around it */
+.nv-slider {
+  appearance: none; margin: 0; block-size: 44px; background: transparent; cursor: pointer;
+  --_thumb: 4px;
+  --_fill: var(--nv-slider-pos, 50%);
+}
+.nv-slider::-webkit-slider-runnable-track {
+  block-size: 16px; border-radius: var(--ic-shape-full);
+  /* the filled part fades from the accent towards its opposite colour */
+  background: linear-gradient(to right, var(--ic-color-primary) 40%, color-mix(in oklab, var(--ic-color-primary), var(--ic-color-signal) 70%)) 0 0 / var(--_fill) 100% no-repeat,
+              var(--ic-color-secondary-container);
+}
+.nv-slider::-webkit-slider-thumb {
+  appearance: none; inline-size: 4px; block-size: 44px; margin-block-start: -14px; border-radius: 2px;
+  background: var(--ic-color-primary); box-shadow: 0 0 0 6px var(--ic-color-surface-container-low);
+  transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-slider:active::-webkit-slider-thumb { inline-size: 2px; }
+
+
+/* ---- nav ---- */
+/* Navigation: items are pills. The chosen one gets an indicator that grows out from its start
+   (the side you read from) with a spring, then its forward corner sharpens ('drift'), so the
+   choice looks like it moves forward. It never slides over from the previous item. */
+
+.nv-nav { display: flex; align-items: center; gap: var(--nv-space-2); }
+.nv-nav--vertical {
+  flex-direction: column; align-items: stretch; gap: var(--nv-space-1);
+  inline-size: 15rem; block-size: 100svh; box-sizing: border-box; overflow-y: auto;
+  padding: var(--nv-space-4) var(--nv-space-3);
+  background: var(--ic-color-surface-container-low);
+}
+.nv-nav--inline { padding: var(--nv-space-1); }
+.nv-nav__brand { margin: 0 0 var(--nv-space-2); padding: var(--nv-space-3) var(--nv-space-4); font: var(--ic-type-title-lg); font-stretch: 115%; letter-spacing: -0.01em; }
+.nv-nav__list { display: flex; gap: var(--nv-space-1); margin: 0; padding: 0; list-style: none; }
+.nv-nav--vertical .nv-nav__list { flex-direction: column; align-items: stretch; gap: var(--nv-space-1); }
+.nv-nav__item {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; gap: var(--nv-space-3);
+  min-block-size: var(--ic-row); box-sizing: border-box; padding: 0 var(--nv-space-4); overflow: hidden;
+  border: 0; border-radius: var(--ic-shape-full); background: none;
+  color: var(--ic-color-on-surface-variant); text-decoration: none;
+  font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); text-align: start; cursor: pointer;
+  transition: border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
+              color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-nav__item:active { border-radius: var(--ic-shape-press); }
+/* two layers: ::before the active indicator, ::after the state layer (hover, press) */
+.nv-nav__item::before, .nv-nav__item::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
+  transform-origin: 0% 50%;
+}
+.nv-nav__item:dir(rtl)::before { transform-origin: 100% 50%; }
+.nv-nav__item::after {
+  background: var(--ic-color-on-surface);
+  transition: opacity var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-nav__item:hover::after { opacity: var(--ic-state-hover); }
+.nv-nav__item:active::after { opacity: var(--ic-state-pressed); }
+.nv-nav__item[aria-current], .nv-nav__item--active, .nv-nav__item[aria-selected="true"] {
+  color: var(--ic-color-on-secondary-container); font-weight: var(--ic-weight-semibold);
+  border-start-end-radius: var(--ic-shape-drift);
+}
+.nv-nav__item[aria-current]::before, .nv-nav__item--active::before, .nv-nav__item[aria-selected="true"]::before {
+  background: var(--ic-color-secondary-container); opacity: 1;
+  animation: ic-indicator var(--ic-spring-default-duration) var(--ic-spring-default);
+}
+@keyframes ic-indicator { from { scale: 0.15 1; opacity: 0.3; } }
+.nv-nav__icon { inline-size: 24px; block-size: 24px; }
+.nv-nav__badge {
+  margin-inline-start: auto; font: var(--ic-type-label-md); padding: 0 6px; border-radius: var(--ic-shape-full);
+  background: var(--ic-color-error); color: var(--ic-color-on-error);
+}
+.nv-nav__section { margin: var(--nv-space-4) var(--nv-space-4) var(--nv-space-1); font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); font-stretch: var(--ic-type-label-sm-width); text-transform: uppercase; color: var(--ic-color-on-surface-variant); }
+.nv-nav__spacer { flex: 1; }
+
+/* Tabs: a row of labels. The chosen one is underlined by a short line that fades from the accent
+   to its opposite colour, growing out from its start. */
+.nv-nav-tabs {
+  display: flex; gap: 0; border-block-end: 1px solid var(--ic-color-outline-variant);
+}
+.nv-nav-tabs > .nv-nav__item { flex: 1; justify-content: center; border-radius: var(--ic-shape-md) var(--ic-shape-md) 0 0; color: var(--ic-color-on-surface-variant); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"] { color: var(--ic-color-primary); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"]::before {
+  background: linear-gradient(90deg, var(--ic-color-gradient-dawn)); opacity: 1;
+  inset: auto 20% 0; block-size: 3px; border-radius: 3px 3px 0 0;
+}
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"] { border-start-end-radius: var(--ic-shape-md); }
+.nv-tab-panel[hidden] { display: none; }
+.nv-tab-panel:not([hidden]) { animation: ic-fade-through var(--ic-spring-default-duration) var(--ic-easing-enter); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"]::before { animation: ic-tab-indicator var(--ic-spring-fast-duration) var(--ic-spring-fast); }
+@keyframes ic-tab-indicator { from { scale: 0 1; } }
+
+/* Switching what is shown: the new content fades in while growing from a little smaller
+   (Material's 'fade through'). */
+@keyframes ic-fade-through { 0%, 25% { opacity: 0; scale: 0.96; } }
+
+
+/* ---- menu ---- */
+.nv-menu-trigger { anchor-name: var(--nv-anchor); }
+.nv-menu {
+  position: fixed; inset: auto; margin: 0;
+  position-anchor: var(--nv-anchor);
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  margin-block-start: var(--nv-space-1);
+  min-inline-size: 12rem; max-inline-size: min(20rem, calc(100vw - 32px));
+  max-block-size: min(24rem, calc(100svh - 48px)); overflow-y: auto;
+  padding: var(--nv-space-1);
+  border: 0; border-radius: var(--ic-shape-lg);
+  background: var(--ic-color-surface-container);
+  color: var(--ic-color-on-surface);
+  box-shadow: var(--ic-elevation-2);
+  transform-origin: top left;
+}
+.nv-menu:dir(rtl) { transform-origin: top right; }
+/* A menu opens out of the corner nearest its button, with a spring; its rows follow just after. */
+.nv-menu:popover-open { animation: ic-menu-open var(--ic-spring-default-duration) var(--ic-spring-default); }
+.nv-menu:popover-open > * { animation: ic-menu-row var(--ic-spring-default-duration) var(--ic-easing-enter) 40ms backwards; }
+@keyframes ic-menu-open { from { opacity: 0; scale: 0.85 0.6; } }
+@keyframes ic-menu-row { from { opacity: 0; translate: 0 -4px; } }
+@supports not (anchor-name: --ic-test) { .nv-menu { inset: 0; margin: auto; } }
+.nv-menu--listbox { min-inline-size: anchor-size(width); }
+.nv-menu__item {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; gap: var(--nv-space-3); inline-size: 100%;
+  min-block-size: 44px; box-sizing: border-box; padding: 0 var(--nv-space-3); overflow: hidden;
+  border: 0; border-radius: var(--ic-shape-md); background: none;
+  color: var(--ic-color-on-surface); font: var(--ic-type-label-lg); text-align: start; cursor: pointer;
+}
+.nv-menu__item::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: var(--ic-color-on-surface); opacity: 0;
+}
+.nv-menu__item:hover::before, .nv-menu__item:focus-visible::before { opacity: var(--ic-state-hover); }
+.nv-menu__item:focus-visible { outline: none; }
+.nv-menu__item[aria-selected="true"], .nv-menu__item[aria-checked="true"] {
+  background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
+  border-start-end-radius: var(--ic-shape-drift);
+}
+.nv-menu__item--danger { color: var(--ic-color-error); }
+.nv-menu__separator { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--nv-space-1) var(--nv-space-3); }
+.nv-menu__label { padding: var(--nv-space-2) var(--nv-space-3); font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); text-transform: uppercase; color: var(--ic-color-on-surface-variant); }
+.nv-menu__shortcut { margin-inline-start: auto; color: var(--ic-color-on-surface-variant); }
+.nv-menu__search { margin-block-end: var(--nv-space-1); inline-size: 100%; }
+
+
+/* ---- dialog ---- */
+.nv-dialog {
+  box-sizing: border-box; inline-size: min(35rem, calc(100vw - 48px)); max-block-size: calc(100svh - 48px);
+  padding: 0; border: 0; border-radius: var(--ic-shape-xl);
+  background: var(--ic-color-surface-container-high); color: var(--ic-color-on-surface);
+  box-shadow: var(--ic-elevation-3);
+}
+/* A dialog grows in from a little smaller with a spring; its forward corner is sharp. */
+.nv-dialog { border-start-end-radius: var(--ic-shape-md); }
+.nv-dialog[open] { animation: ic-dialog-open var(--ic-spring-default-duration) var(--ic-spring-default); }
+.nv-dialog[open]::backdrop { animation: ic-fade var(--ic-duration-short) var(--ic-easing-effects); }
+@keyframes ic-dialog-open { from { opacity: 0; scale: 0.88; } }
+@keyframes ic-fade { from { opacity: 0; } }
+.nv-dialog::backdrop { background: color-mix(in srgb, var(--ic-color-scrim) 40%, transparent); }
+.nv-dialog--compact { inline-size: min(24rem, calc(100vw - 48px)); }
+.nv-dialog--wide { inline-size: min(44rem, calc(100vw - 48px)); }
+.nv-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: var(--nv-space-4); padding: var(--nv-space-6) var(--nv-space-6) var(--nv-space-4); }
+.nv-dialog__title { margin: 0; font: var(--ic-type-headline-sm); letter-spacing: var(--ic-type-headline-sm-tracking); font-stretch: var(--ic-type-headline-sm-width); }
+.nv-dialog__description { color: var(--ic-color-on-surface-variant); font: var(--ic-type-body-md); }
+.nv-dialog__body { padding: 0 var(--nv-space-6); overflow-y: auto; }
+.nv-dialog__footer { display: flex; justify-content: flex-end; gap: var(--nv-space-2); padding: var(--nv-space-6); }
+.nv-dialog__footer .nv-button:not(.nv-button--primary):not(.nv-button--danger) { border-color: transparent; padding-inline: var(--nv-space-3); }
+.nv-dialog__close { margin-inline-end: calc(-1 * var(--nv-space-2)); }
+
+
+/* ---- parts ---- */
+.nv-badge {
+  display: inline-flex; align-items: center; gap: var(--nv-space-1);
+  min-block-size: 24px; padding: 0 var(--nv-space-2); box-sizing: border-box;
+  border-radius: var(--ic-shape-sm); border: 1px solid var(--ic-color-outline-variant);
+  color: var(--ic-color-on-surface-variant); font: var(--ic-type-label-md);
+}
+.nv-badge--accent { background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container); border-color: transparent; }
+.nv-badge--solid { background: var(--ic-color-primary); color: var(--ic-color-on-primary); border-color: transparent; }
+
+.nv-avatar {
+  --nv-avatar-tint: var(--ic-color-primary);
+  position: relative; display: inline-grid; place-items: center; flex: none;
+  inline-size: 40px; block-size: 40px; border-radius: 50%;
+  background: var(--ic-color-primary-container); color: var(--ic-color-on-primary-container); font-weight: 500;
+}
+.nv-avatar--sm { inline-size: 28px; block-size: 28px; }
+.nv-avatar--lg { inline-size: 64px; block-size: 64px; }
+.nv-avatar--ring { box-shadow: 0 0 0 2px var(--ic-color-surface-container-high), 0 0 0 4px var(--nv-avatar-tint); }
+
+.nv-tile {
+  display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--ic-shape-md);
+  background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
+}
+
+/* steps: numbered circles on a line; done ones and the current one in the primary colour */
+.nv-steps { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.nv-steps__item { display: flex; align-items: center; flex: 1; }
+.nv-steps__item:last-child { flex: none; }
+.nv-steps__item:not(:last-child)::after {
+  content: ""; flex: 1; block-size: 4px; margin-inline: var(--nv-space-2); border-radius: 2px;
+  background: var(--ic-color-surface-container-highest);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-steps__item[data-state="done"]:not(:last-child)::after { background: var(--ic-color-primary); }
+.nv-steps__marker {
+  display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%;
+  background: var(--ic-color-surface-container-highest); color: var(--ic-color-on-surface-variant);
+  font: var(--ic-type-label-lg);
+  transition: background-color var(--ic-duration-quick) var(--ic-easing-effects), border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-steps__item[data-state="done"] .nv-steps__marker { background: var(--ic-color-primary); color: var(--ic-color-on-primary); }
+/* the current step is marked in the 'you are here' colour */
+.nv-steps__item[aria-current="step"] .nv-steps__marker {
+  background: var(--ic-color-tertiary); color: var(--ic-color-on-tertiary);
+  border-radius: var(--ic-shape-md); border-start-end-radius: var(--ic-shape-drift);
+}
+
+.nv-disclosure { border-radius: var(--ic-shape-lg); background: var(--ic-color-surface-container-low); }
+.nv-disclosure__summary { padding: var(--nv-space-4); cursor: pointer; }
+.nv-disclosure__body { padding: 0 var(--nv-space-4) var(--nv-space-4); }
+
+.nv-table { border-collapse: collapse; inline-size: 100%; }
+.nv-table th, .nv-table td { padding: var(--nv-space-3); border-block-end: 1px solid var(--ic-color-outline-variant); text-align: start; }
+
+/* Chips: small rounded choices, filters or tags. A chosen chip fills with the calm accent and its
+   forward corner gets sharper, like every chosen thing. */
+.nv-chip {
+  position: relative; display: inline-flex; align-items: center; gap: var(--nv-space-2);
+  min-block-size: 32px; padding: 0 var(--nv-space-4); box-sizing: border-box;
+  border: 0; border-radius: var(--ic-shape-sm); background: none; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--ic-color-outline-variant);
+  color: var(--ic-color-on-surface-variant); font: var(--ic-type-label-lg);
+  transition: border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
+              background-color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-chip:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
+.nv-chip[aria-pressed="true"], .nv-chip[aria-selected="true"] {
+  background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
+  box-shadow: none; border-start-end-radius: var(--ic-shape-xs);
+}
+.nv-chip:active { border-radius: var(--ic-shape-md); }
+
+/* Progress: a rounded track and a bar that fades from the accent to its opposite colour.
+   Without a value it keeps moving, to say 'working on it'. */
+.ic-progress {
+  appearance: none; display: block; inline-size: 100%; block-size: 6px; border: 0;
+  border-radius: var(--ic-shape-full); background: var(--ic-color-secondary-container); overflow: hidden;
+}
+.ic-progress::-webkit-progress-bar { background: transparent; }
+.ic-progress::-webkit-progress-value {
+  border-radius: var(--ic-shape-full); background: linear-gradient(90deg, var(--ic-color-gradient-dawn));
+  transition: inline-size var(--ic-spring-slow-duration) var(--ic-spring-slow);
+}
+.ic-progress:indeterminate {
+  background: linear-gradient(90deg, transparent, var(--ic-color-primary), var(--ic-color-signal), transparent) 0 0 / 40% 100% no-repeat,
+              var(--ic-color-secondary-container);
+  animation: ic-working 1.4s var(--ic-easing-standard) infinite;
+}
+@keyframes ic-working { from { background-position: -60% 0, 0 0; } to { background-position: 160% 0, 0 0; } }
+@media (prefers-reduced-motion: reduce) { .ic-progress:indeterminate { animation-duration: 4s; } }
+

@@ -1,0 +1,322 @@
+{
+  "$description": "Text styles. The font is Mona Sans, which can get wider or narrower. Big headings are set wider, bolder and a bit tighter, so they stand out like signs; normal reading text keeps the regular width. Each style's width is in $extensions (100 is normal).",
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "sans": {
+        "$value": [
+          "Mona Sans",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "For all normal text."
+      },
+      "mono": {
+        "$value": [
+          "Mona Sans Mono",
+          "ui-monospace",
+          "monospace"
+        ],
+        "$description": "For code, keyboard keys and numbers that should line up."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": {
+        "$value": 400
+      },
+      "medium": {
+        "$value": 520
+      },
+      "semibold": {
+        "$value": 620
+      },
+      "bold": {
+        "$value": 720
+      },
+      "heavy": {
+        "$value": 780
+      }
+    }
+  },
+  "type": {
+    "$type": "typography",
+    "display-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 57,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.heavy}",
+        "letterSpacing": {
+          "value": -0.035,
+          "unit": "rem"
+        },
+        "lineHeight": 1.05
+      },
+      "$extensions": {
+        "dev.icyus.width": 125
+      },
+      "$description": "The one big line on a page, like a hero title or a name."
+    },
+    "display-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 45,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.heavy}",
+        "letterSpacing": {
+          "value": -0.03,
+          "unit": "rem"
+        },
+        "lineHeight": 1.08
+      },
+      "$extensions": {
+        "dev.icyus.width": 125
+      }
+    },
+    "display-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 36,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": -0.025,
+          "unit": "rem"
+        },
+        "lineHeight": 1.1
+      },
+      "$extensions": {
+        "dev.icyus.width": 118
+      }
+    },
+    "headline-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 32,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": -0.02,
+          "unit": "rem"
+        },
+        "lineHeight": 1.15
+      },
+      "$extensions": {
+        "dev.icyus.width": 112
+      },
+      "$description": "A page title."
+    },
+    "headline-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 28,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.bold}",
+        "letterSpacing": {
+          "value": -0.015,
+          "unit": "rem"
+        },
+        "lineHeight": 1.2
+      },
+      "$extensions": {
+        "dev.icyus.width": 110
+      }
+    },
+    "headline-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 24,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.01,
+          "unit": "rem"
+        },
+        "lineHeight": 1.25
+      },
+      "$extensions": {
+        "dev.icyus.width": 108
+      },
+      "$description": "A dialog title."
+    },
+    "title-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 20,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": -0.005,
+          "unit": "rem"
+        },
+        "lineHeight": 1.3
+      },
+      "$extensions": {
+        "dev.icyus.width": 104
+      },
+      "$description": "A card or section title."
+    },
+    "title-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "lineHeight": 1.4
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      }
+    },
+    "title-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0.005,
+          "unit": "rem"
+        },
+        "lineHeight": 1.4
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      }
+    },
+    "body-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 16,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0,
+          "unit": "rem"
+        },
+        "lineHeight": 1.55
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      },
+      "$description": "Normal reading text."
+    },
+    "body-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0.005,
+          "unit": "rem"
+        },
+        "lineHeight": 1.5
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      }
+    },
+    "body-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.regular}",
+        "letterSpacing": {
+          "value": 0.01,
+          "unit": "rem"
+        },
+        "lineHeight": 1.45
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      }
+    },
+    "label-lg": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 14,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": {
+          "value": 0.01,
+          "unit": "rem"
+        },
+        "lineHeight": 1.3
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      },
+      "$description": "Buttons, tabs and navigation."
+    },
+    "label-md": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 12,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.medium}",
+        "letterSpacing": {
+          "value": 0.02,
+          "unit": "rem"
+        },
+        "lineHeight": 1.3
+      },
+      "$extensions": {
+        "dev.icyus.width": 100
+      }
+    },
+    "label-sm": {
+      "$value": {
+        "fontFamily": "{font.family.sans}",
+        "fontSize": {
+          "value": 11,
+          "unit": "px"
+        },
+        "fontWeight": "{font.weight.semibold}",
+        "letterSpacing": {
+          "value": 0.04,
+          "unit": "rem"
+        },
+        "lineHeight": 1.3
+      },
+      "$extensions": {
+        "dev.icyus.width": 106
+      },
+      "$description": "Very small tags and labels above headings: slightly wider and spaced out so they're still easy to read."
+    }
+  }
+}

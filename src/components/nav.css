@@ -1,0 +1,76 @@
+/* Navigation: items are pills. The chosen one gets an indicator that grows out from its start
+   (the side you read from) with a spring, then its forward corner sharpens ('drift'), so the
+   choice looks like it moves forward. It never slides over from the previous item. */
+
+.nv-nav { display: flex; align-items: center; gap: var(--nv-space-2); }
+.nv-nav--vertical {
+  flex-direction: column; align-items: stretch; gap: var(--nv-space-1);
+  inline-size: 15rem; block-size: 100svh; box-sizing: border-box; overflow-y: auto;
+  padding: var(--nv-space-4) var(--nv-space-3);
+  background: var(--ic-color-surface-container-low);
+}
+.nv-nav--inline { padding: var(--nv-space-1); }
+.nv-nav__brand { margin: 0 0 var(--nv-space-2); padding: var(--nv-space-3) var(--nv-space-4); font: var(--ic-type-title-lg); font-stretch: 115%; letter-spacing: -0.01em; }
+.nv-nav__list { display: flex; gap: var(--nv-space-1); margin: 0; padding: 0; list-style: none; }
+.nv-nav--vertical .nv-nav__list { flex-direction: column; align-items: stretch; gap: var(--nv-space-1); }
+.nv-nav__item {
+  position: relative; isolation: isolate;
+  display: flex; align-items: center; gap: var(--nv-space-3);
+  min-block-size: var(--ic-row); box-sizing: border-box; padding: 0 var(--nv-space-4); overflow: hidden;
+  border: 0; border-radius: var(--ic-shape-full); background: none;
+  color: var(--ic-color-on-surface-variant); text-decoration: none;
+  font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); text-align: start; cursor: pointer;
+  transition: border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast),
+              border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
+              color var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-nav__item:active { border-radius: var(--ic-shape-press); }
+/* two layers: ::before the active indicator, ::after the state layer (hover, press) */
+.nv-nav__item::before, .nv-nav__item::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; opacity: 0;
+  transform-origin: 0% 50%;
+}
+.nv-nav__item:dir(rtl)::before { transform-origin: 100% 50%; }
+.nv-nav__item::after {
+  background: var(--ic-color-on-surface);
+  transition: opacity var(--ic-duration-quick) var(--ic-easing-effects);
+}
+.nv-nav__item:hover::after { opacity: var(--ic-state-hover); }
+.nv-nav__item:active::after { opacity: var(--ic-state-pressed); }
+.nv-nav__item[aria-current], .nv-nav__item--active, .nv-nav__item[aria-selected="true"] {
+  color: var(--ic-color-on-secondary-container); font-weight: var(--ic-weight-semibold);
+  border-start-end-radius: var(--ic-shape-drift);
+}
+.nv-nav__item[aria-current]::before, .nv-nav__item--active::before, .nv-nav__item[aria-selected="true"]::before {
+  background: var(--ic-color-secondary-container); opacity: 1;
+  animation: ic-indicator var(--ic-spring-default-duration) var(--ic-spring-default);
+}
+@keyframes ic-indicator { from { scale: 0.15 1; opacity: 0.3; } }
+.nv-nav__icon { inline-size: 24px; block-size: 24px; }
+.nv-nav__badge {
+  margin-inline-start: auto; font: var(--ic-type-label-md); padding: 0 6px; border-radius: var(--ic-shape-full);
+  background: var(--ic-color-error); color: var(--ic-color-on-error);
+}
+.nv-nav__section { margin: var(--nv-space-4) var(--nv-space-4) var(--nv-space-1); font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); font-stretch: var(--ic-type-label-sm-width); text-transform: uppercase; color: var(--ic-color-on-surface-variant); }
+.nv-nav__spacer { flex: 1; }
+
+/* Tabs: a row of labels. The chosen one is underlined by a short line that fades from the accent
+   to its opposite colour, growing out from its start. */
+.nv-nav-tabs {
+  display: flex; gap: 0; border-block-end: 1px solid var(--ic-color-outline-variant);
+}
+.nv-nav-tabs > .nv-nav__item { flex: 1; justify-content: center; border-radius: var(--ic-shape-md) var(--ic-shape-md) 0 0; color: var(--ic-color-on-surface-variant); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"] { color: var(--ic-color-primary); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"]::before {
+  background: linear-gradient(90deg, var(--ic-color-gradient-dawn)); opacity: 1;
+  inset: auto 20% 0; block-size: 3px; border-radius: 3px 3px 0 0;
+}
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"] { border-start-end-radius: var(--ic-shape-md); }
+.nv-tab-panel[hidden] { display: none; }
+.nv-tab-panel:not([hidden]) { animation: ic-fade-through var(--ic-spring-default-duration) var(--ic-easing-enter); }
+.nv-nav-tabs > .nv-nav__item[aria-selected="true"]::before { animation: ic-tab-indicator var(--ic-spring-fast-duration) var(--ic-spring-fast); }
+@keyframes ic-tab-indicator { from { scale: 0 1; } }
+
+/* Switching what is shown: the new content fades in while growing from a little smaller
+   (Material's 'fade through'). */
+@keyframes ic-fade-through { 0%, 25% { opacity: 0; scale: 0.96; } }

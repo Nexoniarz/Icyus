@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shape and motion · Icyus</title>
+<script>
+(() => {
+  try {
+    const s = JSON.parse(localStorage.getItem("icyus-site") || "{}"), r = document.documentElement;
+    if (s.seed) r.style.setProperty("--ic-seed", s.seed);
+    for (const k of ["theme", "contrast", "motion", "density"]) if (s[k]) r.dataset[k] = s[k];
+  } catch (e) {}
+})();
+</script>
+<link rel="stylesheet" href="assets/icyus.css">
+<link rel="stylesheet" href="assets/site.css">
+<script src="assets/icyus.js" defer></script>
+<script src="assets/motion.js" defer></script>
+</head>
+<body>
+<div class="site">
+  <nav class="nv-nav nv-nav--vertical site-nav" aria-label="Pages">
+    <a class="nv-nav__brand site-brand" href="index.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
+    <ul class="nv-nav__list"><li><a class="nv-nav__item" href="index.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Start</a></li><li><a class="nv-nav__item" href="color.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r="1.3"/><circle cx="14.5" cy="8.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/></svg>Colour</a></li><li><a class="nv-nav__item" href="type.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Type</a></li><li><a class="nv-nav__item" href="shape-motion.html" aria-current="page"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c4 0 4-8 8-8s4 8 8 8"/></svg>Shape and motion</a></li><li><a class="nv-nav__item" href="components.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Components</a></li><li><a class="nv-nav__item" href="tokens.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>Tokens</a></li><li><a class="nv-nav__item" href="versions.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg>Versions</a></li></ul>
+    <span class="nv-nav__spacer"></span>
+    <p class="site-version">Version 2.0.0-alpha.1</p>
+  </nav>
+  <main class="site-main">
+    <header class="site-top">
+<button class="nv-button nv-button--tonal nv-button--sm site-settings-button" type="button" popovertarget="site-settings">Look</button>
+<div id="site-settings" class="nv-menu site-settings" popover>
+  <p class="ic-label-sm">Accent colour</p>
+  <div class="site-accents">
+    <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="nv-visually-hidden">Default</span></button>
+    <button class="site-accent" type="button" data-seed="#3b63b0" style="--c:#3b63b0" title="Polar blue"><span class="nv-visually-hidden">Polar blue</span></button><button class="site-accent" type="button" data-seed="#00796b" style="--c:#00796b" title="Teal"><span class="nv-visually-hidden">Teal</span></button><button class="site-accent" type="button" data-seed="#4e7a2a" style="--c:#4e7a2a" title="Moss"><span class="nv-visually-hidden">Moss</span></button><button class="site-accent" type="button" data-seed="#9a6b00" style="--c:#9a6b00" title="Ochre"><span class="nv-visually-hidden">Ochre</span></button><button class="site-accent" type="button" data-seed="#c2452d" style="--c:#c2452d" title="Coral"><span class="nv-visually-hidden">Coral</span></button><button class="site-accent" type="button" data-seed="#b2386b" style="--c:#b2386b" title="Rose"><span class="nv-visually-hidden">Rose</span></button><button class="site-accent" type="button" data-seed="#6d4fc2" style="--c:#6d4fc2" title="Violet"><span class="nv-visually-hidden">Violet</span></button><button class="site-accent" type="button" data-seed="#56606e" style="--c:#56606e" title="Slate"><span class="nv-visually-hidden">Slate</span></button>
+    <label class="site-accent site-accent--any" title="Any colour"><input id="site-seed" type="color" aria-label="Any colour"></label>
+  </div>
+  <p class="ic-label-sm">Appearance</p>
+  <div class="nv-button-group" role="group" aria-label="Appearance"><button class="nv-button nv-button--sm" type="button" data-set="theme:">System</button><button class="nv-button nv-button--sm" type="button" data-set="theme:light">Light</button><button class="nv-button nv-button--sm" type="button" data-set="theme:dark">Dark</button></div>
+  <p class="ic-label-sm">Contrast</p>
+  <div class="nv-button-group" role="group" aria-label="Contrast"><button class="nv-button nv-button--sm" type="button" data-set="contrast:">System</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:standard">Standard</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:high">High</button></div>
+  <p class="ic-label-sm">Motion</p>
+  <div class="nv-button-group" role="group" aria-label="Motion"><button class="nv-button nv-button--sm" type="button" data-set="motion:">Springy</button><button class="nv-button nv-button--sm" type="button" data-set="motion:productive">Plain</button></div>
+  <p class="ic-label-sm">Size</p>
+  <div class="nv-button-group" role="group" aria-label="Size"><button class="nv-button nv-button--sm" type="button" data-set="density:">Comfortable</button><button class="nv-button nv-button--sm" type="button" data-set="density:compact">Compact</button></div>
+</div></header>
+    
+<h1>Shape and motion</h1>
+<section class="site-section"><h2>Corners</h2>
+<p>Corners are round, from a small 4 px to fully round pills. Two are special:</p>
+<ul><li><b>Drift</b>: a chosen thing's top corner on the reading side becomes sharp, so it points the way you read.</li>
+<li><b>Press</b>: while you press something, all its corners become a bit sharper, then spring back.</li></ul>
+<div class="site-shapes"><div class="site-shape"><span style="border-radius:0px"></span><code>none</code><small>0px</small></div><div class="site-shape"><span style="border-radius:4px"></span><code>xs</code><small>4px</small></div><div class="site-shape"><span style="border-radius:8px"></span><code>sm</code><small>8px</small></div><div class="site-shape"><span style="border-radius:12px"></span><code>md</code><small>12px</small></div><div class="site-shape"><span style="border-radius:18px"></span><code>lg</code><small>18px</small></div><div class="site-shape"><span style="border-radius:28px"></span><code>xl</code><small>28px</small></div><div class="site-shape"><span style="border-radius:36px"></span><code>2xl</code><small>36px</small></div><div class="site-shape"><span style="border-radius:999px"></span><code>full</code><small>999px</small></div><div class="site-shape"><span style="border-radius:var(--ic-shape-lg);border-start-end-radius:var(--ic-shape-drift)"></span><code>drift</code><small>6px</small></div><div class="site-shape"><span style="border-radius:10px"></span><code>press</code><small>10px</small></div></div>
+<p>Try it: press these and hold.</p>
+<div class="nv-cluster">
+  <button class="nv-button nv-button--primary" type="button">Press me</button>
+  <button class="nv-card nv-card--interactive site-press-card" type="button">A card you can press</button>
+  <button class="nv-chip" type="button" aria-pressed="true" data-site-toggle>Chosen chip</button>
+  <button class="nv-chip" type="button" aria-pressed="false" data-site-toggle>Not chosen</button>
+</div>
+</section>
+
+<section class="site-section"><h2>Motion</h2>
+<p>Icyus moves like Material 3 Expressive: with springs. A spring overshoots a little and settles, which feels
+alive without being slow. There are three:</p>
+<div class="site-springs"><div class="nv-card site-spring"><div class="nv-card__body"><h3>Fast</h3><p>Small things: switches, checkboxes, presses.</p><div class="site-track"><span style="transition-duration:var(--ic-spring-fast-duration);transition-timing-function:var(--ic-spring-fast)"></span></div><code>--ic-spring-fast</code></div></div><div class="nv-card site-spring"><div class="nv-card__body"><h3>Default</h3><p>Most things: selection indicators, cards, dialogs.</p><div class="site-track"><span style="transition-duration:var(--ic-spring-default-duration);transition-timing-function:var(--ic-spring-default)"></span></div><code>--ic-spring-default</code></div></div><div class="nv-card site-spring"><div class="nv-card__body"><h3>Slow</h3><p>Big moves, like whole pages or panels sliding in.</p><div class="site-track"><span style="transition-duration:var(--ic-spring-slow-duration);transition-timing-function:var(--ic-spring-slow)"></span></div><code>--ic-spring-slow</code></div></div></div>
+<button class="nv-button" type="button" id="site-spring-go">Play</button>
+<h3 class="site-sub">How things move</h3>
+<ul>
+<li><b>Appearing</b>: things grow from slightly smaller and fade in, with a spring. Lists arrive one item after another.</li>
+<li><b>Choosing</b>: the indicator behind a chosen item grows out from its start, then the item's forward corner sharpens.
+It doesn't slide over from the old item.</li>
+<li><b>Pressing</b>: a ripple spreads from where you pressed, and the corners tighten.</li>
+<li><b>Menus</b> open out of the corner next to their button; <b>dialogs</b> grow from the middle.</li>
+<li><b>Plain motion</b>: choose <i>Plain</i> under <b>Look</b> (or ask your system for less motion) and the springs become short, simple movements.</li>
+</ul>
+</section>
+<script>
+document.getElementById("site-spring-go").addEventListener("click", () => document.querySelector(".site-springs").classList.toggle("go"));
+document.querySelectorAll("[data-site-toggle]").forEach((b) => b.addEventListener("click", () => b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"))));
+</script>
+  </main>
+</div>
+<script>
+(() => {
+  const r = document.documentElement, key = "icyus-site";
+  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
+  const save = (k, v) => { const s = load(); if (v) s[k] = v; else delete s[k]; localStorage.setItem(key, JSON.stringify(s)); };
+  const show = () => {
+    const s = load();
+    document.querySelectorAll("[data-set]").forEach((b) => {
+      const [k, v] = b.dataset.set.split(":");
+      b.setAttribute("aria-pressed", String((s[k] || "") === v));
+    });
+    document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String((s.seed || "") === b.dataset.seed)));
+    const pick = document.getElementById("site-seed");
+    if (pick) pick.value = s.seed || getComputedStyle(r).getPropertyValue("--ic-palette-primary-40").trim().slice(0, 7) || "#3b63b0";
+    document.querySelectorAll("[data-live]").forEach((el) => {
+      el.textContent = getComputedStyle(el.parentElement.querySelector(".swatch-chip") || r).backgroundColor;
+    });
+  };
+  document.addEventListener("click", (ev) => {
+    const b = ev.target.closest("[data-set], [data-seed]");
+    if (!b) return;
+    if (b.dataset.seed !== undefined) {
+      const v = b.dataset.seed;
+      if (v) r.style.setProperty("--ic-seed", v); else r.style.removeProperty("--ic-seed");
+      save("seed", v);
+    } else {
+      const [k, v] = b.dataset.set.split(":");
+      if (v) r.dataset[k] = v; else delete r.dataset[k];
+      save(k, v);
+    }
+    show();
+  });
+  document.addEventListener("input", (ev) => {
+    if (ev.target.id !== "site-seed") return;
+    r.style.setProperty("--ic-seed", ev.target.value);
+    save("seed", ev.target.value);
+    document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+  });
+  show();
+})();
+</script>
+</body>
+</html>
