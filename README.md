@@ -33,7 +33,8 @@ python3 tools/build.py check      # only the checks
 python3 tools/build.py release 2.0.0   # needs a "## 2.0.0" section in CHANGELOG.md first
 ```
 
-Open `site/index.html` to see the documentation.
+Open `site/index.html` to see the documentation, or the published site at
+https://nexoniarz.github.io/Icyus/ (updated by .github/workflows/pages.yml on every push to main).
 
 ## What's where
 
