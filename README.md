@@ -1,7 +1,9 @@
 # Icyus
 
-A design system built on Material 3 Expressive. Pick one accent colour and Icyus makes every
-other colour from it; round shapes, springy motion, wide bold headings in Mona Sans.
+A design system that looks and moves like Material 3 Expressive, but isn't Material: its own
+colours, shapes, motion and tokens. Pick one accent colour and Icyus makes every other colour from
+it. Round shapes, springy motion, wide bold headings in Mona Sans, light, dark, high contrast and
+OLED black.
 
 ## Use it
 
@@ -17,7 +19,9 @@ Your own accent: `:root { --ic-seed: #00796b; }`. Any colour works.
 
 Modes follow the system. To force one, put these on `<html>`:
 `data-theme="light|dark"`, `data-contrast="high|standard"`, `data-motion="productive"`.
-For smaller controls put `data-density="compact"` on any element.
+For smaller controls put `data-density="compact"` on any element. For true black in dark mode
+(OLED screens), add `data-black` to `<html>`. To move the second colour round the wheel, set
+`--ic-turn` (degrees, default 165).
 
 ## Build it
 

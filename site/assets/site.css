@@ -33,6 +33,21 @@
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ic-space-4); }
 .site-grid .nv-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
 .site-code { padding: var(--ic-space-4); border-radius: var(--ic-shape-md); background: var(--ic-color-surface-container); overflow-x: auto; }
+.site-play-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: var(--ic-space-4); align-items: start; }
+.site-play-controls .nv-stack { gap: var(--ic-space-3); }
+/* the hue slider shows the wheel itself, at the current colourfulness */
+.site-hue::-webkit-slider-runnable-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
+}
+.site-hue::-moz-range-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
+}
+.site-play-pick { inline-size: 40px; block-size: 40px; }
+.site-play-code { margin: 0; white-space: pre-wrap; }
+.site-play-preview { background: var(--ic-color-surface); }
+.site-play-focus { padding: var(--ic-space-1) var(--ic-space-3); border-radius: var(--ic-shape-sm); outline: 2px solid var(--ic-color-signal); outline-offset: 2px; font: var(--ic-type-label-lg); }
+.site-play-chip { padding: var(--ic-space-1) var(--ic-space-3); border-radius: var(--ic-shape-sm); font: var(--ic-type-label-lg); }
+@media (max-width: 900px) { .site-play-grid { grid-template-columns: 1fr; } }
 .site-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--ic-space-3); }
 .site-swatch { display: flex; gap: var(--ic-space-3); align-items: flex-start; }
 .site-swatch p { margin: var(--ic-space-1) 0 0; font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }

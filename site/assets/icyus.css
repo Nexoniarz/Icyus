@@ -1,4 +1,4 @@
-/* Icyus 2.0.0-alpha.1: Polar Dawn. Built by tools/build.py from tokens/ (Design Tokens 2025.10). Apache-2.0;
+/* Icyus 2.0.0: Polar Dawn. Built by tools/build.py from tokens/ (Design Tokens 2025.10). Apache-2.0;
    Mona Sans under the SIL Open Font License 1.1 (fonts/OFL-MonaSans.txt). */
 
 /* Mona Sans (variable: weight, width, optical size) and Mona Sans Mono, in fonts/ next to this file.
@@ -94,34 +94,34 @@
   --ic-palette-secondary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, calc(c * 0.33), 0.007) h);
   --ic-palette-secondary-100: #ffffff;
   --ic-palette-tertiary-0: #000000;
-  --ic-palette-tertiary-4: oklch(from var(--ic-seed) 0.1642 clamp(0, calc(c * 1.1), 0.03) calc(h + 165));
-  --ic-palette-tertiary-6: oklch(from var(--ic-seed) 0.1880 clamp(0, calc(c * 1.1), 0.04) calc(h + 165));
-  --ic-palette-tertiary-8: oklch(from var(--ic-seed) 0.2069 clamp(0, calc(c * 1.1), 0.05) calc(h + 165));
-  --ic-palette-tertiary-10: oklch(from var(--ic-seed) 0.2241 clamp(0, calc(c * 1.1), 0.06) calc(h + 165));
-  --ic-palette-tertiary-12: oklch(from var(--ic-seed) 0.2414 clamp(0, calc(c * 1.1), 0.07) calc(h + 165));
-  --ic-palette-tertiary-14: oklch(from var(--ic-seed) 0.2586 clamp(0, calc(c * 1.1), 0.075) calc(h + 165));
-  --ic-palette-tertiary-17: oklch(from var(--ic-seed) 0.2845 clamp(0, calc(c * 1.1), 0.085) calc(h + 165));
-  --ic-palette-tertiary-20: oklch(from var(--ic-seed) 0.3103 clamp(0, calc(c * 1.1), 0.095) calc(h + 165));
-  --ic-palette-tertiary-22: oklch(from var(--ic-seed) 0.3276 clamp(0, calc(c * 1.1), 0.1) calc(h + 165));
-  --ic-palette-tertiary-24: oklch(from var(--ic-seed) 0.3448 clamp(0, calc(c * 1.1), 0.105) calc(h + 165));
-  --ic-palette-tertiary-30: oklch(from var(--ic-seed) 0.3966 clamp(0, calc(c * 1.1), 0.12) calc(h + 165));
-  --ic-palette-tertiary-35: oklch(from var(--ic-seed) 0.4397 clamp(0, calc(c * 1.1), 0.13) calc(h + 165));
-  --ic-palette-tertiary-40: oklch(from var(--ic-seed) 0.4828 clamp(0, calc(c * 1.1), 0.145) calc(h + 165));
-  --ic-palette-tertiary-50: oklch(from var(--ic-seed) 0.5690 clamp(0, calc(c * 1.1), 0.16) calc(h + 165));
-  --ic-palette-tertiary-60: oklch(from var(--ic-seed) 0.6552 clamp(0, calc(c * 1.1), 0.16) calc(h + 165));
-  --ic-palette-tertiary-70: oklch(from var(--ic-seed) 0.7414 clamp(0, calc(c * 1.1), 0.15) calc(h + 165));
-  --ic-palette-tertiary-80: oklch(from var(--ic-seed) 0.8276 clamp(0, calc(c * 1.1), 0.12) calc(h + 165));
-  --ic-palette-tertiary-85: oklch(from var(--ic-seed) 0.8707 clamp(0, calc(c * 1.1), 0.1) calc(h + 165));
-  --ic-palette-tertiary-86: oklch(from var(--ic-seed) 0.8793 clamp(0, calc(c * 1.1), 0.095) calc(h + 165));
-  --ic-palette-tertiary-87: oklch(from var(--ic-seed) 0.8879 clamp(0, calc(c * 1.1), 0.09) calc(h + 165));
-  --ic-palette-tertiary-88: oklch(from var(--ic-seed) 0.8966 clamp(0, calc(c * 1.1), 0.085) calc(h + 165));
-  --ic-palette-tertiary-90: oklch(from var(--ic-seed) 0.9138 clamp(0, calc(c * 1.1), 0.07) calc(h + 165));
-  --ic-palette-tertiary-92: oklch(from var(--ic-seed) 0.9310 clamp(0, calc(c * 1.1), 0.055) calc(h + 165));
-  --ic-palette-tertiary-94: oklch(from var(--ic-seed) 0.9483 clamp(0, calc(c * 1.1), 0.042) calc(h + 165));
-  --ic-palette-tertiary-95: oklch(from var(--ic-seed) 0.9569 clamp(0, calc(c * 1.1), 0.035) calc(h + 165));
-  --ic-palette-tertiary-96: oklch(from var(--ic-seed) 0.9655 clamp(0, calc(c * 1.1), 0.028) calc(h + 165));
-  --ic-palette-tertiary-98: oklch(from var(--ic-seed) 0.9828 clamp(0, calc(c * 1.1), 0.014) calc(h + 165));
-  --ic-palette-tertiary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, calc(c * 1.1), 0.007) calc(h + 165));
+  --ic-palette-tertiary-4: oklch(from var(--ic-seed) 0.1642 clamp(0, calc(c * 1.1), 0.03) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-6: oklch(from var(--ic-seed) 0.1880 clamp(0, calc(c * 1.1), 0.04) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-8: oklch(from var(--ic-seed) 0.2069 clamp(0, calc(c * 1.1), 0.05) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-10: oklch(from var(--ic-seed) 0.2241 clamp(0, calc(c * 1.1), 0.06) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-12: oklch(from var(--ic-seed) 0.2414 clamp(0, calc(c * 1.1), 0.07) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-14: oklch(from var(--ic-seed) 0.2586 clamp(0, calc(c * 1.1), 0.075) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-17: oklch(from var(--ic-seed) 0.2845 clamp(0, calc(c * 1.1), 0.085) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-20: oklch(from var(--ic-seed) 0.3103 clamp(0, calc(c * 1.1), 0.095) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-22: oklch(from var(--ic-seed) 0.3276 clamp(0, calc(c * 1.1), 0.1) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-24: oklch(from var(--ic-seed) 0.3448 clamp(0, calc(c * 1.1), 0.105) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-30: oklch(from var(--ic-seed) 0.3966 clamp(0, calc(c * 1.1), 0.12) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-35: oklch(from var(--ic-seed) 0.4397 clamp(0, calc(c * 1.1), 0.13) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-40: oklch(from var(--ic-seed) 0.4828 clamp(0, calc(c * 1.1), 0.145) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-50: oklch(from var(--ic-seed) 0.5690 clamp(0, calc(c * 1.1), 0.16) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-60: oklch(from var(--ic-seed) 0.6552 clamp(0, calc(c * 1.1), 0.16) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-70: oklch(from var(--ic-seed) 0.7414 clamp(0, calc(c * 1.1), 0.15) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-80: oklch(from var(--ic-seed) 0.8276 clamp(0, calc(c * 1.1), 0.12) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-85: oklch(from var(--ic-seed) 0.8707 clamp(0, calc(c * 1.1), 0.1) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-86: oklch(from var(--ic-seed) 0.8793 clamp(0, calc(c * 1.1), 0.095) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-87: oklch(from var(--ic-seed) 0.8879 clamp(0, calc(c * 1.1), 0.09) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-88: oklch(from var(--ic-seed) 0.8966 clamp(0, calc(c * 1.1), 0.085) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-90: oklch(from var(--ic-seed) 0.9138 clamp(0, calc(c * 1.1), 0.07) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-92: oklch(from var(--ic-seed) 0.9310 clamp(0, calc(c * 1.1), 0.055) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-94: oklch(from var(--ic-seed) 0.9483 clamp(0, calc(c * 1.1), 0.042) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-95: oklch(from var(--ic-seed) 0.9569 clamp(0, calc(c * 1.1), 0.035) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-96: oklch(from var(--ic-seed) 0.9655 clamp(0, calc(c * 1.1), 0.028) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-98: oklch(from var(--ic-seed) 0.9828 clamp(0, calc(c * 1.1), 0.014) calc(h + var(--ic-turn, 165)));
+  --ic-palette-tertiary-99: oklch(from var(--ic-seed) 0.9914 clamp(0, calc(c * 1.1), 0.007) calc(h + var(--ic-turn, 165)));
   --ic-palette-tertiary-100: #ffffff;
   --ic-palette-neutral-0: #000000;
   --ic-palette-neutral-4: oklch(from var(--ic-seed) 0.1642 clamp(0.012, calc(c * 0), 0.012) h);
@@ -782,6 +782,28 @@
     color-scheme: dark;
   }
 }
+:root[data-black][data-theme="dark"] {
+  --ic-color-surface: var(--ic-palette-neutral-0);
+  --ic-color-surface-dim: var(--ic-palette-neutral-0);
+  --ic-color-surface-bright: var(--ic-palette-neutral-17);
+  --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+  --ic-color-surface-container-low: var(--ic-palette-neutral-4);
+  --ic-color-surface-container: var(--ic-palette-neutral-6);
+  --ic-color-surface-container-high: var(--ic-palette-neutral-10);
+  --ic-color-surface-container-highest: var(--ic-palette-neutral-14);
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-black]:not([data-theme="light"]) {
+    --ic-color-surface: var(--ic-palette-neutral-0);
+    --ic-color-surface-dim: var(--ic-palette-neutral-0);
+    --ic-color-surface-bright: var(--ic-palette-neutral-17);
+    --ic-color-surface-container-lowest: var(--ic-palette-neutral-0);
+    --ic-color-surface-container-low: var(--ic-palette-neutral-4);
+    --ic-color-surface-container: var(--ic-palette-neutral-6);
+    --ic-color-surface-container-high: var(--ic-palette-neutral-10);
+    --ic-color-surface-container-highest: var(--ic-palette-neutral-14);
+  }
+}
 [data-density="compact"] {
   --ic-control-sm: 28px;
   --ic-control-md: 32px;
@@ -1173,6 +1195,7 @@ input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-co
 }
 .nv-input--color::-webkit-color-swatch-wrapper { padding: 0; }
 .nv-input--color::-webkit-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
+.nv-input--color::-moz-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
 
 .nv-input-group { display: flex; align-items: center; position: relative; }
 .nv-input-group > .nv-input { flex: 1; }
@@ -1261,18 +1284,37 @@ input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-co
   --_thumb: 4px;
   --_fill: var(--nv-slider-pos, 50%);
 }
+/* The track: the filled part in the accent, a see-through gap around the handle, then the rest.
+   --_fill is the middle of the handle (icyus.js keeps it in step with the value). */
 .nv-slider::-webkit-slider-runnable-track {
   block-size: 16px; border-radius: var(--ic-shape-full);
-  /* the filled part fades from the accent towards its opposite colour */
-  background: linear-gradient(to right, var(--ic-color-primary) 40%, color-mix(in oklab, var(--ic-color-primary), var(--ic-color-signal) 70%)) 0 0 / var(--_fill) 100% no-repeat,
-              var(--ic-color-secondary-container);
+  background: linear-gradient(to right,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
 }
+/* the handle: a thin upright line, thinner while you drag it */
 .nv-slider::-webkit-slider-thumb {
   appearance: none; inline-size: 4px; block-size: 44px; margin-block-start: -14px; border-radius: 2px;
-  background: var(--ic-color-primary); box-shadow: 0 0 0 6px var(--ic-color-surface-container-low);
+  background: var(--ic-color-primary);
   transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
 .nv-slider:active::-webkit-slider-thumb { inline-size: 2px; }
+/* Firefox draws a slider from its own parts: the same track and handle, written again for them
+   (a rule naming both browsers' parts would be dropped by each, so they stay apart) */
+.nv-slider::-moz-range-track {
+  block-size: 16px; border-radius: var(--ic-shape-full);
+  background: linear-gradient(to right,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
+}
+.nv-slider::-moz-range-thumb {
+  inline-size: 4px; block-size: 44px; border: 0; border-radius: 2px;
+  background: var(--ic-color-primary);
+  transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-slider:active::-moz-range-thumb { inline-size: 2px; }
 
 
 /* ---- nav ---- */
@@ -1509,6 +1551,7 @@ input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-co
   border-radius: var(--ic-shape-full); background: var(--ic-color-secondary-container); overflow: hidden;
 }
 .ic-progress::-webkit-progress-bar { background: transparent; }
+.ic-progress::-moz-progress-bar { border-radius: var(--ic-shape-full); background: linear-gradient(90deg, var(--ic-color-gradient-dawn)); }
 .ic-progress::-webkit-progress-value {
   border-radius: var(--ic-shape-full); background: linear-gradient(90deg, var(--ic-color-gradient-dawn));
   transition: inline-size var(--ic-spring-slow-duration) var(--ic-spring-slow);

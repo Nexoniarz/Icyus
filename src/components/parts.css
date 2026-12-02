@@ -78,6 +78,7 @@
   border-radius: var(--ic-shape-full); background: var(--ic-color-secondary-container); overflow: hidden;
 }
 .ic-progress::-webkit-progress-bar { background: transparent; }
+.ic-progress::-moz-progress-bar { border-radius: var(--ic-shape-full); background: linear-gradient(90deg, var(--ic-color-gradient-dawn)); }
 .ic-progress::-webkit-progress-value {
   border-radius: var(--ic-shape-full); background: linear-gradient(90deg, var(--ic-color-gradient-dawn));
   transition: inline-size var(--ic-spring-slow-duration) var(--ic-spring-slow);

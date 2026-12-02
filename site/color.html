@@ -9,7 +9,8 @@
   try {
     const s = JSON.parse(localStorage.getItem("icyus-site") || "{}"), r = document.documentElement;
     if (s.seed) r.style.setProperty("--ic-seed", s.seed);
-    for (const k of ["theme", "contrast", "motion", "density"]) if (s[k]) r.dataset[k] = s[k];
+    if (s.turn) r.style.setProperty("--ic-turn", s.turn);
+    for (const k of ["theme", "contrast", "motion", "density", "black"]) if (s[k]) r.dataset[k] = s[k];
   } catch (e) {}
 })();
 </script>
@@ -24,7 +25,7 @@
     <a class="nv-nav__brand site-brand" href="index.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
     <ul class="nv-nav__list"><li><a class="nv-nav__item" href="index.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Start</a></li><li><a class="nv-nav__item" href="color.html" aria-current="page"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r="1.3"/><circle cx="14.5" cy="8.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/></svg>Colour</a></li><li><a class="nv-nav__item" href="type.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Type</a></li><li><a class="nv-nav__item" href="shape-motion.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c4 0 4-8 8-8s4 8 8 8"/></svg>Shape and motion</a></li><li><a class="nv-nav__item" href="components.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Components</a></li><li><a class="nv-nav__item" href="tokens.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>Tokens</a></li><li><a class="nv-nav__item" href="versions.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg>Versions</a></li></ul>
     <span class="nv-nav__spacer"></span>
-    <p class="site-version">Version 2.0.0-alpha.1</p>
+    <p class="site-version">Version 2.0.0</p>
   </nav>
   <main class="site-main">
     <header class="site-top">
@@ -38,6 +39,8 @@
   </div>
   <p class="ic-label-sm">Appearance</p>
   <div class="nv-button-group" role="group" aria-label="Appearance"><button class="nv-button nv-button--sm" type="button" data-set="theme:">System</button><button class="nv-button nv-button--sm" type="button" data-set="theme:light">Light</button><button class="nv-button nv-button--sm" type="button" data-set="theme:dark">Dark</button></div>
+  <p class="ic-label-sm">Dark background</p>
+  <div class="nv-button-group" role="group" aria-label="Dark background"><button class="nv-button nv-button--sm" type="button" data-set="black:">Grey</button><button class="nv-button nv-button--sm" type="button" data-set="black:on">OLED black</button></div>
   <p class="ic-label-sm">Contrast</p>
   <div class="nv-button-group" role="group" aria-label="Contrast"><button class="nv-button nv-button--sm" type="button" data-set="contrast:">System</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:standard">Standard</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:high">High</button></div>
   <p class="ic-label-sm">Motion</p>
@@ -49,6 +52,107 @@
 <h1>Colour</h1>
 <p class="site-lede">Icyus has one starting colour, the accent. Everything else is made from it, so you never set
 a list of colours by hand. Change the accent with <b>Look</b> at the top and watch this page follow.</p>
+
+<section class="site-section site-play" aria-labelledby="play-title">
+  <h2 id="play-title">Play with colour</h2>
+  <p>Turn the wheel and see the whole system change. Your colour is saved in this browser and the rest of the
+  site uses it too, until you press <b>Reset</b>.</p>
+  <div class="site-play-grid">
+    <div class="nv-card site-play-controls"><div class="nv-card__body nv-stack">
+      <label class="nv-field"><span class="nv-field__label">Hue: where on the colour wheel</span>
+        <input class="nv-slider site-hue" id="play-hue" type="range" min="0" max="359" step="1"></label>
+      <label class="nv-field"><span class="nv-field__label">Colourfulness: from grey to vivid</span>
+        <input class="nv-slider" id="play-chroma" type="range" min="0" max="0.3" step="0.005"></label>
+      <label class="nv-field"><span class="nv-field__label">Second colour: how far round the wheel</span>
+        <input class="nv-slider" id="play-turn" type="range" min="0" max="359" step="1"></label>
+      <div class="nv-cluster">
+        <label class="site-accent site-accent--any site-play-pick" title="Pick an exact colour"><input id="play-pick" type="color" aria-label="Pick an exact colour"></label>
+        <button class="nv-button nv-button--tonal nv-button--sm" type="button" id="play-random">Surprise me</button>
+        <button class="nv-button nv-button--ghost nv-button--sm" type="button" id="play-reset">Reset</button>
+      </div>
+      <pre class="site-code site-play-code"><code id="play-code"></code></pre>
+      <button class="nv-button nv-button--sm" type="button" id="play-copy">Copy CSS</button>
+    </div></div>
+    <div class="nv-card site-play-preview" aria-label="Preview"><div class="nv-card__body nv-stack">
+      <p class="ic-label-sm" style="color:var(--ic-color-primary)">Preview</p>
+      <h3 class="ic-headline-sm">Good morning</h3>
+      <p class="ic-text-secondary">Three new photos are waiting, and your backup finished an hour ago.</p>
+      <div class="nv-cluster">
+        <button class="nv-button nv-button--primary" type="button">Open photos</button>
+        <button class="nv-button nv-button--tonal" type="button">Later</button>
+      </div>
+      <div class="nv-cluster">
+        <button class="nv-chip" type="button" aria-pressed="true">Favourites</button>
+        <button class="nv-chip" type="button" aria-pressed="false">Albums</button>
+        <label class="nv-choice"><input class="nv-switch" type="checkbox" checked> Back up</label>
+      </div>
+      <progress class="ic-progress" value="70" max="100">70%</progress>
+      <div class="nv-cluster">
+        <span class="site-play-focus">Focus ring</span>
+        <span class="nv-badge nv-badge--accent">New</span>
+        <span class="site-play-chip" style="background:var(--ic-color-tertiary-container);color:var(--ic-color-on-tertiary-container)">Second colour</span>
+      </div>
+    </div></div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => { // after the Look panel's script, which it shares helpers with
+  const r = document.documentElement, key = "icyus-site";
+  const $ = (id) => document.getElementById(id);
+  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
+  const store = (s) => localStorage.setItem(key, JSON.stringify(s));
+  const DEFAULT = { h: 259, c: 0.135, turn: 165 };
+  // a colour (any CSS) to hue and colourfulness, by sRGB -> OKLab -> OKLCH
+  const toLch = (hex) => {
+    const n = parseInt(hex.slice(1), 16), lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    const R = lin(n >> 16 & 255), G = lin(n >> 8 & 255), B = lin(n & 255);
+    const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+    const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+    const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+    const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return { c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 };
+  };
+  const current = () => {
+    const s = load(); let h = DEFAULT.h, c = DEFAULT.c;
+    const m = /^oklch\(0\.55 ([\d.]+) ([\d.]+)\)$/.exec(s.seed || "");
+    if (m) { c = +m[1]; h = +m[2]; } else if (s.seed) ({ h, c } = toLch(window.siteToHex(s.seed)));
+    return { h, c, turn: s.turn ? +s.turn : DEFAULT.turn, custom: !!s.seed || !!s.turn };
+  };
+  const show = () => {
+    const v = current();
+    $("play-hue").value = Math.round(v.h); $("play-chroma").value = v.c; $("play-turn").value = Math.round(v.turn);
+    ["play-hue", "play-chroma", "play-turn"].forEach((id) => $(id).dispatchEvent(new Event("input-sync")));
+    $("play-pick").value = window.siteToHex(getComputedStyle(r).getPropertyValue("--ic-seed").trim() || "#3b63b0");
+    $("play-code").textContent = ":root {\n  --ic-seed: " + (load().seed || "#3b63b0 /* the default */") + ";" +
+      (v.turn !== DEFAULT.turn ? "\n  --ic-turn: " + Math.round(v.turn) + ";" : "") + "\n}";
+    // the sliders' own fill, which icyus.js keeps in step when you drag
+    for (const id of ["play-hue", "play-chroma", "play-turn"]) {
+      const el = $(id), f = (el.value - el.min) / (el.max - el.min);
+      el.style.setProperty("--nv-slider-pos", "calc(" + (f * 100).toFixed(2) + "% + " + (0.5 - f).toFixed(3) + " * var(--_thumb))");
+    }
+  };
+  const set = (seed, turn) => {
+    const s = load();
+    if (seed === undefined) {} else if (seed) { s.seed = seed; r.style.setProperty("--ic-seed", seed); } else { delete s.seed; r.style.removeProperty("--ic-seed"); }
+    if (turn === undefined) {} else if (turn !== null && turn !== DEFAULT.turn) { s.turn = String(turn); r.style.setProperty("--ic-turn", turn); } else { delete s.turn; r.style.removeProperty("--ic-turn"); }
+    store(s); show(); document.dispatchEvent(new Event("site-look-set"));
+  };
+  const fromSliders = () => set("oklch(0.55 " + (+$("play-chroma").value).toFixed(3) + " " + $("play-hue").value + ")");
+  $("play-hue").addEventListener("input", fromSliders);
+  $("play-chroma").addEventListener("input", fromSliders);
+  $("play-turn").addEventListener("input", () => set(undefined, +$("play-turn").value));
+  $("play-pick").addEventListener("input", (e) => set(e.target.value));
+  $("play-random").addEventListener("click", () => set("oklch(0.55 " + (0.06 + Math.random() * 0.16).toFixed(3) + " " + Math.floor(Math.random() * 360) + ")"));
+  $("play-reset").addEventListener("click", () => set("", null));
+  $("play-copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText($("play-code").textContent); e.target.textContent = "Copied"; }
+    catch (err) { e.target.textContent = "Select the text and copy it"; }
+    setTimeout(() => (e.target.textContent = "Copy CSS"), 1600);
+  });
+  document.addEventListener("site-look", show);
+  show();
+});
+</script>
 
 <section class="site-section">
 <h2>Roles</h2>
@@ -63,6 +167,13 @@ The browser works the palettes out itself from the accent, which is how one vari
 <script>
 (() => {
   const r = document.documentElement, key = "icyus-site";
+  // any CSS colour as #rrggbb (what a colour input needs), drawn once on a tiny canvas
+  const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const toHex = window.siteToHex = (css) => {
+    paint.clearRect(0, 0, 1, 1); paint.fillStyle = "#000"; paint.fillStyle = css; paint.fillRect(0, 0, 1, 1);
+    const [R, G, B] = paint.getImageData(0, 0, 1, 1).data;
+    return "#" + [R, G, B].map((v) => v.toString(16).padStart(2, "0")).join("");
+  };
   const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
   const save = (k, v) => { const s = load(); if (v) s[k] = v; else delete s[k]; localStorage.setItem(key, JSON.stringify(s)); };
   const show = () => {
@@ -73,11 +184,11 @@ The browser works the palettes out itself from the accent, which is how one vari
     });
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String((s.seed || "") === b.dataset.seed)));
     const pick = document.getElementById("site-seed");
-    if (pick) pick.value = s.seed || getComputedStyle(r).getPropertyValue("--ic-palette-primary-40").trim().slice(0, 7) || "#3b63b0";
-    document.querySelectorAll("[data-live]").forEach((el) => {
-      el.textContent = getComputedStyle(el.parentElement.querySelector(".swatch-chip") || r).backgroundColor;
-    });
+    if (pick) pick.value = toHex(s.seed || "#3b63b0");
   };
+  // the colour playground (Colour page) and this panel keep each other up to date
+  const changed = () => document.dispatchEvent(new Event("site-look"));
+  document.addEventListener("site-look-set", show);
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-set], [data-seed]");
     if (!b) return;
@@ -85,6 +196,7 @@ The browser works the palettes out itself from the accent, which is how one vari
       const v = b.dataset.seed;
       if (v) r.style.setProperty("--ic-seed", v); else r.style.removeProperty("--ic-seed");
       save("seed", v);
+      changed();
     } else {
       const [k, v] = b.dataset.set.split(":");
       if (v) r.dataset[k] = v; else delete r.dataset[k];
@@ -97,6 +209,7 @@ The browser works the palettes out itself from the accent, which is how one vari
     r.style.setProperty("--ic-seed", ev.target.value);
     save("seed", ev.target.value);
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    changed();
   });
   show();
 })();

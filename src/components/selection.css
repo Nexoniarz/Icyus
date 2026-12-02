@@ -55,15 +55,34 @@
   --_thumb: 4px;
   --_fill: var(--nv-slider-pos, 50%);
 }
+/* The track: the filled part in the accent, a see-through gap around the handle, then the rest.
+   --_fill is the middle of the handle (icyus.js keeps it in step with the value). */
 .nv-slider::-webkit-slider-runnable-track {
   block-size: 16px; border-radius: var(--ic-shape-full);
-  /* the filled part fades from the accent towards its opposite colour */
-  background: linear-gradient(to right, var(--ic-color-primary) 40%, color-mix(in oklab, var(--ic-color-primary), var(--ic-color-signal) 70%)) 0 0 / var(--_fill) 100% no-repeat,
-              var(--ic-color-secondary-container);
+  background: linear-gradient(to right,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
 }
+/* the handle: a thin upright line, thinner while you drag it */
 .nv-slider::-webkit-slider-thumb {
   appearance: none; inline-size: 4px; block-size: 44px; margin-block-start: -14px; border-radius: 2px;
-  background: var(--ic-color-primary); box-shadow: 0 0 0 6px var(--ic-color-surface-container-low);
+  background: var(--ic-color-primary);
   transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
 .nv-slider:active::-webkit-slider-thumb { inline-size: 2px; }
+/* Firefox draws a slider from its own parts: the same track and handle, written again for them
+   (a rule naming both browsers' parts would be dropped by each, so they stay apart) */
+.nv-slider::-moz-range-track {
+  block-size: 16px; border-radius: var(--ic-shape-full);
+  background: linear-gradient(to right,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
+}
+.nv-slider::-moz-range-thumb {
+  inline-size: 4px; block-size: 44px; border: 0; border-radius: 2px;
+  background: var(--ic-color-primary);
+  transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+.nv-slider:active::-moz-range-thumb { inline-size: 2px; }

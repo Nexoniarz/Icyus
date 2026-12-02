@@ -9,7 +9,8 @@
   try {
     const s = JSON.parse(localStorage.getItem("icyus-site") || "{}"), r = document.documentElement;
     if (s.seed) r.style.setProperty("--ic-seed", s.seed);
-    for (const k of ["theme", "contrast", "motion", "density"]) if (s[k]) r.dataset[k] = s[k];
+    if (s.turn) r.style.setProperty("--ic-turn", s.turn);
+    for (const k of ["theme", "contrast", "motion", "density", "black"]) if (s[k]) r.dataset[k] = s[k];
   } catch (e) {}
 })();
 </script>
@@ -24,7 +25,7 @@
     <a class="nv-nav__brand site-brand" href="index.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
     <ul class="nv-nav__list"><li><a class="nv-nav__item" href="index.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Start</a></li><li><a class="nv-nav__item" href="color.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="9" cy="9.5" r="1.3"/><circle cx="14.5" cy="8.5" r="1.3"/><circle cx="16" cy="13" r="1.3"/></svg>Colour</a></li><li><a class="nv-nav__item" href="type.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>Type</a></li><li><a class="nv-nav__item" href="shape-motion.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16c4 0 4-8 8-8s4 8 8 8"/></svg>Shape and motion</a></li><li><a class="nv-nav__item" href="components.html" aria-current="page"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg>Components</a></li><li><a class="nv-nav__item" href="tokens.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 7-5 5 5 5M15 7l5 5-5 5"/></svg>Tokens</a></li><li><a class="nv-nav__item" href="versions.html"><svg class="site-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 3-6.2M4 4v4h4M12 8v4l3 2"/></svg>Versions</a></li></ul>
     <span class="nv-nav__spacer"></span>
-    <p class="site-version">Version 2.0.0-alpha.1</p>
+    <p class="site-version">Version 2.0.0</p>
   </nav>
   <main class="site-main">
     <header class="site-top">
@@ -38,6 +39,8 @@
   </div>
   <p class="ic-label-sm">Appearance</p>
   <div class="nv-button-group" role="group" aria-label="Appearance"><button class="nv-button nv-button--sm" type="button" data-set="theme:">System</button><button class="nv-button nv-button--sm" type="button" data-set="theme:light">Light</button><button class="nv-button nv-button--sm" type="button" data-set="theme:dark">Dark</button></div>
+  <p class="ic-label-sm">Dark background</p>
+  <div class="nv-button-group" role="group" aria-label="Dark background"><button class="nv-button nv-button--sm" type="button" data-set="black:">Grey</button><button class="nv-button nv-button--sm" type="button" data-set="black:on">OLED black</button></div>
   <p class="ic-label-sm">Contrast</p>
   <div class="nv-button-group" role="group" aria-label="Contrast"><button class="nv-button nv-button--sm" type="button" data-set="contrast:">System</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:standard">Standard</button><button class="nv-button nv-button--sm" type="button" data-set="contrast:high">High</button></div>
   <p class="ic-label-sm">Motion</p>
@@ -174,6 +177,13 @@ document.querySelectorAll("[data-site-radio]").forEach((b) => b.addEventListener
 <script>
 (() => {
   const r = document.documentElement, key = "icyus-site";
+  // any CSS colour as #rrggbb (what a colour input needs), drawn once on a tiny canvas
+  const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const toHex = window.siteToHex = (css) => {
+    paint.clearRect(0, 0, 1, 1); paint.fillStyle = "#000"; paint.fillStyle = css; paint.fillRect(0, 0, 1, 1);
+    const [R, G, B] = paint.getImageData(0, 0, 1, 1).data;
+    return "#" + [R, G, B].map((v) => v.toString(16).padStart(2, "0")).join("");
+  };
   const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
   const save = (k, v) => { const s = load(); if (v) s[k] = v; else delete s[k]; localStorage.setItem(key, JSON.stringify(s)); };
   const show = () => {
@@ -184,11 +194,11 @@ document.querySelectorAll("[data-site-radio]").forEach((b) => b.addEventListener
     });
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String((s.seed || "") === b.dataset.seed)));
     const pick = document.getElementById("site-seed");
-    if (pick) pick.value = s.seed || getComputedStyle(r).getPropertyValue("--ic-palette-primary-40").trim().slice(0, 7) || "#3b63b0";
-    document.querySelectorAll("[data-live]").forEach((el) => {
-      el.textContent = getComputedStyle(el.parentElement.querySelector(".swatch-chip") || r).backgroundColor;
-    });
+    if (pick) pick.value = toHex(s.seed || "#3b63b0");
   };
+  // the colour playground (Colour page) and this panel keep each other up to date
+  const changed = () => document.dispatchEvent(new Event("site-look"));
+  document.addEventListener("site-look-set", show);
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-set], [data-seed]");
     if (!b) return;
@@ -196,6 +206,7 @@ document.querySelectorAll("[data-site-radio]").forEach((b) => b.addEventListener
       const v = b.dataset.seed;
       if (v) r.style.setProperty("--ic-seed", v); else r.style.removeProperty("--ic-seed");
       save("seed", v);
+      changed();
     } else {
       const [k, v] = b.dataset.set.split(":");
       if (v) r.dataset[k] = v; else delete r.dataset[k];
@@ -208,6 +219,7 @@ document.querySelectorAll("[data-site-radio]").forEach((b) => b.addEventListener
     r.style.setProperty("--ic-seed", ev.target.value);
     save("seed", ev.target.value);
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    changed();
   });
   show();
 })();

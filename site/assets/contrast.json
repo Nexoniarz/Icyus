@@ -1070,5 +1070,541 @@
    "needs": 4.5,
    "ok": true
   }
+ ],
+ "dark-black": [
+  {
+   "fg": "on-surface",
+   "bg": "surface",
+   "ratio": 17.18,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-lowest",
+   "ratio": 17.18,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-low",
+   "ratio": 15.81,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container",
+   "ratio": 15.12,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-high",
+   "ratio": 14.0,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-highest",
+   "ratio": 12.75,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface",
+   "ratio": 12.31,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-low",
+   "ratio": 11.33,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container",
+   "ratio": 10.83,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-high",
+   "ratio": 10.03,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-highest",
+   "ratio": 9.14,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-primary",
+   "bg": "primary",
+   "ratio": 7.81,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-primary-container",
+   "bg": "primary-container",
+   "ratio": 7.36,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "primary",
+   "bg": "surface",
+   "ratio": 12.31,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "primary",
+   "bg": "surface-container",
+   "ratio": 10.83,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-secondary",
+   "bg": "secondary",
+   "ratio": 7.72,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-secondary-container",
+   "bg": "secondary-container",
+   "ratio": 7.29,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface",
+   "ratio": 12.37,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface-container",
+   "ratio": 10.89,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-tertiary",
+   "bg": "tertiary",
+   "ratio": 7.68,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-tertiary-container",
+   "bg": "tertiary-container",
+   "ratio": 7.38,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "tertiary",
+   "bg": "surface",
+   "ratio": 12.02,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "tertiary",
+   "bg": "surface-container",
+   "ratio": 10.58,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-error",
+   "bg": "error",
+   "ratio": 7.76,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-error-container",
+   "bg": "error-container",
+   "ratio": 7.53,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "error",
+   "bg": "surface",
+   "ratio": 11.93,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "error",
+   "bg": "surface-container",
+   "ratio": 10.5,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-success",
+   "bg": "success",
+   "ratio": 7.76,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-success-container",
+   "bg": "success-container",
+   "ratio": 7.08,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface",
+   "ratio": 12.9,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface-container",
+   "ratio": 11.35,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "inverse-on-surface",
+   "bg": "inverse-surface",
+   "ratio": 10.14,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "inverse-primary",
+   "bg": "inverse-surface",
+   "ratio": 5.09,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "outline",
+   "bg": "surface",
+   "ratio": 6.66,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "outline",
+   "bg": "surface-container-low",
+   "ratio": 6.13,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface",
+   "ratio": 12.02,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface-container",
+   "ratio": 10.58,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface-container-high",
+   "ratio": 9.8,
+   "needs": 3,
+   "ok": true
+  }
+ ],
+ "dark-contrast-black": [
+  {
+   "fg": "on-surface",
+   "bg": "surface",
+   "ratio": 21.0,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-lowest",
+   "ratio": 21.0,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-low",
+   "ratio": 19.33,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container",
+   "ratio": 18.48,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-high",
+   "ratio": 17.12,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface",
+   "bg": "surface-container-highest",
+   "ratio": 15.59,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface",
+   "ratio": 17.12,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-low",
+   "ratio": 15.76,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container",
+   "ratio": 15.07,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-high",
+   "ratio": 13.96,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-surface-variant",
+   "bg": "surface-container-highest",
+   "ratio": 12.71,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-primary",
+   "bg": "primary",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-primary-container",
+   "bg": "primary-container",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "primary",
+   "bg": "surface",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "primary",
+   "bg": "surface-container",
+   "ratio": 14.33,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-secondary",
+   "bg": "secondary",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-secondary-container",
+   "bg": "secondary-container",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface",
+   "ratio": 16.28,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "secondary",
+   "bg": "surface-container",
+   "ratio": 14.33,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-tertiary",
+   "bg": "tertiary",
+   "ratio": 16.1,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-tertiary-container",
+   "bg": "tertiary-container",
+   "ratio": 16.1,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "tertiary",
+   "bg": "surface",
+   "ratio": 16.1,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "tertiary",
+   "bg": "surface-container",
+   "ratio": 14.17,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-error",
+   "bg": "error",
+   "ratio": 16.01,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-error-container",
+   "bg": "error-container",
+   "ratio": 16.01,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "error",
+   "bg": "surface",
+   "ratio": 16.01,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "error",
+   "bg": "surface-container",
+   "ratio": 14.1,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-success",
+   "bg": "success",
+   "ratio": 16.72,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "on-success-container",
+   "bg": "success-container",
+   "ratio": 16.72,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface",
+   "ratio": 16.72,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "success",
+   "bg": "surface-container",
+   "ratio": 14.72,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "inverse-on-surface",
+   "bg": "inverse-surface",
+   "ratio": 21.0,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "inverse-primary",
+   "bg": "inverse-surface",
+   "ratio": 9.49,
+   "needs": 4.5,
+   "ok": true
+  },
+  {
+   "fg": "outline",
+   "bg": "surface",
+   "ratio": 12.31,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "outline",
+   "bg": "surface-container-low",
+   "ratio": 11.33,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface",
+   "ratio": 16.1,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface-container",
+   "ratio": 14.17,
+   "needs": 3,
+   "ok": true
+  },
+  {
+   "fg": "signal",
+   "bg": "surface-container-high",
+   "ratio": 13.12,
+   "needs": 3,
+   "ok": true
+  }
  ]
 }

@@ -46,7 +46,8 @@ EARLY = """<script>
   try {
     const s = JSON.parse(localStorage.getItem("icyus-site") || "{}"), r = document.documentElement;
     if (s.seed) r.style.setProperty("--ic-seed", s.seed);
-    for (const k of ["theme", "contrast", "motion", "density"]) if (s[k]) r.dataset[k] = s[k];
+    if (s.turn) r.style.setProperty("--ic-turn", s.turn);
+    for (const k of ["theme", "contrast", "motion", "density", "black"]) if (s[k]) r.dataset[k] = s[k];
   } catch (e) {}
 })();
 </script>"""
@@ -54,6 +55,13 @@ EARLY = """<script>
 CONTROLS = """<script>
 (() => {
   const r = document.documentElement, key = "icyus-site";
+  // any CSS colour as #rrggbb (what a colour input needs), drawn once on a tiny canvas
+  const paint = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+  const toHex = window.siteToHex = (css) => {
+    paint.clearRect(0, 0, 1, 1); paint.fillStyle = "#000"; paint.fillStyle = css; paint.fillRect(0, 0, 1, 1);
+    const [R, G, B] = paint.getImageData(0, 0, 1, 1).data;
+    return "#" + [R, G, B].map((v) => v.toString(16).padStart(2, "0")).join("");
+  };
   const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
   const save = (k, v) => { const s = load(); if (v) s[k] = v; else delete s[k]; localStorage.setItem(key, JSON.stringify(s)); };
   const show = () => {
@@ -64,11 +72,11 @@ CONTROLS = """<script>
     });
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", String((s.seed || "") === b.dataset.seed)));
     const pick = document.getElementById("site-seed");
-    if (pick) pick.value = s.seed || getComputedStyle(r).getPropertyValue("--ic-palette-primary-40").trim().slice(0, 7) || "#3b63b0";
-    document.querySelectorAll("[data-live]").forEach((el) => {
-      el.textContent = getComputedStyle(el.parentElement.querySelector(".swatch-chip") || r).backgroundColor;
-    });
+    if (pick) pick.value = toHex(s.seed || "#3b63b0");
   };
+  // the colour playground (Colour page) and this panel keep each other up to date
+  const changed = () => document.dispatchEvent(new Event("site-look"));
+  document.addEventListener("site-look-set", show);
   document.addEventListener("click", (ev) => {
     const b = ev.target.closest("[data-set], [data-seed]");
     if (!b) return;
@@ -76,6 +84,7 @@ CONTROLS = """<script>
       const v = b.dataset.seed;
       if (v) r.style.setProperty("--ic-seed", v); else r.style.removeProperty("--ic-seed");
       save("seed", v);
+      changed();
     } else {
       const [k, v] = b.dataset.set.split(":");
       if (v) r.dataset[k] = v; else delete r.dataset[k];
@@ -88,6 +97,7 @@ CONTROLS = """<script>
     r.style.setProperty("--ic-seed", ev.target.value);
     save("seed", ev.target.value);
     document.querySelectorAll("[data-seed]").forEach((b) => b.setAttribute("aria-pressed", "false"));
+    changed();
   });
   show();
 })();
@@ -117,6 +127,8 @@ def settings_panel():
   </div>
   <p class="ic-label-sm">Appearance</p>
   %s
+  <p class="ic-label-sm">Dark background</p>
+  %s
   <p class="ic-label-sm">Contrast</p>
   %s
   <p class="ic-label-sm">Motion</p>
@@ -125,6 +137,7 @@ def settings_panel():
   %s
 </div>""" % (swatches,
              seg("Appearance", [("System", "theme:"), ("Light", "theme:light"), ("Dark", "theme:dark")]),
+             seg("Dark background", [("Grey", "black:"), ("OLED black", "black:on")]),
              seg("Contrast", [("System", "contrast:"), ("Standard", "contrast:standard"), ("High", "contrast:high")]),
              seg("Motion", [("Springy", "motion:"), ("Plain", "motion:productive")]),
              seg("Size", [("Comfortable", "density:"), ("Compact", "density:compact")]))
@@ -173,8 +186,8 @@ def index_page(version):
 <section class="ic-hero site-hero">
   <p class="ic-label-sm">Design system · %s</p>
   <h1 class="ic-display-lg">Icyus</h1>
-  <p class="ic-body-lg site-lede">A design system built on Material 3 Expressive: round shapes, springy motion and
-  colour made from one accent. Pick any accent and every colour follows. Press <b>Look</b> at the top to try it.</p>
+  <p class="ic-body-lg site-lede">A design system that looks and moves like Material 3 Expressive, but is its own
+  thing: round shapes, springy motion and colour made from one accent. Pick any accent and every colour follows. Press <b>Look</b> at the top to try it.</p>
   <div class="nv-cluster">
     <a class="nv-button nv-button--primary" href="components.html">See the components</a>
     <a class="nv-button" href="tokens.html">Browse the tokens</a>
@@ -218,6 +231,7 @@ def index_page(version):
   <pre class="site-code"><code>:root { --ic-seed: #00796b; }</code></pre>
   <p>Dark mode, high contrast and plain motion follow the system on their own. To force one, set
   <code>data-theme="dark"</code>, <code>data-contrast="high"</code> or <code>data-motion="productive"</code> on <code>&lt;html&gt;</code>.
+  For true black in dark mode (nice on OLED screens), add <code>data-black</code>.
   For smaller controls, add <code>data-density="compact"</code> to any element.</p>
 </section>
 """ % e(version)
@@ -236,6 +250,107 @@ def color_page(tokens, everything):
 <h1>Colour</h1>
 <p class="site-lede">Icyus has one starting colour, the accent. Everything else is made from it, so you never set
 a list of colours by hand. Change the accent with <b>Look</b> at the top and watch this page follow.</p>
+
+<section class="site-section site-play" aria-labelledby="play-title">
+  <h2 id="play-title">Play with colour</h2>
+  <p>Turn the wheel and see the whole system change. Your colour is saved in this browser and the rest of the
+  site uses it too, until you press <b>Reset</b>.</p>
+  <div class="site-play-grid">
+    <div class="nv-card site-play-controls"><div class="nv-card__body nv-stack">
+      <label class="nv-field"><span class="nv-field__label">Hue: where on the colour wheel</span>
+        <input class="nv-slider site-hue" id="play-hue" type="range" min="0" max="359" step="1"></label>
+      <label class="nv-field"><span class="nv-field__label">Colourfulness: from grey to vivid</span>
+        <input class="nv-slider" id="play-chroma" type="range" min="0" max="0.3" step="0.005"></label>
+      <label class="nv-field"><span class="nv-field__label">Second colour: how far round the wheel</span>
+        <input class="nv-slider" id="play-turn" type="range" min="0" max="359" step="1"></label>
+      <div class="nv-cluster">
+        <label class="site-accent site-accent--any site-play-pick" title="Pick an exact colour"><input id="play-pick" type="color" aria-label="Pick an exact colour"></label>
+        <button class="nv-button nv-button--tonal nv-button--sm" type="button" id="play-random">Surprise me</button>
+        <button class="nv-button nv-button--ghost nv-button--sm" type="button" id="play-reset">Reset</button>
+      </div>
+      <pre class="site-code site-play-code"><code id="play-code"></code></pre>
+      <button class="nv-button nv-button--sm" type="button" id="play-copy">Copy CSS</button>
+    </div></div>
+    <div class="nv-card site-play-preview" aria-label="Preview"><div class="nv-card__body nv-stack">
+      <p class="ic-label-sm" style="color:var(--ic-color-primary)">Preview</p>
+      <h3 class="ic-headline-sm">Good morning</h3>
+      <p class="ic-text-secondary">Three new photos are waiting, and your backup finished an hour ago.</p>
+      <div class="nv-cluster">
+        <button class="nv-button nv-button--primary" type="button">Open photos</button>
+        <button class="nv-button nv-button--tonal" type="button">Later</button>
+      </div>
+      <div class="nv-cluster">
+        <button class="nv-chip" type="button" aria-pressed="true">Favourites</button>
+        <button class="nv-chip" type="button" aria-pressed="false">Albums</button>
+        <label class="nv-choice"><input class="nv-switch" type="checkbox" checked> Back up</label>
+      </div>
+      <progress class="ic-progress" value="70" max="100">70%</progress>
+      <div class="nv-cluster">
+        <span class="site-play-focus">Focus ring</span>
+        <span class="nv-badge nv-badge--accent">New</span>
+        <span class="site-play-chip" style="background:var(--ic-color-tertiary-container);color:var(--ic-color-on-tertiary-container)">Second colour</span>
+      </div>
+    </div></div>
+  </div>
+</section>
+<script>
+document.addEventListener("DOMContentLoaded", () => { // after the Look panel's script, which it shares helpers with
+  const r = document.documentElement, key = "icyus-site";
+  const $ = (id) => document.getElementById(id);
+  const load = () => { try { return JSON.parse(localStorage.getItem(key) || "{}"); } catch (e) { return {}; } };
+  const store = (s) => localStorage.setItem(key, JSON.stringify(s));
+  const DEFAULT = { h: 259, c: 0.135, turn: 165 };
+  // a colour (any CSS) to hue and colourfulness, by sRGB -> OKLab -> OKLCH
+  const toLch = (hex) => {
+    const n = parseInt(hex.slice(1), 16), lin = (v) => (v /= 255) <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    const R = lin(n >> 16 & 255), G = lin(n >> 8 & 255), B = lin(n & 255);
+    const l = Math.cbrt(0.4122214708 * R + 0.5363325363 * G + 0.0514459929 * B);
+    const m = Math.cbrt(0.2119034982 * R + 0.6806995451 * G + 0.1073969566 * B);
+    const s = Math.cbrt(0.0883024619 * R + 0.2817188376 * G + 0.6299787005 * B);
+    const a = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s, b = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return { c: Math.hypot(a, b), h: (Math.atan2(b, a) * 180 / Math.PI + 360) % 360 };
+  };
+  const current = () => {
+    const s = load(); let h = DEFAULT.h, c = DEFAULT.c;
+    const m = /^oklch\\(0\\.55 ([\\d.]+) ([\\d.]+)\\)$/.exec(s.seed || "");
+    if (m) { c = +m[1]; h = +m[2]; } else if (s.seed) ({ h, c } = toLch(window.siteToHex(s.seed)));
+    return { h, c, turn: s.turn ? +s.turn : DEFAULT.turn, custom: !!s.seed || !!s.turn };
+  };
+  const show = () => {
+    const v = current();
+    $("play-hue").value = Math.round(v.h); $("play-chroma").value = v.c; $("play-turn").value = Math.round(v.turn);
+    ["play-hue", "play-chroma", "play-turn"].forEach((id) => $(id).dispatchEvent(new Event("input-sync")));
+    $("play-pick").value = window.siteToHex(getComputedStyle(r).getPropertyValue("--ic-seed").trim() || "#3b63b0");
+    $("play-code").textContent = ":root {\\n  --ic-seed: " + (load().seed || "#3b63b0 /* the default */") + ";" +
+      (v.turn !== DEFAULT.turn ? "\\n  --ic-turn: " + Math.round(v.turn) + ";" : "") + "\\n}";
+    // the sliders' own fill, which icyus.js keeps in step when you drag
+    for (const id of ["play-hue", "play-chroma", "play-turn"]) {
+      const el = $(id), f = (el.value - el.min) / (el.max - el.min);
+      el.style.setProperty("--nv-slider-pos", "calc(" + (f * 100).toFixed(2) + "% + " + (0.5 - f).toFixed(3) + " * var(--_thumb))");
+    }
+  };
+  const set = (seed, turn) => {
+    const s = load();
+    if (seed === undefined) {} else if (seed) { s.seed = seed; r.style.setProperty("--ic-seed", seed); } else { delete s.seed; r.style.removeProperty("--ic-seed"); }
+    if (turn === undefined) {} else if (turn !== null && turn !== DEFAULT.turn) { s.turn = String(turn); r.style.setProperty("--ic-turn", turn); } else { delete s.turn; r.style.removeProperty("--ic-turn"); }
+    store(s); show(); document.dispatchEvent(new Event("site-look-set"));
+  };
+  const fromSliders = () => set("oklch(0.55 " + (+$("play-chroma").value).toFixed(3) + " " + $("play-hue").value + ")");
+  $("play-hue").addEventListener("input", fromSliders);
+  $("play-chroma").addEventListener("input", fromSliders);
+  $("play-turn").addEventListener("input", () => set(undefined, +$("play-turn").value));
+  $("play-pick").addEventListener("input", (e) => set(e.target.value));
+  $("play-random").addEventListener("click", () => set("oklch(0.55 " + (0.06 + Math.random() * 0.16).toFixed(3) + " " + Math.floor(Math.random() * 360) + ")"));
+  $("play-reset").addEventListener("click", () => set("", null));
+  $("play-copy").addEventListener("click", async (e) => {
+    try { await navigator.clipboard.writeText($("play-code").textContent); e.target.textContent = "Copied"; }
+    catch (err) { e.target.textContent = "Select the text and copy it"; }
+    setTimeout(() => (e.target.textContent = "Copy CSS"), 1600);
+  });
+  document.addEventListener("site-look", show);
+  show();
+});
+</script>
 
 <section class="site-section">
 <h2>Roles</h2>
@@ -499,7 +614,7 @@ Download them for your own tools:</p>
 </div>
 <section class="site-section"><h2>Readable everywhere</h2>
 <p>Each time Icyus is built, it checks that text and important shapes stand out enough from what's behind them, in all
-four colour modes and with 24 different accents. If any pair is too faint, the build stops.</p>
+all six colour modes (light, dark, both high-contrast modes, and OLED black with and without high contrast) and with 24 different accents. If any pair is too faint, the build stops.</p>
 <ul>%s</ul></section>
 <section class="site-section"><h2>All tokens</h2>
 <div class="site-table-wrap"><table class="nv-table site-tokens"><thead><tr><th>Token</th><th>CSS</th><th>Value</th><th>What it's for</th></tr></thead>
@@ -561,6 +676,21 @@ SITE_CSS = """
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ic-space-4); }
 .site-grid .nv-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
 .site-code { padding: var(--ic-space-4); border-radius: var(--ic-shape-md); background: var(--ic-color-surface-container); overflow-x: auto; }
+.site-play-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: var(--ic-space-4); align-items: start; }
+.site-play-controls .nv-stack { gap: var(--ic-space-3); }
+/* the hue slider shows the wheel itself, at the current colourfulness */
+.site-hue::-webkit-slider-runnable-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
+}
+.site-hue::-moz-range-track {
+  background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
+}
+.site-play-pick { inline-size: 40px; block-size: 40px; }
+.site-play-code { margin: 0; white-space: pre-wrap; }
+.site-play-preview { background: var(--ic-color-surface); }
+.site-play-focus { padding: var(--ic-space-1) var(--ic-space-3); border-radius: var(--ic-shape-sm); outline: 2px solid var(--ic-color-signal); outline-offset: 2px; font: var(--ic-type-label-lg); }
+.site-play-chip { padding: var(--ic-space-1) var(--ic-space-3); border-radius: var(--ic-shape-sm); font: var(--ic-type-label-lg); }
+@media (max-width: 900px) { .site-play-grid { grid-template-columns: 1fr; } }
 .site-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--ic-space-3); }
 .site-swatch { display: flex; gap: var(--ic-space-3); align-items: flex-start; }
 .site-swatch p { margin: var(--ic-space-1) 0 0; font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }

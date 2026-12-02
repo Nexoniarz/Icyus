@@ -25,6 +25,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 TOKENS = ROOT / "tokens"
 DIST = ROOT / "dist"
 MODES = ["light", "dark", "light-contrast", "dark-contrast"]
+# OLED black: dark mode (standard or high contrast) on true black. Only the background roles change.
+BLACK_MODES = ["dark-black", "dark-contrast-black"]
 TONES = [0, 4, 6, 8, 10, 12, 14, 17, 20, 22, 24, 30, 35, 40, 50, 60, 70, 80, 85, 86, 87, 88, 90, 92, 94, 95, 96, 98, 99, 100]
 
 
@@ -156,6 +158,11 @@ ALIAS = re.compile(r"^\{([^{}]+)\}$")
 
 def mode_value(token, mode):
     """The token's value in a mode: its $value, or the mode's from dev.icyus.modes."""
+    if mode.endswith("-black"):
+        black = token["extensions"].get("dev.icyus.black")
+        if black is not None:
+            return black
+        mode = mode[:-len("-black")]
     modes = token["extensions"].get("dev.icyus.modes", {})
     return modes.get(mode, token["value"])
 
@@ -335,14 +342,15 @@ def palette_css():
             chroma = "c" if factor == 1 else "calc(c * %g)" % factor
             top = min(derive.get("chromaMax", 1), CHROMA_CAP[t])
             low = derive.get("chromaMin", 0)
-            hue = "h" if not derive.get("hue") else "calc(h + %g)" % derive["hue"]
+            # the second colour's turn round the wheel can be changed live: --ic-turn (degrees, no unit)
+            hue = "h" if not derive.get("hue") else ("calc(h + var(--ic-turn, %g))" % derive["hue"] if name == "tertiary" else "calc(h + %g)" % derive["hue"])
             out[var] = "oklch(from var(%s) %.4f clamp(%g, %s, %g) %s)" % (source, tone_lightness(t), low, chroma, top, hue)
     return out
 
 
 def build_css(tokens, version):
     base, modes = {}, {m: {} for m in MODES}
-    compact = {}
+    compact, black = {}, {}
     all_seeds = seeds()
     base["--ic-seed"] = color_hex(all_seeds["primary"]["$value"])
     for name in ("error", "success"):
@@ -359,6 +367,8 @@ def build_css(tokens, version):
         if path.startswith("color.role."):
             for m in MODES[1:]:
                 modes[m][name] = css_value(token, path, tokens, m)
+            if "dev.icyus.black" in token["extensions"]:
+                black[name] = css_value(token, path, tokens, "dark-black")
         if path.startswith("density."):
             compact[name] = dim(token["extensions"]["dev.icyus.modes"]["compact"])
         if path.startswith("motion.spring."):
@@ -395,6 +405,10 @@ def build_css(tokens, version):
     out.append("@media (prefers-contrast: more) {\n  " + block(':root:not([data-contrast="standard"])[data-theme="dark"]', dc, "    ") + "\n}")
     out.append("@media (prefers-contrast: more) and (prefers-color-scheme: dark) {\n  " +
                block(':root:not([data-contrast="standard"]):not([data-theme="light"])', dc, "    ") + "\n}")
+    # OLED black (data-black on <html>): whenever the page is dark. Last, so it wins over dark and
+    # high-contrast dark at the same specificity.
+    out.append(block(':root[data-black][data-theme="dark"]', black))
+    out.append("@media (prefers-color-scheme: dark) {\n  " + block(':root[data-black]:not([data-theme="light"])', black, "    ") + "\n}")
     out.append(block('[data-density="compact"]', compact))
     out.append(block('[data-motion="productive"]', productive))
     out.append("@media (prefers-reduced-motion: reduce) {\n  " + block(":root", productive, "    ") + "\n}")
@@ -479,7 +493,7 @@ def check_contrast(tokens):
     report, failures = {}, []
     for accent in [None] + TRIAL_ACCENTS:
         palettes = palettes_for(accent)
-        for mode in MODES:
+        for mode in MODES + BLACK_MODES:
             roles = role_colors(tokens, mode, palettes)
             high = mode.endswith("contrast")
             rows = []
@@ -510,7 +524,7 @@ def build(write=True):
     if failures:
         sys.exit("icyus: %d colour pairs do not have enough contrast" % len(failures))
     print("contrast: %d pairs in %d modes, for the default and %d other accents: all enough" % (
-        sum(len(r) for r in report.values()), len(MODES), len(TRIAL_ACCENTS)))
+        sum(len(r) for r in report.values()), len(MODES) + len(BLACK_MODES), len(TRIAL_ACCENTS)))
     if not write:
         return
     version = git_version()
@@ -522,7 +536,7 @@ def build(write=True):
         shutil.rmtree(DIST / "fonts")
     shutil.copytree(ROOT / "fonts", DIST / "fonts", ignore=shutil.ignore_patterns("*.ttf"))
     shutil.copy(ROOT / "src" / "icyus.js", DIST / "icyus.js")
-    for mode in MODES:
+    for mode in MODES + BLACK_MODES:
         (DIST / "tokens" / ("%s.tokens.json" % mode)).write_text(json.dumps(resolved_tree(tree, tokens, mode), indent=2, ensure_ascii=False) + "\n")
     everything = {}
     for path, token in tokens.items():
@@ -567,6 +581,9 @@ def release(version):
     build()  # the pages again, with the new version in their list
     shutil.rmtree(snap)
     shutil.copytree(ROOT / "site", snap, ignore=shutil.ignore_patterns("v"))
+    # inside a snapshot (site/v/X/), the other versions are two folders up
+    page = snap / "versions.html"
+    page.write_text(page.read_text().replace('href="v/', 'href="../../v/'))
     if (ROOT / ".git").exists():
         subprocess.run(["git", "-C", str(ROOT), "add", "-A"], check=True)
         subprocess.run(["git", "-C", str(ROOT), "commit", "-q", "-m", "Icyus " + version], check=False)

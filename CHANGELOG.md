@@ -3,6 +3,21 @@
 All notable changes to Icyus. Versions follow semantic versioning: the first number goes up when a
 change could break your work, the second for new things, the third for fixes.
 
+## 2.0.0
+
+Icyus 2: a new design system. It looks and moves like Material 3 Expressive, but it is its own
+system, with its own colours, shapes, motion and tokens.
+
+- Colour playground on the Colour page: turn the hue, colourfulness and the second colour, see the
+  whole system change, copy the CSS. Your choice is saved in the browser.
+- OLED black: `data-black` on `<html>` puts dark mode on true black (#000). Checked for contrast too.
+- `--ic-turn` changes how far round the wheel the second colour sits (default 165 degrees).
+- Sliders redone: a solid filled part, a real gap around the handle, no muddy colour fade.
+- Sliders and progress bars look right in Firefox too (they were bare there).
+- Pressing or hovering a button animates smoothly (it used to do nothing, then snap).
+- Chosen cards keep a readable subtitle in high contrast; checkboxes no longer turn round when pressed.
+- The site: the Look panel opens under its button, phones get a row of pages.
+
 ## 2.0.0-alpha.1
 
 The first look at Icyus 2, a new design system that replaces the first Icyus.

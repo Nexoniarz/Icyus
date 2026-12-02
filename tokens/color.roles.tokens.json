@@ -1,5 +1,5 @@
 {
-  "$description": "What each colour is for. Each one has a value for light mode, dark mode, and high-contrast light and dark (in $extensions). In your own work, use these names, not the raw palette tones, so dark mode and the accent keep working.",
+  "$description": "What each colour is for. Each one has a value for light mode, dark mode, and high-contrast light and dark (in $extensions). In your own work, use these names, not the raw palette tones, so dark mode and the accent keep working. OLED black: with data-black on <html>, dark mode puts the page on true black (#000) and lifts panels only a little, which saves power on OLED screens. Those values are in $extensions dev.icyus.black.",
   "color": {
     "role": {
       "$type": "color",
@@ -11,7 +11,8 @@
             "dark": "{color.palette.neutral.6}",
             "light-contrast": "{color.palette.neutral.99}",
             "dark-contrast": "{color.palette.neutral.4}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.0}"
         }
       },
       "surface-dim": {
@@ -22,7 +23,8 @@
             "dark": "{color.palette.neutral.6}",
             "light-contrast": "{color.palette.neutral.85}",
             "dark-contrast": "{color.palette.neutral.4}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.0}"
         }
       },
       "surface-bright": {
@@ -33,7 +35,8 @@
             "dark": "{color.palette.neutral.24}",
             "light-contrast": "{color.palette.neutral.99}",
             "dark-contrast": "{color.palette.neutral.24}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.17}"
         }
       },
       "surface-container-lowest": {
@@ -44,7 +47,8 @@
             "dark": "{color.palette.neutral.4}",
             "light-contrast": "{color.palette.neutral.100}",
             "dark-contrast": "{color.palette.neutral.0}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.0}"
         }
       },
       "surface-container-low": {
@@ -55,7 +59,8 @@
             "dark": "{color.palette.neutral.10}",
             "light-contrast": "{color.palette.neutral.96}",
             "dark-contrast": "{color.palette.neutral.8}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.4}"
         }
       },
       "surface-container": {
@@ -66,7 +71,8 @@
             "dark": "{color.palette.neutral.12}",
             "light-contrast": "{color.palette.neutral.94}",
             "dark-contrast": "{color.palette.neutral.10}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.6}"
         }
       },
       "surface-container-high": {
@@ -77,7 +83,8 @@
             "dark": "{color.palette.neutral.17}",
             "light-contrast": "{color.palette.neutral.90}",
             "dark-contrast": "{color.palette.neutral.14}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.10}"
         }
       },
       "surface-container-highest": {
@@ -88,7 +95,8 @@
             "dark": "{color.palette.neutral.22}",
             "light-contrast": "{color.palette.neutral.86}",
             "dark-contrast": "{color.palette.neutral.20}"
-          }
+          },
+          "dev.icyus.black": "{color.palette.neutral.14}"
         }
       },
       "on-surface": {

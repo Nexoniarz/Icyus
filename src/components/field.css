@@ -35,6 +35,7 @@ input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-co
 }
 .nv-input--color::-webkit-color-swatch-wrapper { padding: 0; }
 .nv-input--color::-webkit-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
+.nv-input--color::-moz-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
 
 .nv-input-group { display: flex; align-items: center; position: relative; }
 .nv-input-group > .nv-input { flex: 1; }
