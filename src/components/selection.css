@@ -1,8 +1,8 @@
-.nv-choice { display: inline-flex; align-items: center; gap: var(--nv-space-3); cursor: pointer; }
+.ic-choice { display: inline-flex; align-items: center; gap: var(--ic-space-3); cursor: pointer; }
 
 /* Switch: a track and a round handle. The handle grows when it's on, and grows more while you
    press it; it moves with a spring. */
-.nv-switch {
+.ic-switch {
   appearance: none; flex: none; position: relative; margin: 0; cursor: pointer;
   inline-size: 52px; block-size: 32px; border-radius: var(--ic-shape-full);
   background: var(--ic-color-surface-container-highest);
@@ -10,7 +10,7 @@
   transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
               box-shadow var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-switch::before {
+.ic-switch::before {
   content: ""; position: absolute; inset-block-start: 50%; inset-inline-start: 16px;
   inline-size: 16px; block-size: 16px; border-radius: 50%;
   background: var(--ic-color-outline);
@@ -20,44 +20,44 @@
               block-size var(--ic-spring-fast-duration) var(--ic-spring-fast),
               background-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-switch:checked { background: var(--ic-color-primary); box-shadow: none; }
-.nv-switch:checked::before { inset-inline-start: 36px; inline-size: 24px; block-size: 24px; background: var(--ic-color-on-primary); }
-.nv-switch:active::before { inline-size: 28px; block-size: 28px; }
-.nv-switch:hover::before { background: var(--ic-color-on-surface-variant); }
-.nv-switch:checked:hover::before { background: var(--ic-color-primary-container); }
+.ic-switch:checked { background: var(--ic-color-primary); box-shadow: none; }
+.ic-switch:checked::before { inset-inline-start: 36px; inline-size: 24px; block-size: 24px; background: var(--ic-color-on-primary); }
+.ic-switch:active::before { inline-size: 28px; block-size: 28px; }
+.ic-switch:hover::before { background: var(--ic-color-on-surface-variant); }
+.ic-switch:checked:hover::before { background: var(--ic-color-primary-container); }
 
-.nv-checkbox, .nv-radio {
+.ic-checkbox, .ic-radio {
   appearance: none; flex: none; margin: 0; cursor: pointer; position: relative;
   inline-size: 18px; block-size: 18px;
   border: 2px solid var(--ic-color-on-surface-variant);
   transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
               border-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-checkbox { border-radius: var(--ic-shape-xs); }
-.nv-checkbox:checked, .nv-checkbox:indeterminate { background: var(--ic-color-primary); border-color: var(--ic-color-primary); }
-.nv-checkbox:checked::after {
+.ic-checkbox { border-radius: var(--ic-shape-xs); }
+.ic-checkbox:checked, .ic-checkbox:indeterminate { background: var(--ic-color-primary); border-color: var(--ic-color-primary); }
+.ic-checkbox:checked::after {
   content: ""; position: absolute; inset: 1px 4px 4px; border: solid var(--ic-color-on-primary);
   border-width: 0 2px 2px 0; rotate: 45deg;
 }
-.nv-checkbox:indeterminate::after { content: ""; position: absolute; inset: 6px 2px; background: var(--ic-color-on-primary); }
-.nv-radio { border-radius: 50%; }
-.nv-radio::after {
+.ic-checkbox:indeterminate::after { content: ""; position: absolute; inset: 6px 2px; background: var(--ic-color-on-primary); }
+.ic-radio { border-radius: 50%; }
+.ic-radio::after {
   content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--ic-color-primary); scale: 0;
   transition: scale var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
-.nv-radio:checked { border-color: var(--ic-color-primary); }
-.nv-radio:checked::after { scale: 1; }
-.nv-checkbox:hover, .nv-radio:hover { box-shadow: 0 0 0 11px color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
+.ic-radio:checked { border-color: var(--ic-color-primary); }
+.ic-radio:checked::after { scale: 1; }
+.ic-checkbox:hover, .ic-radio:hover { box-shadow: 0 0 0 11px color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
 
 /* slider: a thick active track, a line of a handle with a gap around it */
-.nv-slider {
+.ic-slider {
   appearance: none; margin: 0; block-size: 44px; background: transparent; cursor: pointer;
   --_thumb: 4px;
-  --_fill: var(--nv-slider-pos, 50%);
+  --_fill: var(--ic-slider-pos, 50%);
 }
 /* The track: the filled part in the accent, a see-through gap around the handle, then the rest.
    --_fill is the middle of the handle (icyus.js keeps it in step with the value). */
-.nv-slider::-webkit-slider-runnable-track {
+.ic-slider::-webkit-slider-runnable-track {
   block-size: 16px; border-radius: var(--ic-shape-full);
   background: linear-gradient(to right,
     var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
@@ -65,24 +65,24 @@
     var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
 }
 /* the handle: a thin upright line, thinner while you drag it */
-.nv-slider::-webkit-slider-thumb {
+.ic-slider::-webkit-slider-thumb {
   appearance: none; inline-size: 4px; block-size: 44px; margin-block-start: -14px; border-radius: 2px;
   background: var(--ic-color-primary);
   transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
-.nv-slider:active::-webkit-slider-thumb { inline-size: 2px; }
+.ic-slider:active::-webkit-slider-thumb { inline-size: 2px; }
 /* Firefox draws a slider from its own parts: the same track and handle, written again for them
    (a rule naming both browsers' parts would be dropped by each, so they stay apart) */
-.nv-slider::-moz-range-track {
+.ic-slider::-moz-range-track {
   block-size: 16px; border-radius: var(--ic-shape-full);
   background: linear-gradient(to right,
     var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
     transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
     var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
 }
-.nv-slider::-moz-range-thumb {
+.ic-slider::-moz-range-thumb {
   inline-size: 4px; block-size: 44px; border: 0; border-radius: 2px;
   background: var(--ic-color-primary);
   transition: inline-size var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
-.nv-slider:active::-moz-range-thumb { inline-size: 2px; }
+.ic-slider:active::-moz-range-thumb { inline-size: 2px; }

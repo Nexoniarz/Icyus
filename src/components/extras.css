@@ -1,0 +1,134 @@
+/* ---- hidden and disabled: a component's own display must not undo [hidden] ---- */
+.ic-button[hidden], .ic-button-group[hidden], .ic-chip[hidden], .ic-menu__item[hidden], .ic-nav__item[hidden],
+.ic-card[hidden], .ic-field[hidden], .ic-badge[hidden], .ic-choice[hidden], .ic-stack[hidden], .ic-cluster[hidden] { display: none; }
+.ic-menu__item:disabled, .ic-menu__item[aria-disabled="true"], .ic-chip:disabled, .ic-nav__item:disabled,
+.ic-switch:disabled, .ic-checkbox:disabled, .ic-radio:disabled, .ic-slider:disabled {
+  opacity: 0.38; cursor: default; pointer-events: none;
+}
+.ic-choice:has(:disabled) { cursor: default; }
+
+/* ---- right to left ---- */
+.ic-switch:dir(rtl)::before { translate: 50% -50%; }
+.ic-slider:dir(rtl)::-webkit-slider-runnable-track {
+  background: linear-gradient(to left,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
+}
+.ic-slider:dir(rtl)::-moz-range-track {
+  background: linear-gradient(to left,
+    var(--ic-color-primary) 0 calc(var(--_fill) - 6px),
+    transparent calc(var(--_fill) - 6px) calc(var(--_fill) + 6px),
+    var(--ic-color-secondary-container) calc(var(--_fill) + 6px));
+}
+
+/* Firefox draws the bar of a progress with no value across the whole track: hide it, so the
+   moving light shows */
+.ic-progress:indeterminate::-moz-progress-bar { background: transparent; }
+
+/* room for the text before or after it in a field */
+.ic-input-group:has(> .ic-input-group__affix:first-child) > .ic-input { padding-inline-start: var(--ic-space-12); }
+.ic-input-group:has(> .ic-input-group__affix:last-child) > .ic-input { padding-inline-end: var(--ic-space-12); }
+
+/* ---- one thing arriving as it scrolls into view (icyus.js) ---- */
+.ic-reveal[data-ic-reveal="pending"] { opacity: 0; }
+.ic-reveal[data-ic-reveal="shown"] { animation: ic-arrive var(--ic-spring-default-duration) var(--ic-spring-default) backwards; }
+
+/* ---- tooltip: <span class="ic-tooltip"> a trigger and <span class="ic-tooltip__text" role="tooltip"> ---- */
+.ic-tooltip { position: relative; display: inline-flex; }
+.ic-tooltip__text {
+  position: absolute; inset-block-start: 100%; inset-inline-start: 0; z-index: 3; display: none;
+  inline-size: max-content; max-inline-size: min(16rem, 76vw);
+  padding: var(--ic-space-2) var(--ic-space-3); border-radius: var(--ic-shape-sm);
+  background: var(--ic-color-inverse-surface); color: var(--ic-color-inverse-on-surface);
+  font: var(--ic-type-body-sm);
+}
+.ic-tooltip:not([data-ic-tooltip-dismissed]):focus-within > .ic-tooltip__text,
+.ic-tooltip:not([data-ic-tooltip-dismissed]):hover > .ic-tooltip__text {
+  display: block; animation: ic-tooltip var(--ic-spring-fast-duration) var(--ic-spring-fast);
+}
+@keyframes ic-tooltip { from { opacity: 0; scale: 0.9; } }
+
+/* ---- toast: ic.toast("Saved") ---- */
+.ic-toasts {
+  position: fixed; inset-block-end: var(--ic-space-6); inset-inline: var(--ic-space-4); z-index: 100;
+  display: flex; flex-direction: column; align-items: center; gap: var(--ic-space-2); pointer-events: none;
+}
+.ic-toast {
+  display: flex; align-items: center; gap: var(--ic-space-3); box-sizing: border-box;
+  max-inline-size: min(32rem, 100%); min-block-size: 48px; padding-block: var(--ic-space-2);
+  padding-inline: var(--ic-space-4) var(--ic-space-2);
+  border-radius: var(--ic-shape-md); border-start-end-radius: var(--ic-shape-drift);
+  background: var(--ic-color-inverse-surface); color: var(--ic-color-inverse-on-surface);
+  box-shadow: var(--ic-elevation-3); font: var(--ic-type-body-md); pointer-events: auto;
+  animation: ic-toast var(--ic-spring-default-duration) var(--ic-spring-default);
+}
+.ic-toast > span { flex: 1; padding-inline-end: var(--ic-space-2); }
+.ic-toast--error { background: var(--ic-color-error); color: var(--ic-color-on-error); }
+.ic-toast__action, .ic-toast__close {
+  min-block-size: 32px; padding: 0 var(--ic-space-3); border: 0; border-radius: var(--ic-shape-full);
+  background: none; color: var(--ic-color-inverse-primary); font: var(--ic-type-label-lg); cursor: pointer;
+}
+.ic-toast__close, .ic-toast--error .ic-toast__action { color: inherit; }
+.ic-toast__action:hover, .ic-toast__close:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+.ic-toast__action:focus-visible, .ic-toast__close:focus-visible { outline-color: currentColor; outline-offset: -2px; }
+.ic-toast[data-leaving] { opacity: 0; scale: 0.94; transition: opacity var(--ic-duration-short) var(--ic-easing-effects), scale var(--ic-duration-short) var(--ic-easing-effects); }
+@keyframes ic-toast { from { opacity: 0; scale: 0.85; } }
+
+/* ---- scroller: a row that continues past its frame ---- */
+.ic-scroller-frame { position: relative; }
+.ic-scroller {
+  --_fade: var(--ic-scroller-fade, var(--ic-space-8));
+  display: flex; gap: var(--ic-space-4); overflow-x: auto; overscroll-behavior-inline: contain;
+  padding-block: var(--ic-space-2); scroll-snap-type: inline mandatory; scrollbar-width: none;
+  mask-image: linear-gradient(to right, transparent, #000 var(--_fade), #000 calc(100% - var(--_fade)), transparent);
+}
+.ic-scroller::-webkit-scrollbar { display: none; }
+.ic-scroller > * { flex: 0 0 auto; inline-size: min(var(--ic-scroller-item, 18rem), 78%); scroll-snap-align: start; }
+.ic-scroller--auto > * { inline-size: auto; }
+/* fade only the side that has more to see */
+.ic-scroller-frame[data-ic-at-start] .ic-scroller { mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); }
+.ic-scroller-frame[data-ic-at-end] .ic-scroller { mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); }
+.ic-scroller-frame:dir(rtl)[data-ic-at-start] .ic-scroller { mask-image: linear-gradient(to left, #000 calc(100% - var(--_fade)), transparent); }
+.ic-scroller-frame:dir(rtl)[data-ic-at-end] .ic-scroller { mask-image: linear-gradient(to right, #000 calc(100% - var(--_fade)), transparent); }
+.ic-scroller-frame[data-ic-at-start][data-ic-at-end] .ic-scroller { mask-image: none; }
+.ic-scroller-frame [data-ic-scroll] {
+  position: absolute; inset-block-start: 50%; translate: 0 -50%; z-index: 1;
+  --_bg: var(--ic-color-surface-container-high); box-shadow: var(--ic-elevation-2);
+}
+.ic-scroller-frame [data-ic-scroll="prev"] { inset-inline-start: calc(-1 * var(--ic-space-3)); }
+.ic-scroller-frame [data-ic-scroll="next"] { inset-inline-end: calc(-1 * var(--ic-space-3)); }
+.ic-scroller-frame [data-ic-scroll]:disabled { opacity: 0; }
+@media (hover: none) { .ic-scroller-frame [data-ic-scroll] { display: none; } }
+
+/* ---- spotlight card: a soft light of the accent follows the pointer (icyus.js) ---- */
+.ic-card--spotlight {
+  background-image: radial-gradient(16rem circle at var(--ic-pointer-x, -20rem) var(--ic-pointer-y, -20rem),
+    color-mix(in srgb, var(--ic-card-tint) 14%, transparent), transparent);
+}
+
+/* ---- skeleton: the shape of content that has not arrived yet ---- */
+.ic-skeleton {
+  display: block; min-block-size: var(--ic-space-4); border-radius: var(--ic-shape-md);
+  background: linear-gradient(100deg, transparent 35%, color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent) 50%, transparent 65%)
+    var(--ic-color-surface-container-highest);
+  background-size: 250% 100%;
+  animation: ic-shimmer 1.6s linear infinite;
+}
+.ic-skeleton--text { inline-size: 100%; min-block-size: 0; block-size: 0.75em; border-radius: var(--ic-shape-full); }
+.ic-skeleton--text:last-child:not(:first-child) { inline-size: 60%; }
+.ic-skeleton--circle { inline-size: 40px; aspect-ratio: 1; border-radius: 50%; }
+@keyframes ic-shimmer { from { background-position: 100% 0; } to { background-position: -50% 0; } }
+@media (prefers-reduced-motion: reduce) { .ic-skeleton { animation: none; } }
+
+/* ---- stat: numbers to read at a glance ---- */
+.ic-stat-group {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr)); gap: 2px;
+  margin: 0; border-radius: var(--ic-shape-lg); overflow: hidden;
+}
+.ic-stat { display: flex; flex-direction: column; gap: var(--ic-space-1); min-inline-size: 0; padding: var(--ic-space-4) var(--ic-space-5); background: var(--ic-color-surface-container); }
+.ic-stat__label { font: var(--ic-type-label-md); color: var(--ic-color-on-surface-variant); }
+.ic-stat__value { margin: 0; font: var(--ic-type-headline-md); font-stretch: var(--ic-type-headline-md-width); font-variant-numeric: tabular-nums; }
+.ic-stat__delta { margin: 0; font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }
+.ic-stat__delta--up { color: var(--ic-color-success); }
+.ic-stat__delta--down { color: var(--ic-color-error); }

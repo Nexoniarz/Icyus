@@ -106,22 +106,22 @@ CONTROLS = """<script>
 
 def seg(name, options):
     """A row of buttons (a connected button group) that set one setting."""
-    out = ['<div class="nv-button-group" role="group" aria-label="%s">' % e(name)]
+    out = ['<div class="ic-button-group" role="group" aria-label="%s">' % e(name)]
     for label, value in options:
-        out.append('<button class="nv-button nv-button--sm" type="button" data-set="%s">%s</button>' % (e(value), e(label)))
+        out.append('<button class="ic-button ic-button--sm" type="button" data-set="%s">%s</button>' % (e(value), e(label)))
     out.append("</div>")
     return "".join(out)
 
 
 def settings_panel():
-    swatches = "".join('<button class="site-accent" type="button" data-seed="%s" style="--c:%s" title="%s"><span class="nv-visually-hidden">%s</span></button>'
+    swatches = "".join('<button class="site-accent" type="button" data-seed="%s" style="--c:%s" title="%s"><span class="ic-visually-hidden">%s</span></button>'
                        % (c, c, e(n), e(n)) for n, c in ACCENTS)
     return """
-<button class="nv-button nv-button--tonal nv-button--sm nv-menu-trigger site-settings-button" type="button" popovertarget="site-settings" style="--nv-anchor: --site-look">Look</button>
-<div id="site-settings" class="nv-menu site-settings" popover style="--nv-anchor: --site-look">
+<button class="ic-button ic-button--tonal ic-button--sm ic-menu-trigger site-settings-button" type="button" popovertarget="site-settings" style="--ic-anchor: --site-look">Look</button>
+<div id="site-settings" class="ic-menu site-settings" popover style="--ic-anchor: --site-look">
   <p class="ic-label-sm">Accent colour</p>
   <div class="site-accents">
-    <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="nv-visually-hidden">Default</span></button>
+    <button class="site-accent site-accent--default" type="button" data-seed="" title="Default"><span class="ic-visually-hidden">Default</span></button>
     %s
     <label class="site-accent site-accent--any" title="Any colour"><input id="site-seed" type="color" aria-label="Any colour"></label>
   </div>
@@ -147,7 +147,7 @@ def page(name, title, body, version, prefix=""):
     nav = []
     for file, label, ic in PAGES:
         current = ' aria-current="page"' if file == name else ""
-        nav.append('<li><a class="nv-nav__item" href="%s%s"%s>%s%s</a></li>' % (prefix, file, current, icon(ic), e(label)))
+        nav.append('<li><a class="ic-nav__item" href="%s%s"%s>%s%s</a></li>' % (prefix, file, current, icon(ic), e(label)))
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -162,10 +162,10 @@ def page(name, title, body, version, prefix=""):
 </head>
 <body>
 <div class="site">
-  <nav class="nv-nav nv-nav--vertical site-nav" aria-label="Pages">
-    <a class="nv-nav__brand site-brand" href="%sindex.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
-    <ul class="nv-nav__list">%s</ul>
-    <span class="nv-nav__spacer"></span>
+  <nav class="ic-nav ic-nav--vertical site-nav" aria-label="Pages">
+    <a class="ic-nav__brand site-brand" href="%sindex.html"><span class="site-mark" aria-hidden="true"></span>Icyus</a>
+    <ul class="ic-nav__list">%s</ul>
+    <span class="ic-nav__spacer"></span>
     <p class="site-version">Version %s</p>
   </nav>
   <main class="site-main">
@@ -188,35 +188,35 @@ def index_page(version):
   <h1 class="ic-display-lg">Icyus</h1>
   <p class="ic-body-lg site-lede">A design system that looks and moves like Material 3 Expressive, but is its own
   thing: round shapes, springy motion and colour made from one accent. Pick any accent and every colour follows. Press <b>Look</b> at the top to try it.</p>
-  <div class="nv-cluster">
-    <a class="nv-button nv-button--primary" href="components.html">See the components</a>
-    <a class="nv-button" href="tokens.html">Browse the tokens</a>
+  <div class="ic-cluster">
+    <a class="ic-button ic-button--primary" href="components.html">See the components</a>
+    <a class="ic-button" href="tokens.html">Browse the tokens</a>
   </div>
 </section>
 
 <section class="site-section">
   <h2>What makes it Icyus</h2>
   <div class="site-grid" data-ic-arrive>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">One colour in, everything out</h3></div>
-      <div class="nv-card__body"><p>You choose an accent. Icyus makes every other colour from it: backgrounds, text, borders,
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">One colour in, everything out</h3></div>
+      <div class="ic-card__body"><p>You choose an accent. Icyus makes every other colour from it: backgrounds, text, borders,
       a calmer version for quiet highlights, and the opposite colour for the focus ring. Red and green stay the same,
       so errors always look like errors. The build checks that text stays readable with all kinds of accents.</p></div></article>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">Chosen things lean forward</h3></div>
-      <div class="nv-card__body"><p>Corners are round, as in Material 3 Expressive. When something is chosen (a menu item,
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">Chosen things lean forward</h3></div>
+      <div class="ic-card__body"><p>Corners are round, as in Material 3 Expressive. When something is chosen (a menu item,
       a card, a tab) its top corner on the reading side gets sharper, so it looks like it points the way you read.
       Pressing anything makes all its corners a bit sharper for a moment.</p></div></article>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">Springs, not slides</h3></div>
-      <div class="nv-card__body"><p>Things grow into place with a small spring instead of sliding in from the side.
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">Springs, not slides</h3></div>
+      <div class="ic-card__body"><p>Things grow into place with a small spring instead of sliding in from the side.
       A press ripples out from your finger. Indicators grow from where you start reading. If you'd rather have plain
       motion, or your system asks for less, Icyus switches to short, simple fades.</p></div></article>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">Wide headings, calm text</h3></div>
-      <div class="nv-card__body"><p>Icyus uses Mona Sans, a font that can get wider. Big headings are set wide and bold
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">Wide headings, calm text</h3></div>
+      <div class="ic-card__body"><p>Icyus uses Mona Sans, a font that can get wider. Big headings are set wide and bold
       so they stand out; normal text keeps the regular width so it's easy to read.</p></div></article>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">Flat, with clear edges</h3></div>
-      <div class="nv-card__body"><p>No glass, no fake 3D. Boxes are told apart by colour and a thin edge. Only things that
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">Flat, with clear edges</h3></div>
+      <div class="ic-card__body"><p>No glass, no fake 3D. Boxes are told apart by colour and a thin edge. Only things that
       float above the page (menus, dialogs) get a shadow.</p></div></article>
-    <article class="nv-card"><div class="nv-card__header"><h3 class="nv-card__title">Tokens first</h3></div>
-      <div class="nv-card__body"><p>Every colour, size, corner and spring is a token in the standard design token format
+    <article class="ic-card"><div class="ic-card__header"><h3 class="ic-card__title">Tokens first</h3></div>
+      <div class="ic-card__body"><p>Every colour, size, corner and spring is a token in the standard design token format
       (DTCG). The same tokens become CSS, JSON for other tools, and Lua for apps that draw their own windows.</p></div></article>
   </div>
 </section>
@@ -256,38 +256,38 @@ a list of colours by hand. Change the accent with <b>Look</b> at the top and wat
   <p>Turn the wheel and see the whole system change. Your colour is saved in this browser and the rest of the
   site uses it too, until you press <b>Reset</b>.</p>
   <div class="site-play-grid">
-    <div class="nv-card site-play-controls"><div class="nv-card__body nv-stack">
-      <label class="nv-field"><span class="nv-field__label">Hue: where on the colour wheel</span>
-        <input class="nv-slider site-hue" id="play-hue" type="range" min="0" max="359" step="1"></label>
-      <label class="nv-field"><span class="nv-field__label">Colourfulness: from grey to vivid</span>
-        <input class="nv-slider" id="play-chroma" type="range" min="0" max="0.3" step="0.005"></label>
-      <label class="nv-field"><span class="nv-field__label">Second colour: how far round the wheel</span>
-        <input class="nv-slider" id="play-turn" type="range" min="0" max="359" step="1"></label>
-      <div class="nv-cluster">
+    <div class="ic-card site-play-controls"><div class="ic-card__body ic-stack">
+      <label class="ic-field"><span class="ic-field__label">Hue: where on the colour wheel</span>
+        <input class="ic-slider site-hue" id="play-hue" type="range" min="0" max="359" step="1"></label>
+      <label class="ic-field"><span class="ic-field__label">Colourfulness: from grey to vivid</span>
+        <input class="ic-slider" id="play-chroma" type="range" min="0" max="0.3" step="0.005"></label>
+      <label class="ic-field"><span class="ic-field__label">Second colour: how far round the wheel</span>
+        <input class="ic-slider" id="play-turn" type="range" min="0" max="359" step="1"></label>
+      <div class="ic-cluster">
         <label class="site-accent site-accent--any site-play-pick" title="Pick an exact colour"><input id="play-pick" type="color" aria-label="Pick an exact colour"></label>
-        <button class="nv-button nv-button--tonal nv-button--sm" type="button" id="play-random">Surprise me</button>
-        <button class="nv-button nv-button--ghost nv-button--sm" type="button" id="play-reset">Reset</button>
+        <button class="ic-button ic-button--tonal ic-button--sm" type="button" id="play-random">Surprise me</button>
+        <button class="ic-button ic-button--ghost ic-button--sm" type="button" id="play-reset">Reset</button>
       </div>
       <pre class="site-code site-play-code"><code id="play-code"></code></pre>
-      <button class="nv-button nv-button--sm" type="button" id="play-copy">Copy CSS</button>
+      <button class="ic-button ic-button--sm" type="button" id="play-copy">Copy CSS</button>
     </div></div>
-    <div class="nv-card site-play-preview" aria-label="Preview"><div class="nv-card__body nv-stack">
+    <div class="ic-card site-play-preview" aria-label="Preview"><div class="ic-card__body ic-stack">
       <p class="ic-label-sm" style="color:var(--ic-color-primary)">Preview</p>
       <h3 class="ic-headline-sm">Good morning</h3>
       <p class="ic-text-secondary">Three new photos are waiting, and your backup finished an hour ago.</p>
-      <div class="nv-cluster">
-        <button class="nv-button nv-button--primary" type="button">Open photos</button>
-        <button class="nv-button nv-button--tonal" type="button">Later</button>
+      <div class="ic-cluster">
+        <button class="ic-button ic-button--primary" type="button">Open photos</button>
+        <button class="ic-button ic-button--tonal" type="button">Later</button>
       </div>
-      <div class="nv-cluster">
-        <button class="nv-chip" type="button" aria-pressed="true">Favourites</button>
-        <button class="nv-chip" type="button" aria-pressed="false">Albums</button>
-        <label class="nv-choice"><input class="nv-switch" type="checkbox" checked> Back up</label>
+      <div class="ic-cluster">
+        <button class="ic-chip" type="button" aria-pressed="true">Favourites</button>
+        <button class="ic-chip" type="button" aria-pressed="false">Albums</button>
+        <label class="ic-choice"><input class="ic-switch" type="checkbox" checked> Back up</label>
       </div>
       <progress class="ic-progress" value="70" max="100">70%</progress>
-      <div class="nv-cluster">
+      <div class="ic-cluster">
         <span class="site-play-focus">Focus ring</span>
-        <span class="nv-badge nv-badge--accent">New</span>
+        <span class="ic-badge ic-badge--accent">New</span>
         <span class="site-play-chip" style="background:var(--ic-color-tertiary-container);color:var(--ic-color-on-tertiary-container)">Second colour</span>
       </div>
     </div></div>
@@ -326,7 +326,7 @@ document.addEventListener("DOMContentLoaded", () => { // after the Look panel's 
     // the sliders' own fill, which icyus.js keeps in step when you drag
     for (const id of ["play-hue", "play-chroma", "play-turn"]) {
       const el = $(id), f = (el.value - el.min) / (el.max - el.min);
-      el.style.setProperty("--nv-slider-pos", "calc(" + (f * 100).toFixed(2) + "% + " + (0.5 - f).toFixed(3) + " * var(--_thumb))");
+      el.style.setProperty("--ic-slider-pos", "calc(" + (f * 100).toFixed(2) + "% + " + (0.5 - f).toFixed(3) + " * var(--_thumb))");
     }
   };
   const set = (seed, turn) => {
@@ -420,11 +420,11 @@ def shape_motion_page(everything):
         out.append('<div class="site-shape"><span style="%s"></span><code>%s</code><small>%s</small></div>' % (style, n, r))
     out.append("""</div>
 <p>Try it: press these and hold.</p>
-<div class="nv-cluster">
-  <button class="nv-button nv-button--primary" type="button">Press me</button>
-  <button class="nv-card nv-card--interactive site-press-card" type="button">A card you can press</button>
-  <button class="nv-chip" type="button" aria-pressed="true" data-site-toggle>Chosen chip</button>
-  <button class="nv-chip" type="button" aria-pressed="false" data-site-toggle>Not chosen</button>
+<div class="ic-cluster">
+  <button class="ic-button ic-button--primary" type="button">Press me</button>
+  <button class="ic-card ic-card--interactive site-press-card" type="button">A card you can press</button>
+  <button class="ic-chip" type="button" aria-pressed="true" data-site-toggle>Chosen chip</button>
+  <button class="ic-chip" type="button" aria-pressed="false" data-site-toggle>Not chosen</button>
 </div>
 </section>
 
@@ -434,11 +434,11 @@ alive without being slow. There are three:</p>
 <div class="site-springs">""")
     for n in ("fast", "default", "slow"):
         t = everything["motion.spring." + n]
-        out.append('<div class="nv-card site-spring"><div class="nv-card__body"><h3>%s</h3><p>%s</p>'
+        out.append('<div class="ic-card site-spring"><div class="ic-card__body"><h3>%s</h3><p>%s</p>'
                    '<div class="site-track"><span style="transition-duration:var(--ic-spring-%s-duration);transition-timing-function:var(--ic-spring-%s)"></span></div>'
                    '<code>--ic-spring-%s</code></div></div>' % (e(n.capitalize()), e(t["description"]), n, n, n))
     out.append("""</div>
-<button class="nv-button" type="button" id="site-spring-go">Play</button>
+<button class="ic-button" type="button" id="site-spring-go">Play</button>
 <h3 class="site-sub">How things move</h3>
 <ul>
 <li><b>Appearing</b>: things grow from slightly smaller and fade in, with a spring. Lists arrive one item after another.</li>
@@ -459,116 +459,150 @@ document.querySelectorAll("[data-site-toggle]").forEach((b) => b.addEventListene
 def components_page():
     return """
 <h1>Components</h1>
-<p class="site-lede">The building blocks. They use the <code>nv-</code> class names, so pages written for the first
-Icyus keep working; they just look and move the new way.</p>
+<p class="site-lede">The building blocks. Their class names start with <code>ic-</code>.</p>
 
 <section class="site-section"><h2>Buttons</h2>
-<div class="nv-cluster">
-  <button class="nv-button nv-button--primary" type="button">Primary</button>
-  <button class="nv-button nv-button--tonal" type="button">Tonal</button>
-  <button class="nv-button" type="button">Outlined</button>
-  <button class="nv-button nv-button--ghost" type="button">Text</button>
-  <button class="nv-button nv-button--danger" type="button">Delete</button>
-  <button class="nv-button nv-button--primary" type="button" disabled>Disabled</button>
+<div class="ic-cluster">
+  <button class="ic-button ic-button--primary" type="button">Primary</button>
+  <button class="ic-button ic-button--tonal" type="button">Tonal</button>
+  <button class="ic-button" type="button">Outlined</button>
+  <button class="ic-button ic-button--ghost" type="button">Text</button>
+  <button class="ic-button ic-button--danger" type="button">Delete</button>
+  <button class="ic-button ic-button--primary" type="button" disabled>Disabled</button>
 </div>
-<div class="nv-cluster">
-  <button class="nv-button nv-button--primary nv-button--sm" type="button">Small</button>
-  <button class="nv-button nv-button--primary nv-button--lg" type="button">Large</button>
-  <div class="nv-button-group" role="group" aria-label="View">
-    <button class="nv-button" type="button" aria-pressed="false" data-site-one>Day</button>
-    <button class="nv-button" type="button" aria-pressed="true" data-site-one>Week</button>
-    <button class="nv-button" type="button" aria-pressed="false" data-site-one>Month</button>
+<div class="ic-cluster">
+  <button class="ic-button ic-button--primary ic-button--sm" type="button">Small</button>
+  <button class="ic-button ic-button--primary ic-button--lg" type="button">Large</button>
+  <div class="ic-button-group" role="group" aria-label="View">
+    <button class="ic-button" type="button" aria-pressed="false" data-site-one>Day</button>
+    <button class="ic-button" type="button" aria-pressed="true" data-site-one>Week</button>
+    <button class="ic-button" type="button" aria-pressed="false" data-site-one>Month</button>
   </div>
 </div>
-<pre class="site-code"><code>&lt;button class="nv-button nv-button--primary"&gt;Primary&lt;/button&gt;</code></pre>
+<pre class="site-code"><code>&lt;button class="ic-button ic-button--primary"&gt;Primary&lt;/button&gt;</code></pre>
 </section>
 
 <section class="site-section"><h2>Cards</h2>
 <div class="site-grid" role="radiogroup" aria-label="Plan">
-  <button class="nv-card nv-card--interactive" type="button" role="radio" aria-checked="false" data-site-radio>
-    <div class="nv-card__header"><h3 class="nv-card__title">Free</h3><p class="nv-card__subtitle">For trying things out</p></div>
-    <div class="nv-card__body">One project, all the basics.</div></button>
-  <button class="nv-card nv-card--interactive" type="button" role="radio" aria-checked="true" data-site-radio>
-    <div class="nv-card__header"><h3 class="nv-card__title">Team</h3><p class="nv-card__subtitle">Chosen: see the corner</p></div>
-    <div class="nv-card__body">Unlimited projects, shared with your team.</div></button>
-  <div class="nv-card nv-card--outlined">
-    <div class="nv-card__header"><h3 class="nv-card__title">Outlined</h3></div>
-    <div class="nv-card__body">A card that is only an edge.</div></div>
+  <button class="ic-card ic-card--interactive" type="button" role="radio" aria-checked="false" data-site-radio>
+    <div class="ic-card__header"><h3 class="ic-card__title">Free</h3><p class="ic-card__subtitle">For trying things out</p></div>
+    <div class="ic-card__body">One project, all the basics.</div></button>
+  <button class="ic-card ic-card--interactive" type="button" role="radio" aria-checked="true" data-site-radio>
+    <div class="ic-card__header"><h3 class="ic-card__title">Team</h3><p class="ic-card__subtitle">Chosen: see the corner</p></div>
+    <div class="ic-card__body">Unlimited projects, shared with your team.</div></button>
+  <div class="ic-card ic-card--outlined">
+    <div class="ic-card__header"><h3 class="ic-card__title">Outlined</h3></div>
+    <div class="ic-card__body">A card that is only an edge.</div></div>
 </div>
 </section>
 
 <section class="site-section"><h2>Text fields</h2>
 <div class="site-grid">
-  <label class="nv-field"><span class="nv-field__label">Name</span><input class="nv-input" placeholder="Ada Lovelace"><span class="nv-field__hint">As it should appear on the page.</span></label>
-  <label class="nv-field"><span class="nv-field__label">Email</span><input class="nv-input" value="not an email" aria-invalid="true"><p class="nv-field__error">That doesn't look like an email address.</p></label>
-  <label class="nv-field"><span class="nv-field__label">Search</span><input class="nv-input" type="search" placeholder="Search"></label>
+  <label class="ic-field"><span class="ic-field__label">Name</span><input class="ic-input" placeholder="Ada Lovelace"><span class="ic-field__hint">As it should appear on the page.</span></label>
+  <label class="ic-field"><span class="ic-field__label">Email</span><input class="ic-input" value="not an email" aria-invalid="true"><p class="ic-field__error">That doesn't look like an email address.</p></label>
+  <label class="ic-field"><span class="ic-field__label">Search</span><input class="ic-input" type="search" placeholder="Search"></label>
 </div>
 </section>
 
 <section class="site-section"><h2>Choices</h2>
-<div class="nv-stack">
-  <label class="nv-choice"><input class="nv-switch" type="checkbox" checked> Wi-Fi</label>
-  <label class="nv-choice"><input class="nv-checkbox" type="checkbox" checked> Remember me</label>
-  <label class="nv-choice"><input class="nv-checkbox" type="checkbox"> Send me news</label>
-  <div class="nv-cluster" role="radiogroup" aria-label="Size">
-    <label class="nv-choice"><input class="nv-radio" type="radio" name="size" checked> Small</label>
-    <label class="nv-choice"><input class="nv-radio" type="radio" name="size"> Medium</label>
-    <label class="nv-choice"><input class="nv-radio" type="radio" name="size"> Large</label>
+<div class="ic-stack">
+  <label class="ic-choice"><input class="ic-switch" type="checkbox" checked> Wi-Fi</label>
+  <label class="ic-choice"><input class="ic-checkbox" type="checkbox" checked> Remember me</label>
+  <label class="ic-choice"><input class="ic-checkbox" type="checkbox"> Send me news</label>
+  <div class="ic-cluster" role="radiogroup" aria-label="Size">
+    <label class="ic-choice"><input class="ic-radio" type="radio" name="size" checked> Small</label>
+    <label class="ic-choice"><input class="ic-radio" type="radio" name="size"> Medium</label>
+    <label class="ic-choice"><input class="ic-radio" type="radio" name="size"> Large</label>
   </div>
-  <label class="nv-field"><span class="nv-field__label">Volume</span><input class="nv-slider" type="range" value="60"></label>
-  <div class="nv-cluster">
-    <button class="nv-chip" type="button" aria-pressed="true" data-site-toggle>Photos</button>
-    <button class="nv-chip" type="button" aria-pressed="false" data-site-toggle>Videos</button>
-    <button class="nv-chip" type="button" aria-pressed="false" data-site-toggle>Documents</button>
+  <label class="ic-field"><span class="ic-field__label">Volume</span><input class="ic-slider" type="range" value="60"></label>
+  <div class="ic-cluster">
+    <button class="ic-chip" type="button" aria-pressed="true" data-site-toggle>Photos</button>
+    <button class="ic-chip" type="button" aria-pressed="false" data-site-toggle>Videos</button>
+    <button class="ic-chip" type="button" aria-pressed="false" data-site-toggle>Documents</button>
   </div>
 </div>
 </section>
 
 <section class="site-section"><h2>Tabs</h2>
-<div class="nv-nav-tabs" role="tablist" data-nv-tabs>
-  <button class="nv-nav__item" role="tab" aria-selected="true" aria-controls="tab-a" id="t-a">Overview</button>
-  <button class="nv-nav__item" role="tab" aria-selected="false" aria-controls="tab-b" id="t-b" tabindex="-1">Activity</button>
-  <button class="nv-nav__item" role="tab" aria-selected="false" aria-controls="tab-c" id="t-c" tabindex="-1">Settings</button>
+<div class="ic-nav-tabs" role="tablist" data-ic-tabs>
+  <button class="ic-nav__item" role="tab" aria-selected="true" aria-controls="tab-a" id="t-a">Overview</button>
+  <button class="ic-nav__item" role="tab" aria-selected="false" aria-controls="tab-b" id="t-b" tabindex="-1">Activity</button>
+  <button class="ic-nav__item" role="tab" aria-selected="false" aria-controls="tab-c" id="t-c" tabindex="-1">Settings</button>
 </div>
-<div class="nv-tab-panel site-panel" role="tabpanel" id="tab-a" aria-labelledby="t-a">The overview: what's going on at a glance.</div>
-<div class="nv-tab-panel site-panel" role="tabpanel" id="tab-b" aria-labelledby="t-b" hidden>Everything that happened lately.</div>
-<div class="nv-tab-panel site-panel" role="tabpanel" id="tab-c" aria-labelledby="t-c" hidden>Change how it works.</div>
+<div class="ic-tab-panel site-panel" role="tabpanel" id="tab-a" aria-labelledby="t-a">The overview: what's going on at a glance.</div>
+<div class="ic-tab-panel site-panel" role="tabpanel" id="tab-b" aria-labelledby="t-b" hidden>Everything that happened lately.</div>
+<div class="ic-tab-panel site-panel" role="tabpanel" id="tab-c" aria-labelledby="t-c" hidden>Change how it works.</div>
 </section>
 
 <section class="site-section"><h2>Menus and dialogs</h2>
-<div class="nv-cluster">
-  <button class="nv-button nv-menu-trigger" type="button" popovertarget="site-menu" style="--nv-anchor: --site-menu">Open a menu</button>
-  <div id="site-menu" class="nv-menu" popover style="--nv-anchor: --site-menu">
-    <p class="nv-menu__label">File</p>
-    <button class="nv-menu__item" type="button">New window</button>
-    <button class="nv-menu__item" type="button">Open…</button>
-    <button class="nv-menu__item" type="button">Save as…</button>
-    <hr class="nv-divider">
-    <button class="nv-menu__item" type="button">Close</button>
+<div class="ic-cluster">
+  <button class="ic-button ic-menu-trigger" type="button" popovertarget="site-menu" style="--ic-anchor: --site-menu">Open a menu</button>
+  <div id="site-menu" class="ic-menu" popover style="--ic-anchor: --site-menu">
+    <p class="ic-menu__label">File</p>
+    <button class="ic-menu__item" type="button">New window</button>
+    <button class="ic-menu__item" type="button">Open…</button>
+    <button class="ic-menu__item" type="button">Save as…</button>
+    <hr class="ic-divider">
+    <button class="ic-menu__item" type="button">Close</button>
   </div>
-  <button class="nv-button nv-button--primary" type="button" data-nv-dialog="site-dialog">Open a dialog</button>
+  <button class="ic-button ic-button--primary" type="button" data-ic-dialog="site-dialog">Open a dialog</button>
 </div>
-<dialog class="nv-dialog" id="site-dialog" aria-labelledby="site-dialog-title">
-  <div class="nv-dialog__header"><h2 class="nv-dialog__title" id="site-dialog-title">Delete this file?</h2></div>
-  <div class="nv-dialog__body"><p class="nv-dialog__description">It goes to the bin, and you can bring it back for 30 days.</p></div>
-  <div class="nv-dialog__footer">
-    <button class="nv-button nv-button--ghost" type="button" data-nv-close>Keep it</button>
-    <button class="nv-button nv-button--danger" type="button" data-nv-close>Delete</button>
+<dialog class="ic-dialog" id="site-dialog" aria-labelledby="site-dialog-title">
+  <div class="ic-dialog__header"><h2 class="ic-dialog__title" id="site-dialog-title">Delete this file?</h2></div>
+  <div class="ic-dialog__body"><p class="ic-dialog__description">It goes to the bin, and you can bring it back for 30 days.</p></div>
+  <div class="ic-dialog__footer">
+    <button class="ic-button ic-button--ghost" type="button" data-ic-close>Keep it</button>
+    <button class="ic-button ic-button--danger" type="button" data-ic-close>Delete</button>
   </div>
 </dialog>
 </section>
 
 <section class="site-section"><h2>Progress and steps</h2>
-<div class="nv-stack">
+<div class="ic-stack">
   <progress class="ic-progress" value="64" max="100">64%</progress>
   <progress class="ic-progress">Working…</progress>
-  <ol class="nv-steps">
-    <li class="nv-steps__item" data-state="done"><span class="nv-steps__marker">1</span></li>
-    <li class="nv-steps__item" data-state="done"><span class="nv-steps__marker">2</span></li>
-    <li class="nv-steps__item" aria-current="step"><span class="nv-steps__marker">3</span></li>
-    <li class="nv-steps__item"><span class="nv-steps__marker">4</span></li>
+  <ol class="ic-steps">
+    <li class="ic-steps__item" data-state="done"><span class="ic-steps__marker">1</span></li>
+    <li class="ic-steps__item" data-state="done"><span class="ic-steps__marker">2</span></li>
+    <li class="ic-steps__item" aria-current="step"><span class="ic-steps__marker">3</span></li>
+    <li class="ic-steps__item"><span class="ic-steps__marker">4</span></li>
   </ol>
-  <div class="nv-cluster"><span class="nv-badge">Badge</span><span class="nv-badge nv-badge--accent">New</span><span class="nv-badge nv-badge--solid">3</span></div>
+  <div class="ic-cluster"><span class="ic-badge">Badge</span><span class="ic-badge ic-badge--accent">New</span><span class="ic-badge ic-badge--solid">3</span></div>
+</div>
+</section>
+<section class="site-section"><h2>Messages and hints</h2>
+<p>A toast says something happened and goes away by itself. A tooltip explains a button when you point at it or reach it with the keyboard.</p>
+<div class="ic-cluster">
+  <button class="ic-button ic-button--tonal" type="button" onclick="ic.toast('Changes saved')">Show a toast</button>
+  <button class="ic-button" type="button" onclick="ic.toast('File moved to the bin', { action: 'Undo', onAction: () => ic.toast('File restored') })">Toast with Undo</button>
+  <span class="ic-tooltip"><button class="ic-button ic-button--ghost" type="button" aria-describedby="site-tip">Point at me</button><span class="ic-tooltip__text" role="tooltip" id="site-tip">A short hint. Escape hides it.</span></span>
+</div>
+<pre class="site-code"><code>ic.toast("File deleted", { action: "Undo", onAction: restore });</code></pre>
+</section>
+
+<section class="site-section"><h2>Date and time</h2>
+<p>Use these to pick a day or a time without typing it.</p>
+<div class="ic-cluster" style="align-items:flex-start">
+  <div class="ic-calendar ic-surface" data-ic-calendar>
+    <div class="ic-calendar__header">
+      <button class="ic-button ic-button--icon" type="button" data-ic-calendar-step="-1" aria-label="Previous month">‹</button>
+      <h3 class="ic-calendar__title" aria-live="polite"></h3>
+      <button class="ic-button ic-button--icon" type="button" data-ic-calendar-step="1" aria-label="Next month">›</button>
+    </div>
+  </div>
+  <div class="ic-timepicker ic-surface" data-ic-timepicker data-ic-value="09:30" data-ic-step="5" data-ic-format-toggle></div>
+</div>
+</section>
+
+<section class="site-section"><h2>Numbers and loading</h2>
+<div class="ic-stack">
+  <dl class="ic-stat-group">
+    <div class="ic-stat"><dt class="ic-stat__label">Photos</dt><dd class="ic-stat__value">1,204</dd><dd class="ic-stat__delta ic-stat__delta--up">12 more this week</dd></div>
+    <div class="ic-stat"><dt class="ic-stat__label">Free space</dt><dd class="ic-stat__value">38 GB</dd><dd class="ic-stat__delta ic-stat__delta--down">2 GB less</dd></div>
+    <div class="ic-stat"><dt class="ic-stat__label">Backups</dt><dd class="ic-stat__value">7</dd></div>
+  </dl>
+  <p>Skeletons hold the place of content that is still loading.</p>
+  <div class="ic-cluster" aria-hidden="true"><span class="ic-skeleton ic-skeleton--circle"></span><span style="flex:1"><span class="ic-skeleton ic-skeleton--text"></span><br><span class="ic-skeleton ic-skeleton--text" style="inline-size:60%"></span></span></div>
 </div>
 </section>
 <script>
@@ -607,17 +641,17 @@ def tokens_page(everything, report):
 <h1>Tokens</h1>
 <p class="site-lede">Every value in Icyus is a token, in the <a href="https://www.designtokens.org/">design token format</a> (DTCG).
 Download them for your own tools:</p>
-<div class="nv-cluster">
-  <a class="nv-button nv-button--tonal" href="assets/icyus.tokens.json" download>All tokens (JSON)</a>
-  <a class="nv-button" href="assets/icyus.css" download>CSS</a>
-  <a class="nv-button" href="assets/icyus.lua" download>Lua</a>
+<div class="ic-cluster">
+  <a class="ic-button ic-button--tonal" href="assets/icyus.tokens.json" download>All tokens (JSON)</a>
+  <a class="ic-button" href="assets/icyus.css" download>CSS</a>
+  <a class="ic-button" href="assets/icyus.lua" download>Lua</a>
 </div>
 <section class="site-section"><h2>Readable everywhere</h2>
-<p>Each time Icyus is built, it checks that text and important shapes stand out enough from what's behind them, in all
+<p>Each time Icyus is built, it checks that text and important shapes stand out enough from what's behind them, in
 all six colour modes (light, dark, both high-contrast modes, and OLED black with and without high contrast) and with 24 different accents. If any pair is too faint, the build stops.</p>
 <ul>%s</ul></section>
 <section class="site-section"><h2>All tokens</h2>
-<div class="site-table-wrap"><table class="nv-table site-tokens"><thead><tr><th>Token</th><th>CSS</th><th>Value</th><th>What it's for</th></tr></thead>
+<div class="site-table-wrap"><table class="ic-table site-tokens"><thead><tr><th>Token</th><th>CSS</th><th>Value</th><th>What it's for</th></tr></thead>
 <tbody>%s</tbody></table></div></section>
 """ % ("".join(checks), "".join(rows))
 
@@ -625,10 +659,10 @@ all six colour modes (light, dark, both high-contrast modes, and OLED black with
 def versions_page(root, version):
     path = root / "site" / "versions.json"
     versions = json.loads(path.read_text()) if path.exists() else []
-    items = ['<li class="nv-card site-version-card"><div class="nv-card__body"><h3>%s</h3><p>This site, as it is now.</p></div></li>' % e(version)]
+    items = ['<li class="ic-card site-version-card"><div class="ic-card__body"><h3>Latest</h3><p>This site, as it is now (version %s and anything newer).</p></div></li>' % e(version)]
     for v in versions:
-        items.append('<li class="nv-card site-version-card"><div class="nv-card__body"><h3>%s</h3><p>Released %s.</p>'
-                     '<a class="nv-button nv-button--sm" href="%s">Open its site</a></div></li>' % (e(v["version"]), e(v["date"]), e(v["path"] + "index.html")))
+        items.append('<li class="ic-card site-version-card"><div class="ic-card__body"><h3>%s</h3><p>Released %s.</p>'
+                     '<a class="ic-button ic-button--sm" href="%s">Open its site</a></div></li>' % (e(v["version"]), e(v["date"]), e(v["path"] + "index.html")))
     changelog = (root / "CHANGELOG.md").read_text() if (root / "CHANGELOG.md").exists() else ""
     return """
 <h1>Versions</h1>
@@ -654,8 +688,8 @@ SITE_CSS = """
 .site-settings { inline-size: 20rem; max-inline-size: 20rem; padding: var(--ic-space-4); position-area: block-end span-inline-start; }
 .site-settings p { margin: var(--ic-space-4) 0 var(--ic-space-2); color: var(--ic-color-on-surface-variant); }
 .site-settings p:first-child { margin-block-start: 0; }
-.site-settings .nv-button-group { display: flex; }
-.site-settings .nv-button-group > .nv-button { flex: 1; padding-inline: var(--ic-space-2); }
+.site-settings .ic-button-group { display: flex; }
+.site-settings .ic-button-group > .ic-button { flex: 1; padding-inline: var(--ic-space-2); }
 .site-accents { display: flex; flex-wrap: wrap; gap: var(--ic-space-2); }
 .site-accent { position: relative; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
@@ -671,13 +705,13 @@ SITE_CSS = """
 .site-section { margin-block-start: var(--ic-space-12); }
 .site-section > h2 { margin-block-end: var(--ic-space-4); }
 .site-section > p, .site-section > ul { max-inline-size: 70ch; }
-.site-section .nv-cluster + .nv-cluster { margin-block-start: var(--ic-space-3); }
+.site-section .ic-cluster + .ic-cluster { margin-block-start: var(--ic-space-3); }
 .site-sub { margin-block: var(--ic-space-8) var(--ic-space-3); }
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ic-space-4); }
-.site-grid .nv-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
+.site-grid .ic-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
 .site-code { padding: var(--ic-space-4); border-radius: var(--ic-shape-md); background: var(--ic-color-surface-container); overflow-x: auto; }
 .site-play-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: var(--ic-space-4); align-items: start; }
-.site-play-controls .nv-stack { gap: var(--ic-space-3); }
+.site-play-controls .ic-stack { gap: var(--ic-space-3); }
 /* the hue slider shows the wheel itself, at the current colourfulness */
 .site-hue::-webkit-slider-runnable-track {
   background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
@@ -729,10 +763,10 @@ SITE_CSS = """
   .site { grid-template-columns: 1fr; }
   /* on a phone the pages are one scrolling row at the top */
   .site-nav { position: static; inline-size: auto; block-size: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: var(--ic-space-2); }
-  .site-nav .nv-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
-  .site-nav .nv-nav__list { flex-direction: row; }
-  .site-nav .nv-nav__item { white-space: nowrap; }
-  .site-nav .site-version, .site-nav .nv-nav__spacer { display: none; }
+  .site-nav .ic-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
+  .site-nav .ic-nav__list { flex-direction: row; }
+  .site-nav .ic-nav__item { white-space: nowrap; }
+  .site-nav .site-version, .site-nav .ic-nav__spacer { display: none; }
   .site-type-row { grid-template-columns: 1fr; }
 }
 """

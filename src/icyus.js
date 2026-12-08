@@ -1,46 +1,20 @@
 /* SPDX-License-Identifier: Apache-2.0 */
-/* ==========================================================================
-   Icyus — continuity helpers
-   --------------------------------------------------------------------------
-   Optional for styling. This file wires interactive enhancements and provides
-   continuity for changes CSS cannot animate on its own — a selection moving to a different element, a panel replacing
-   another, the whole surface changing appearance. All three are the same
-   problem: two states that exist at different moments, with no single element
-   transitioning between them. A view transition is the browser's answer, and
-   this file is the small amount of wiring it needs.
+/* Icyus: the behaviour CSS can't do alone (menus, lists, tabs, dialogs, pickers, toasts).
 
-   Everything here is a thin wrapper. An application that already owns its
-   state (a router, a framework) should call nv.transition() around its own
-   update and ignore the rest.
+     ic.setTheme("dark" | "light" | "system")
+     ic.openDialog(dialog)
+     ic.selectTab(tablist, tab)
+     ic.toast(message, options)
+     ic.wire(scope)                 after adding content
 
-     nv.transition(update, { direction, kind, scope })  run an update continuously
-     nv.setTheme("dark" | "light" | "system")    cross-fade the appearance
-     nv.openDialog(dialog, trigger)              open it out of its trigger
-     nv.selectTab(tablist, tab)                  move through the same surface
-
-   Markup wiring, applied automatically on load:
-
-     [data-nv-theme="dark"]        button that sets the appearance
-     [data-nv-dialog="id"]         button that opens a dialog from itself
-     [data-nv-tabs]                tablist whose [role=tab] children switch
-                                   their aria-controls panels
-     [data-nv-close]               button that closes its dialog or popover
-     [data-nv-scroller]            frame whose [data-nv-scroll] controls move
-                                   its .nv-scroller a page at a time
-     .nv-reveal / .nv-reveal-group content that arrives as it scrolls into
-                                   view, once (see continuity.css)
-     .nv-card--spotlight           card whose light follows the pointer
-
-   Only what changes is lifted. A transition names the selection marker and
-   the items of the groups it is given as `scope`, and only for as long as it
-   runs; everything else stays in the one page snapshot. Naming every item on
-   the page permanently made every transition — a theme change included —
-   tear the page into dozens of layers, which is both slow and what pulled
-   items out from under frosted chrome.
-
-   Reduced motion is honoured by skipping the view transition entirely: the
-   update still runs, it simply arrives instead of travelling.
-   ========================================================================== */
+   Markup, wired on load:
+     data-ic-theme="dark"      button that sets the appearance
+     data-ic-dialog="id"       button that opens a dialog
+     data-ic-tabs              tablist whose [role=tab] children switch their aria-controls panels
+     data-ic-close             button that closes its dialog or popover
+     data-ic-scroller          frame whose data-ic-scroll buttons move its .ic-scroller
+     .ic-reveal, .ic-reveal-group   content that arrives as it scrolls into view
+     .ic-card--spotlight       card whose light follows the pointer */
 
 (function (global) {
   "use strict";
@@ -52,175 +26,30 @@
     return reducedMotion.matches;
   }
 
-  /**
-   * Run `update` so the user can follow the change.
-   * `direction` ("forward" | "backward") tells content which way to travel;
-   * `kind` ("theme") marks a change the whole surface takes part in;
-   * `scope` (an element or a list of them) names the selection groups whose
-   * marker should travel. Without a scope, nothing is lifted and the change
-   * cross-fades in place.
-   */
-  function transition(update, options) {
-    options = options || {};
-
-    // Deliberately not a view transition. A page-wide snapshot cannot blur what
-    // sits behind frosted glass, so for the length of the change every frosted
-    // bar, menu and Glaze pane went clear and showed the page sharply through
-    // itself — on every theme, brand and selection change. Nothing here
-    // snapshots the page: surfaces transition their own colours, a selection
-    // marker is moved by animating the marker itself, and arriving content
-    // animates on its own. The glass stays live throughout.
-    var groups = [].concat(options.scope || []).filter(Boolean);
-    var contents = [].concat(options.content || []).filter(Boolean);
-
-    if (options.kind === "theme" || prefersReducedMotion() || typeof Element.prototype.animate !== "function") {
-      return Promise.resolve(update());
-    }
-
-    var before = groups.map(markerOf);
-    update();
-
-    var motion = [];
-    groups.forEach(function (group, index) {
-      var from = before[index];
-      var to = markerOf(group);
-      if (!from || !to || from.item === to.item) return;
-      motion.push(travelMarker(from.rect, to));
-    });
-    contents.forEach(function (content) {
-      motion.push(arriveContent(content, options.direction));
-    });
-
-    return Promise.all(motion).then(function () {});
-  }
-
-  var MARKED = '.nv-nav__item[aria-current], .nv-nav__item--active, .nv-nav__item[aria-selected="true"]';
-
-  /** The item carrying a group's selection marker, and where it is now. */
-  function markerOf(group) {
-    var item = group.matches(MARKED) ? group : group.querySelector(MARKED);
-    return item ? { item: item, rect: item.getBoundingClientRect() } : null;
-  }
-
-  function tokenMs(name) {
-    return parseFloat(getComputedStyle(root).getPropertyValue(name)) || 0;
-  }
-
-  function tokenEase(name) {
-    return getComputedStyle(root).getPropertyValue(name).trim() || "ease-out";
-  }
-
-  /**
-   * FLIP: the marker is a ::before filling its item, so the new marker is
-   * drawn where the old one was and animated to where it belongs. It paints
-   * behind the labels exactly as it does at rest, so none of them are washed as
-   * it passes.
-   */
-  function travelMarker(from, to) {
-    var rect = to.rect;
-    var duration = tokenMs("--nv-duration-travel");
-    if (!duration || !rect.width || !rect.height) return Promise.resolve();
-    var fromX = from.left - rect.left;
-    var fromY = from.top - rect.top;
-    var fromWidth = from.width / rect.width;
-    var fromHeight = from.height / rect.height;
-
-    return to.item.animate([
-      {
-        transformOrigin: "0 0",
-        translate: fromX + "px " + fromY + "px",
-        scale: fromWidth + " " + fromHeight,
-      },
-      {
-        offset: 0.7,
-        transformOrigin: "0 0",
-        translate: (fromX * 0.09) + "px " + (fromY * 0.09) + "px",
-        scale: (1 + (fromWidth - 1) * 0.2) + " " + (1 + (fromHeight - 1) * 0.2),
-      },
-      { transformOrigin: "0 0", translate: "0 0", scale: "1 1" },
-    ], {
-      duration: duration,
-      easing: tokenEase("--nv-ease-emphasized"),
-      pseudoElement: "::before",
-    }).finished.catch(function () {});
-  }
-
-  // Directional content enters with a short glide and settles once its text
-  // is fully visible. The same motion serves tabs, months, and picker formats.
-  function arriveContent(element, direction) {
-    if (prefersReducedMotion() || typeof element.animate !== "function") return Promise.resolve();
-    var duration = tokenMs("--nv-duration-expand");
-    if (!duration) return Promise.resolve();
-
-    var style = getComputedStyle(element);
-    var inlineDirection = style.direction === "rtl" ? -1 : 1;
-    var directionSign = direction === "backward" ? -1 : direction === "forward" ? 1 : 0;
-    var shift = (parseFloat(style.getPropertyValue("--nv-travel-lg")) || 0) * directionSign * inlineDirection;
-    var rise = shift ? 0 : parseFloat(style.getPropertyValue("--nv-travel-md")) || 0;
-
-    return element.animate([
-      { opacity: 0.18, translate: shift + "px " + rise + "px" },
-      { offset: 0.62, opacity: 1, translate: (shift * 0.1) + "px " + (rise * 0.1) + "px" },
-      { opacity: 1, translate: "0 0" },
-    ], { duration: duration, easing: tokenEase("--nv-ease-entrance") }).finished.catch(function () {});
-  }
-
   /** "light" | "dark" | "system" — system means: follow the environment. */
   function setTheme(theme) {
-    // Deliberately not a view transition. A page-wide snapshot cannot blur what
-    // sits behind frosted glass, so for the length of the cross-fade every
-    // frosted bar, menu and glaze pane went clear and showed the page sharply
-    // through itself. Surfaces transition their own colours instead (see
-    // --nv-transition-surface), and the glass stays live throughout.
     if (theme === "system") {
       root.removeAttribute("data-theme");
     } else {
       root.setAttribute("data-theme", theme);
     }
     syncThemeControls(theme);
-    root.dispatchEvent(new CustomEvent("nv:theme", { detail: { theme: theme } }));
+    root.dispatchEvent(new CustomEvent("ic:theme", { detail: { theme: theme } }));
     return Promise.resolve();
   }
 
   function syncThemeControls(theme) {
-    var controls = document.querySelectorAll("[data-nv-theme]");
+    var controls = document.querySelectorAll("[data-ic-theme]");
     for (var i = 0; i < controls.length; i++) {
-      controls[i].setAttribute("aria-pressed", String(controls[i].dataset.nvTheme === theme));
+      controls[i].setAttribute("aria-pressed", String(controls[i].dataset.icTheme === theme));
     }
   }
 
-  /**
-   * Open a <dialog> so it appears to come from `trigger`: the entrance scales
-   * away from the trigger's centre instead of from the middle of the screen.
-   */
-  function openDialog(dialog, trigger) {
+  /** Open a <dialog>, given as an element or its id. */
+  function openDialog(dialog) {
     if (typeof dialog === "string") dialog = document.getElementById(dialog);
     if (!dialog) return null;
-
-    dialog.showModal();
-
-    if (trigger) {
-      // showModal() has already laid the dialog out, so both boxes are final.
-      var from = trigger.getBoundingClientRect();
-      var to = dialog.getBoundingClientRect();
-
-      // A trigger far outside the viewport — one the page has scrolled past —
-      // would otherwise put the origin hundreds of pixels away and turn a
-      // 3% scale into a lunge across the screen. One dialog-length in any
-      // direction is enough to say where it came from.
-      var clamp = function (value, size) {
-        return Math.max(-size, Math.min(value, size * 2));
-      };
-
-      dialog.style.setProperty(
-        "--nv-origin",
-        clamp(from.left + from.width / 2 - to.left, to.width).toFixed(1) + "px " +
-        clamp(from.top + from.height / 2 - to.top, to.height).toFixed(1) + "px"
-      );
-    } else {
-      dialog.style.removeProperty("--nv-origin");
-    }
-
+    if (!dialog.open) dialog.showModal();
     return dialog;
   }
 
@@ -228,7 +57,7 @@
     return Array.prototype.slice.call(tablist.querySelectorAll('[role="tab"]'));
   }
 
-  /** Move the selection, and the panel, in the direction the user is going. */
+  /** Select a tab and show its panel. */
   function selectTab(tablist, tab) {
     var tabs = tabsOf(tablist);
     var next = tabs.indexOf(tab);
@@ -237,26 +66,21 @@
     for (var i = 0; i < tabs.length; i++) {
       if (tabs[i].getAttribute("aria-selected") === "true") current = i;
     }
-    if (next < 0 || next === current) return Promise.resolve();
+    if (next < 0 || next === current) return;
 
     var panelOf = function (candidate) {
       return candidate ? document.getElementById(candidate.getAttribute("aria-controls")) : null;
     };
-    var incoming = panelOf(tab);
 
-    var done = transition(function () {
-      tabs.forEach(function (candidate, index) {
-        var selected = index === next;
-        candidate.setAttribute("aria-selected", String(selected));
-        candidate.tabIndex = selected ? 0 : -1;
+    tabs.forEach(function (candidate, index) {
+      var selected = index === next;
+      candidate.setAttribute("aria-selected", String(selected));
+      candidate.tabIndex = selected ? 0 : -1;
 
-        var panel = panelOf(candidate);
-        if (panel) panel.hidden = !selected;
-      });
-    }, { direction: next > current ? "forward" : "backward", scope: tablist, content: incoming });
-
+      var panel = panelOf(candidate);
+      if (panel) panel.hidden = !selected;
+    });
     tab.focus();
-    return done;
   }
 
   function initTabs(tablist) {
@@ -298,10 +122,10 @@
    * hides a control once there is nothing left in that direction.
    */
   function initScroller(frame) {
-    var track = frame.querySelector(".nv-scroller");
+    var track = frame.querySelector(".ic-scroller");
     if (!track) return;
 
-    var controls = frame.querySelectorAll("[data-nv-scroll]");
+    var controls = frame.querySelectorAll("[data-ic-scroll]");
 
     function step() {
       var item = track.firstElementChild;
@@ -313,54 +137,30 @@
     function update() {
       // A sub-pixel slack, or a fractional scrollWidth leaves a control
       // enabled at an end it cannot move past.
-      var atStart = track.scrollLeft <= 1;
-      var atEnd = track.scrollLeft >= track.scrollWidth - track.clientWidth - 1;
+      var offset = Math.abs(track.scrollLeft);
+      var atStart = offset <= 1;
+      var atEnd = offset >= track.scrollWidth - track.clientWidth - 1;
 
       controls.forEach(function (control) {
-        control.disabled = control.dataset.nvScroll === "prev" ? atStart : atEnd;
+        control.disabled = control.dataset.icScroll === "prev" ? atStart : atEnd;
       });
 
       // The same two facts decide which edge is allowed to fade.
-      frame.toggleAttribute("data-nv-at-start", atStart);
-      frame.toggleAttribute("data-nv-at-end", atEnd);
+      frame.toggleAttribute("data-ic-at-start", atStart);
+      frame.toggleAttribute("data-ic-at-end", atEnd);
     }
 
     controls.forEach(function (control) {
       control.addEventListener("click", function () {
-        var direction = control.dataset.nvScroll === "next" ? 1 : -1;
-        track.scrollBy({ left: direction * step(), behavior: "smooth" });
+        var direction = control.dataset.icScroll === "next" ? 1 : -1;
+        if (getComputedStyle(track).direction === "rtl") direction = -direction;
+        track.scrollBy({ left: direction * step(), behavior: prefersReducedMotion() ? "auto" : "smooth" });
       });
     });
 
     track.addEventListener("scroll", update, { passive: true });
     if (typeof ResizeObserver === "function") new ResizeObserver(update).observe(track);
     update();
-  }
-
-  /**
-   * Give every item in `scope` a view-transition name, so it is captured as
-   * its own layer and rides *above* the travelling marker instead of being
-   * painted over by it. Returns the items it named, so the caller can take
-   * the names back off; transition() does this for its `scope` and clears
-   * them when the change is over.
-   *
-   * This cannot live in CSS: a view-transition-name must be unique across the
-   * whole document, and a stylesheet cannot count items. Items already
-   * carrying a name are left alone, so an application can assign its own.
-   */
-  var carried = 0;
-
-  function liftLabels(scope) {
-    var items = scope.querySelectorAll(".nv-nav__item");
-    var named = [];
-
-    for (var j = 0; j < items.length; j++) {
-      if (items[j].style.viewTransitionName) continue;
-      carried += 1;
-      items[j].style.viewTransitionName = "nv-carried-" + carried;
-      named.push(items[j]);
-    }
-    return named;
   }
 
   /**
@@ -371,21 +171,21 @@
   var revealer = null;
 
   function arrive(target) {
-    var items = target.classList.contains("nv-reveal-group") ? target.children : [target];
+    var items = target.classList.contains("ic-reveal-group") ? target.children : [target];
     for (var i = 0; i < items.length; i++) {
       var item = items[i];
       if (prefersReducedMotion()) {
-        delete item.dataset.nvReveal;
+        delete item.dataset.icReveal;
         continue;
       }
-      item.style.setProperty("--nv-reveal-index", String(i));
-      item.dataset.nvReveal = "shown";
+      item.style.setProperty("--ic-reveal-index", String(Math.min(i, 12)));
+      item.dataset.icReveal = "shown";
       function settle(event) {
-        if (event.target !== this || event.animationName !== "nv-arrive") return;
+        if (event.target !== this || event.animationName !== "ic-arrive") return;
         this.removeEventListener("animationend", settle);
         this.removeEventListener("animationcancel", settle);
-        delete this.dataset.nvReveal;
-        this.style.removeProperty("--nv-reveal-index");
+        delete this.dataset.icReveal;
+        this.style.removeProperty("--ic-reveal-index");
       }
       item.addEventListener("animationend", settle);
       item.addEventListener("animationcancel", settle);
@@ -403,132 +203,42 @@
       });
     }, { rootMargin: "0px 0px -8% 0px" });
 
-    scope.querySelectorAll(".nv-reveal, .nv-reveal-group").forEach(function (target) {
-      if (target.dataset.nvRevealWired) return;
-      target.dataset.nvRevealWired = "";
-      var items = target.classList.contains("nv-reveal-group") ? target.children : [target];
-      for (var i = 0; i < items.length; i++) items[i].dataset.nvReveal = "pending";
+    scope.querySelectorAll(".ic-reveal, .ic-reveal-group").forEach(function (target) {
+      if (target.dataset.icRevealWired) return;
+      target.dataset.icRevealWired = "";
+      var items = target.classList.contains("ic-reveal-group") ? target.children : [target];
+      for (var i = 0; i < items.length; i++) items[i].dataset.icReveal = "pending";
       revealer.observe(target);
     });
   }
 
   /**
-   * The light on a .nv-card--spotlight sits under the pointer. One listener
+   * The light on a .ic-card--spotlight sits under the pointer. One listener
    * for the whole document, so cards added later need no wiring.
    */
   function trackSpotlight(event) {
     if (event.pointerType && event.pointerType !== "mouse") return;
-    var surface = event.target.closest && event.target.closest(".nv-card--spotlight");
+    var surface = event.target.closest && event.target.closest(".ic-card--spotlight");
     if (!surface || prefersReducedMotion() || surface.closest('[data-effects="reduced"]')) return;
     var box = surface.getBoundingClientRect();
-    surface.style.setProperty("--nv-pointer-x", event.clientX - box.left + "px");
-    surface.style.setProperty("--nv-pointer-y", event.clientY - box.top + "px");
-  }
-
-  // Batch geometry reads before writes. Away from the panes and while the
-  // feature is off, there are no lit surfaces to update.
-  var lightFrame = 0;
-  var lightPointer = null;
-  var litPanes = new Set();
-  var reducedTransparency = global.matchMedia("(prefers-reduced-transparency: reduce)");
-  var forcedColors = global.matchMedia("(forced-colors: active)");
-
-  function canLight() {
-    return root.dataset.nvLighting === "on" && !prefersReducedMotion() &&
-      !reducedTransparency.matches && !forcedColors.matches;
-  }
-
-  function clearLight() {
-    if (lightFrame) global.cancelAnimationFrame(lightFrame);
-    lightFrame = 0;
-    lightPointer = null;
-    litPanes.forEach(function (pane) {
-      pane.style.removeProperty("--_glaze-pointer-strength");
-    });
-    litPanes.clear();
-  }
-
-  function setLighting(enabled) {
-    if (enabled) root.dataset.nvLighting = "on";
-    else {
-      delete root.dataset.nvLighting;
-      clearLight();
-    }
-  }
-
-  function applyLight() {
-    lightFrame = 0;
-    if (!lightPointer || !canLight()) {
-      clearLight();
-      return;
-    }
-
-    var reach = parseFloat(getComputedStyle(root).getPropertyValue("--nv-glaze-proximity"));
-    var visible = [];
-    var x = lightPointer.x;
-    var y = lightPointer.y;
-
-    if (reach > 0) {
-      document.querySelectorAll(".nv-material-glaze").forEach(function (pane) {
-        if (pane.closest('[data-effects="reduced"]')) return;
-
-        var box = pane.getBoundingClientRect();
-        if (!box.width || !box.height) return;
-        var dx = Math.max(box.left - x, x - box.right, 0);
-        var dy = Math.max(box.top - y, y - box.bottom, 0);
-        var distance = Math.hypot(dx, dy);
-        if (distance >= reach) return;
-
-        visible.push({
-          pane: pane,
-          x: x - box.left,
-          y: y - box.top,
-          strength: 1 - Math.pow(distance / reach, 2),
-        });
-      });
-    }
-
-    var next = new Set();
-    visible.forEach(function (light) {
-      next.add(light.pane);
-      light.pane.style.setProperty("--_glaze-pointer-x", light.x.toFixed(1) + "px");
-      light.pane.style.setProperty("--_glaze-pointer-y", light.y.toFixed(1) + "px");
-      light.pane.style.setProperty("--_glaze-pointer-strength", light.strength.toFixed(3));
-    });
-    litPanes.forEach(function (pane) {
-      if (!next.has(pane)) pane.style.removeProperty("--_glaze-pointer-strength");
-    });
-    litPanes = next;
-  }
-
-  function scheduleLight() {
-    if (!lightFrame && lightPointer) lightFrame = global.requestAnimationFrame(applyLight);
-  }
-
-  function trackLight(event) {
-    if (event.pointerType === "touch") {
-      if (lightPointer) clearLight();
-      return;
-    }
-    if (!canLight()) return;
-    lightPointer = { x: event.clientX, y: event.clientY };
-    scheduleLight();
+    surface.style.setProperty("--ic-pointer-x", event.clientX - box.left + "px");
+    surface.style.setProperty("--ic-pointer-y", event.clientY - box.top + "px");
   }
 
   /**
-   * A .nv-slider keeps its fill in step with its value, and, with data-nv-var,
+   * A .ic-slider keeps its fill in step with its value, and, with data-ic-var,
    * writes that value into a CSS custom property: on :root by default, or on
-   * the element data-nv-var-target selects. The property is the source of
+   * the element data-ic-var-target selects. The property is the source of
    * truth, so the slider starts where the stylesheet already is.
    */
   function initSlider(slider) {
-    if (slider.dataset.nvSliderWired) return;
-    slider.dataset.nvSliderWired = "";
+    if (slider.dataset.icSliderWired) return;
+    slider.dataset.icSliderWired = "";
 
-    var name = slider.dataset.nvVar;
+    var name = slider.dataset.icVar;
     var target = document.documentElement;
-    if (name && slider.dataset.nvVarTarget) {
-      target = document.querySelector(slider.dataset.nvVarTarget) || target;
+    if (name && slider.dataset.icVarTarget) {
+      target = document.querySelector(slider.dataset.icVarTarget) || target;
     }
 
     function fill() {
@@ -538,7 +248,7 @@
       // The fill ends under the middle of the thumb, which travels one thumb
       // width less than the track.
       slider.style.setProperty(
-        "--nv-slider-pos",
+        "--ic-slider-pos",
         "calc(" + (fraction * 100).toFixed(2) + "% + " + (0.5 - fraction).toFixed(3) + " * var(--_thumb))"
       );
     }
@@ -582,37 +292,37 @@
   }
 
   /**
-   * Builds and drives one .nv-calendar. Configuration is data-*: nv-value
-   * (YYYY-MM-DD), nv-min, nv-max, nv-locale, nv-week-start (0 = Sunday).
-   * Choosing a day sets data-nv-value and fires `nv:date` with
-   * { value, date }. Stepping months travels as a view transition.
+   * Builds and drives one .ic-calendar. Configuration is data-*: ic-value
+   * (YYYY-MM-DD), ic-min, ic-max, ic-locale, ic-week-start (0 = Sunday).
+   * Choosing a day sets data-ic-value and fires `ic:date` with
+   * { value, date }. 
    */
   function initCalendar(calendar) {
-    if (calendar.dataset.nvCalendarWired) return;
-    calendar.dataset.nvCalendarWired = "";
+    if (calendar.dataset.icCalendarWired) return;
+    calendar.dataset.icCalendarWired = "";
 
-    var locale = calendar.dataset.nvLocale || document.documentElement.lang || undefined;
+    var locale = calendar.dataset.icLocale || document.documentElement.lang || undefined;
     var now = new Date();
     var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-    var selected = parseDate(calendar.dataset.nvValue);
-    var min = parseDate(calendar.dataset.nvMin);
-    var max = parseDate(calendar.dataset.nvMax);
-    var first = calendar.dataset.nvWeekStart !== undefined
-      ? parseInt(calendar.dataset.nvWeekStart, 10) % 7
+    var selected = parseDate(calendar.dataset.icValue);
+    var min = parseDate(calendar.dataset.icMin);
+    var max = parseDate(calendar.dataset.icMax);
+    var first = calendar.dataset.icWeekStart !== undefined
+      ? parseInt(calendar.dataset.icWeekStart, 10) % 7
       : weekStart(locale);
     var active = selected || today;
     var view = new Date(active.getFullYear(), active.getMonth(), 1);
 
-    var title = calendar.querySelector(".nv-calendar__title");
-    var grid = calendar.querySelector(".nv-calendar__grid");
+    var title = calendar.querySelector(".ic-calendar__title");
+    var grid = calendar.querySelector(".ic-calendar__grid");
     if (!grid) {
       grid = document.createElement("div");
-      grid.className = "nv-calendar__grid";
+      grid.className = "ic-calendar__grid";
       grid.setAttribute("role", "grid");
       calendar.appendChild(grid);
     }
     if (title) {
-      if (!title.id) title.id = "nv-calendar-" + Math.random().toString(36).slice(2, 8);
+      if (!title.id) title.id = "ic-calendar-" + Math.random().toString(36).slice(2, 8);
       grid.setAttribute("aria-labelledby", title.id);
     }
 
@@ -626,7 +336,7 @@
       head.setAttribute("role", "row");
       for (var d = 0; d < 7; d++) {
         var name = document.createElement("span");
-        name.className = "nv-calendar__weekday";
+        name.className = "ic-calendar__weekday";
         name.setAttribute("role", "columnheader");
         // 2023-01-01 was a Sunday.
         name.textContent = new Date(2023, 0, 1 + ((first + d) % 7))
@@ -651,25 +361,25 @@
         }
         var iso = isoDate(cursor);
         var day = document.createElement("button");
-        if (pop && iso === selectedIso) day.dataset.nvPop = "";
+        if (pop && iso === selectedIso) day.dataset.icPop = "";
         day.type = "button";
-        day.className = "nv-calendar__day";
+        day.className = "ic-calendar__day";
         day.setAttribute("role", "gridcell");
         day.dataset.date = iso;
         day.textContent = cursor.getDate();
         day.setAttribute("aria-label", cursor.toLocaleDateString(locale, { dateStyle: "full" }));
-        day.tabIndex = iso === activeIso ? 0 : -1;
         if (cursor.getMonth() !== view.getMonth()) day.dataset.outside = "";
         if (iso === todayIso) day.setAttribute("aria-current", "date");
         if (iso === selectedIso) day.setAttribute("aria-selected", "true");
         if ((min && cursor < min) || (max && cursor > max)) day.disabled = true;
+        day.tabIndex = iso === activeIso && !day.disabled ? 0 : -1;
         row.appendChild(day);
         cursor.setDate(cursor.getDate() + 1);
       }
 
       // The active day may sit outside this month's grid after a step.
       if (!grid.querySelector('[tabindex="0"]')) {
-        var anchor = grid.querySelector(".nv-calendar__day:not([data-outside]):not(:disabled)");
+        var anchor = grid.querySelector(".ic-calendar__day:not([data-outside]):not(:disabled)");
         if (anchor) anchor.tabIndex = 0;
       }
     }
@@ -679,65 +389,64 @@
       if (button) button.focus();
     }
 
-    function show(date, direction, focus) {
-      var monthChanged = date.getFullYear() !== view.getFullYear() || date.getMonth() !== view.getMonth();
+    function show(date, focus) {
       active = date;
-      var update = function () {
-        view = new Date(date.getFullYear(), date.getMonth(), 1);
-        render();
-        pop = false;
-        if (focus) focusActive();
-      };
-      update();
-      if (monthChanged) slide(direction);
+      view = new Date(date.getFullYear(), date.getMonth(), 1);
+      render();
+      pop = false;
+      if (focus) focusActive();
     }
 
-    function slide(direction) {
-      arriveContent(grid, direction);
-      if (title) arriveContent(title);
+    // Same day in another month, or its last day: 31 January + 1 is 28 February, not 3 March.
+    function addMonths(date, count) {
+      var target = new Date(date.getFullYear(), date.getMonth() + count, 1);
+      var last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
+      target.setDate(Math.min(date.getDate(), last));
+      return target;
     }
 
     function stepMonth(count) {
-      var target = new Date(view.getFullYear(), view.getMonth() + count, 1);
+      var from = new Date(view.getFullYear(), view.getMonth(), 1);
+      var target = addMonths(from, count);
       var last = new Date(target.getFullYear(), target.getMonth() + 1, 0).getDate();
       target.setDate(Math.min(active.getDate(), last));
-      show(target, count > 0 ? "forward" : "backward", false);
+      show(target, false);
     }
 
     function choose(button) {
       selected = parseDate(button.dataset.date);
       active = selected;
       pop = true;
-      calendar.dataset.nvValue = button.dataset.date;
+      calendar.dataset.icValue = button.dataset.date;
       if (button.dataset.outside !== undefined) {
-        show(selected, selected > view ? "forward" : "backward", true);
+        show(selected, true);
       } else {
         grid.querySelectorAll('[aria-selected="true"]').forEach(function (other) {
           other.removeAttribute("aria-selected");
-          delete other.dataset.nvPop;
+          delete other.dataset.icPop;
         });
         button.setAttribute("aria-selected", "true");
-        button.dataset.nvPop = "";
+        button.dataset.icPop = "";
         pop = false;
       }
-      calendar.dispatchEvent(new CustomEvent("nv:date", {
+      calendar.dispatchEvent(new CustomEvent("ic:date", {
         bubbles: true,
         detail: { value: button.dataset.date, date: selected },
       }));
     }
 
     calendar.addEventListener("click", function (event) {
-      var step = event.target.closest("[data-nv-calendar-step]");
+      var step = event.target.closest("[data-ic-calendar-step]");
       if (step && calendar.contains(step)) {
-        stepMonth(parseInt(step.dataset.nvCalendarStep, 10));
+        stepMonth(parseInt(step.dataset.icCalendarStep, 10));
         return;
       }
-      var day = event.target.closest(".nv-calendar__day");
+      var day = event.target.closest(".ic-calendar__day");
       if (day && !day.disabled) choose(day);
     });
 
     grid.addEventListener("keydown", function (event) {
-      var day = event.target.closest(".nv-calendar__day");
+      var day = event.target.closest(".ic-calendar__day");
       if (!day) return;
       var rtl = getComputedStyle(calendar).direction === "rtl";
       var from = parseDate(day.dataset.date);
@@ -749,13 +458,14 @@
         case "ArrowDown": to.setDate(to.getDate() + 7); break;
         case "Home": to.setDate(to.getDate() - ((to.getDay() - first + 7) % 7)); break;
         case "End": to.setDate(to.getDate() + 6 - ((to.getDay() - first + 7) % 7)); break;
-        case "PageUp": to.setMonth(to.getMonth() - (event.shiftKey ? 12 : 1)); break;
-        case "PageDown": to.setMonth(to.getMonth() + (event.shiftKey ? 12 : 1)); break;
+        case "PageUp": to = addMonths(from, event.shiftKey ? -12 : -1); break;
+        case "PageDown": to = addMonths(from, event.shiftKey ? 12 : 1); break;
         default: return;
       }
       event.preventDefault();
-      if ((min && to < min) || (max && to > max)) return;
-      show(to, to > from ? "forward" : "backward", true);
+      if (min && to < min) to = new Date(min);
+      if (max && to > max) to = new Date(max);
+      show(to, true);
     });
 
     render();
@@ -766,22 +476,22 @@
      ------------------------------------------------------------------------ */
 
   /**
-   * Builds and drives one .nv-timepicker from data-*: nv-value (HH:MM, 24h),
-   * nv-hours ("24", the default, or "12" for an AM/PM wheel), nv-step (minute
-   * interval), nv-name (adds a hidden input for forms) and nv-format-toggle
+   * Builds and drives one .ic-timepicker from data-*: ic-value (HH:MM, 24h),
+   * ic-hours ("24", the default, or "12" for an AM/PM wheel), ic-step (minute
+   * interval), ic-name (adds a hidden input for forms) and ic-format-toggle
    * (adds a third wheel of 24H / AM / PM: swiping it changes the format). The
    * value is always 24-hour,
-   * whatever the wheels show. Fires `nv:time` with { value } as the wheels
+   * whatever the wheels show. Fires `ic:time` with { value } as the wheels
    * settle on a new row.
    */
   function initTimePicker(picker) {
-    if (picker.dataset.nvTimeWired) return;
-    picker.dataset.nvTimeWired = "";
+    if (picker.dataset.icTimeWired) return;
+    picker.dataset.icTimeWired = "";
 
-    var twelve = picker.dataset.nvHours === "12";
-    var step = Math.max(1, parseInt(picker.dataset.nvStep || "1", 10));
+    var twelve = picker.dataset.icHours === "12";
+    var step = Math.max(1, parseInt(picker.dataset.icStep || "1", 10));
     var now = new Date();
-    var match = /^(\d{1,2}):(\d{2})$/.exec(picker.dataset.nvValue || "");
+    var match = /^(\d{1,2}):(\d{2})$/.exec(picker.dataset.icValue || "");
     var h24 = match ? parseInt(match[1], 10) % 24 : now.getHours();
     var minute = match ? parseInt(match[2], 10) % 60 : now.getMinutes();
 
@@ -789,11 +499,11 @@
     for (var m = 0; m < 60; m += step) minuteItems.push(pad(m));
 
     var wheels = document.createElement("div");
-    wheels.className = "nv-timepicker__wheels";
+    wheels.className = "ic-timepicker__wheels";
     var hourColumn, minuteColumn, periodColumn, formatColumn;
     var field = null;
     var modeTimer = 0;
-    var withFormat = picker.hasAttribute("data-nv-format-toggle");
+    var withFormat = picker.hasAttribute("data-ic-format-toggle");
     var placed = false;
     var last = "";
 
@@ -843,9 +553,9 @@
       // follow the wheels rather than stay at what it was built with.
       h24 = hour;
       minute = parseInt(minuteItems[mi], 10);
-      picker.dataset.nvValue = value;
+      picker.dataset.icValue = value;
       if (field) field.value = value;
-      picker.dispatchEvent(new CustomEvent("nv:time", { bubbles: true, detail: { value: value } }));
+      picker.dispatchEvent(new CustomEvent("ic:time", { bubbles: true, detail: { value: value } }));
     }
 
     // Puts the wheels where the value says. Needs layout, so it runs when the
@@ -872,19 +582,19 @@
       if (wants === twelve) { read(); return; }
       if (wants) h24 = (h24 % 12) + (fi === 2 ? 12 : 0);
       twelve = wants;
-      picker.dataset.nvHours = twelve ? "12" : "24";
-      build(true);
+      picker.dataset.icHours = twelve ? "12" : "24";
+      build();
     }
 
     function buildColumn(label, items) {
       var list = document.createElement("ul");
-      list.className = "nv-timepicker__column";
+      list.className = "ic-timepicker__column";
       list.setAttribute("role", "listbox");
       list.setAttribute("aria-label", label);
       list.tabIndex = 0;
       items.forEach(function (text) {
         var option = document.createElement("li");
-        option.className = "nv-timepicker__option";
+        option.className = "ic-timepicker__option";
         option.setAttribute("role", "option");
         option.textContent = text;
         list.appendChild(option);
@@ -906,16 +616,16 @@
 
       function clearPull() {
         pull = 0;
-        delete list.dataset.nvPulling;
-        list.style.removeProperty("--nv-pull");
+        delete list.dataset.icPulling;
+        list.style.removeProperty("--ic-pull");
       }
 
       // `hold` keeps the pull until clearPull() — a finger or button is still
       // down — instead of releasing it after the wheel goes quiet.
       function setPull(value, hold) {
         pull = value;
-        list.style.setProperty("--nv-pull", value.toFixed(1) + "px");
-        list.dataset.nvPulling = "";
+        list.style.setProperty("--ic-pull", value.toFixed(1) + "px");
+        list.dataset.icPulling = "";
         global.clearTimeout(settle);
         if (!hold) settle = global.setTimeout(clearPull, 90);
       }
@@ -947,7 +657,7 @@
           drag.moved = true;
           list.setPointerCapture(event.pointerId);
           list.style.scrollSnapType = "none";
-          list.dataset.nvDragging = "";
+          list.dataset.icDragging = "";
         }
         var elapsed = event.timeStamp - drag.lastT;
         if (elapsed > 0) drag.velocity = (event.clientY - drag.lastY) / elapsed;
@@ -974,7 +684,7 @@
         var velocity = drag.velocity;
         drag = null;
         if (!moved) return;
-        delete list.dataset.nvDragging;
+        delete list.dataset.icDragging;
         list.style.scrollSnapType = "";
         clearPull();
         // Coast: carry the release speed a little way on, then settle on a row.
@@ -1005,7 +715,7 @@
       }, { passive: false });
 
       // A key pressed at the end nudges the wheel instead of doing nothing.
-      list.nvNudge = function (direction) {
+      list.icNudge = function (direction) {
         if (!prefersReducedMotion()) setPull(direction * Math.round(limitOf() * 0.4));
       };
 
@@ -1026,7 +736,7 @@
       }, { passive: true });
 
       list.addEventListener("click", function (event) {
-        var option = event.target.closest(".nv-timepicker__option");
+        var option = event.target.closest(".ic-timepicker__option");
         if (option) scrollTo(list, Array.prototype.indexOf.call(list.children, option), true);
       });
 
@@ -1045,7 +755,7 @@
         }
         event.preventDefault();
         var clamped = Math.max(0, Math.min(end, to));
-        if (clamped === index) list.nvNudge(to < index ? 1 : -1);
+        if (clamped === index) list.icNudge(to < index ? 1 : -1);
         scrollTo(list, clamped, true);
       });
       return list;
@@ -1081,7 +791,7 @@
 
     function colon() {
       var mark = document.createElement("span");
-      mark.className = "nv-timepicker__separator";
+      mark.className = "ic-timepicker__separator";
       mark.setAttribute("aria-hidden", "true");
       mark.textContent = ":";
       return mark;
@@ -1089,11 +799,12 @@
 
     // The wheels depend on the format, so a change of format rebuilds them and
     // lands on the same moment in the new layout.
-    function build(animate) {
+    function build() {
       var hourItems = [];
       var count = twelve ? 12 : 24;
       for (var h = 0; h < count; h++) hourItems.push(twelve ? String(h + 1) : pad(h));
 
+      var refocus = formatColumn && formatColumn === document.activeElement;
       wheels.textContent = "";
       hourColumn = buildColumn("Hours", hourItems);
       minuteColumn = buildColumn("Minutes", minuteItems);
@@ -1111,7 +822,7 @@
         if (list) drum(list);
       });
 
-      if (animate) arriveContent(hourColumn);
+      if (refocus && formatColumn) formatColumn.focus({ preventScroll: true });
     }
 
     picker.textContent = "";
@@ -1121,10 +832,10 @@
     }
     picker.appendChild(wheels);
 
-    if (picker.dataset.nvName) {
+    if (picker.dataset.icName) {
       field = document.createElement("input");
       field.type = "hidden";
-      field.name = picker.dataset.nvName;
+      field.name = picker.dataset.icName;
       picker.appendChild(field);
     }
 
@@ -1148,19 +859,19 @@
      ------------------------------------------------------------------------ */
 
   /**
-   * Gives a .nv-menu--listbox the behaviour of a native select: arrows,
+   * Gives a .ic-menu--listbox the behaviour of a native select: arrows,
    * Home/End, type-ahead, Enter/Space to choose, and filtering when it holds a
-   * .nv-menu__search. The trigger is the element whose popovertarget is the
-   * list's id; it receives `nv:select` with { value, label } and keeps the
-   * choice in data-nv-value.
+   * .ic-menu__search. The trigger is the element whose popovertarget is the
+   * list's id; it receives `ic:select` with { value, label } and keeps the
+   * choice in data-ic-value.
    */
   function initListbox(list) {
-    if (list.dataset.nvListWired || !list.id) return;
-    list.dataset.nvListWired = "";
+    if (list.dataset.icListWired || !list.id) return;
+    list.dataset.icListWired = "";
 
     var trigger = document.querySelector('[popovertarget="' + list.id + '"]');
-    var label = trigger && (trigger.querySelector("[data-nv-picker-label]") || trigger);
-    var search = list.querySelector(".nv-menu__search");
+    var label = trigger && (trigger.querySelector("[data-ic-picker-label]") || trigger);
+    var search = list.querySelector(".ic-menu__search");
     var buffer = "";
     var bufferTimer = 0;
 
@@ -1179,8 +890,8 @@
       if (trigger) {
         if (label) label.textContent = text;
         trigger.removeAttribute("data-empty");
-        trigger.dataset.nvValue = value;
-        trigger.dispatchEvent(new CustomEvent("nv:select", {
+        trigger.dataset.icValue = value;
+        trigger.dispatchEvent(new CustomEvent("ic:select", {
           bubbles: true,
           detail: { value: value, label: text },
         }));
@@ -1281,22 +992,135 @@
     });
   }
 
+  /** A plain menu: arrows, Home and End move between its rows. */
+  function initMenu(menu) {
+    function items() {
+      return Array.prototype.filter.call(menu.querySelectorAll(".ic-menu__item"), function (item) {
+        return !item.hidden && !item.disabled && item.getAttribute("aria-disabled") !== "true";
+      });
+    }
+
+    menu.addEventListener("toggle", function (event) {
+      var first = event.newState === "open" && items()[0];
+      if (first) first.focus();
+    });
+
+    menu.addEventListener("keydown", function (event) {
+      var list = items();
+      var index = list.indexOf(document.activeElement);
+      var to;
+      if (event.key === "ArrowDown") to = index + 1;
+      else if (event.key === "ArrowUp") to = index < 0 ? -1 : index - 1;
+      else if (event.key === "Home") to = 0;
+      else if (event.key === "End") to = -1;
+      else return;
+      if (!list.length || /^(INPUT|TEXTAREA|SELECT)$/.test(event.target.tagName)) return;
+      event.preventDefault();
+      list[(to + list.length) % list.length].focus();
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Toast
+     ------------------------------------------------------------------------ */
+
+  var toasts = null;
+
   /**
-   * A checkbox with data-nv-tristate cycles unchecked → checked → partial →
+   * A short message at the bottom of the screen that goes away by itself.
+   *   ic.toast("Saved");
+   *   ic.toast("File deleted", { action: "Undo", onAction: restore });
+   * Options: action, onAction, duration (ms; 0 stays until closed), tone
+   * ("error"). It waits while the pointer or the focus is on it. Returns a
+   * function that closes it.
+   */
+  function toast(message, options) {
+    options = options || {};
+    // inside an open modal dialog if there is one: everything outside it is inert
+    var open = document.querySelectorAll("dialog:modal");
+    var host = open.length ? open[open.length - 1] : document.body;
+    if (!toasts || toasts.parentNode !== host) {
+      toasts = host.querySelector(":scope > .ic-toasts");
+      if (!toasts) {
+        toasts = document.createElement("div");
+        toasts.className = "ic-toasts";
+        toasts.setAttribute("role", "status");
+        host.appendChild(toasts);
+      }
+    }
+    var region = toasts;
+
+    var item = document.createElement("div");
+    item.className = "ic-toast" + (options.tone === "error" ? " ic-toast--error" : "");
+    var text = document.createElement("span");
+    text.textContent = message;
+    item.appendChild(text);
+
+    var timer = 0;
+    var closed = false;
+    var duration = options.duration !== undefined ? options.duration : options.action ? 8000 : 4000;
+
+    function close() {
+      if (closed) return;
+      closed = true;
+      global.clearTimeout(timer);
+      item.dataset.leaving = "";
+      global.setTimeout(function () { item.remove(); }, prefersReducedMotion() ? 0 : 200);
+    }
+
+    function wait() { global.clearTimeout(timer); }
+
+    function run() {
+      wait();
+      if (duration && !closed) timer = global.setTimeout(close, duration);
+    }
+
+    function button(label, className, act) {
+      var control = document.createElement("button");
+      control.type = "button";
+      control.className = className;
+      control.textContent = label;
+      control.addEventListener("click", function () {
+        if (act) act();
+        close();
+      });
+      item.appendChild(control);
+      return control;
+    }
+
+    if (options.action) button(options.action, "ic-toast__action", options.onAction);
+    if (!duration) button("\u00d7", "ic-toast__close").setAttribute("aria-label", "Close");
+
+    item.addEventListener("pointerenter", wait);
+    item.addEventListener("pointerleave", run);
+    item.addEventListener("focusin", wait);
+    item.addEventListener("focusout", run);
+
+    // a live region only announces what arrives after it exists
+    global.setTimeout(function () {
+      region.appendChild(item);
+      while (region.children.length > 3) region.firstElementChild.remove();
+      run();
+    }, 30);
+    return close;
+  }
+
+  /**
+   * A checkbox with data-ic-tristate cycles unchecked → checked → partial →
    * unchecked. The browser only offers the first two by clicking, and the third
    * only from script, so a partial state could be shown but never chosen.
-   * data-nv-tristate="partial" starts it partial.
+   * data-ic-tristate="partial" starts it partial.
    */
   function initTristate(box) {
-    if (box.dataset.nvTristateWired) return;
-    box.dataset.nvTristateWired = "";
+    if (box.dataset.icTristateWired) return;
+    box.dataset.icTristateWired = "";
     var states = ["off", "on", "partial"];
-    var state = box.dataset.nvTristate === "partial" ? 2 : box.checked ? 1 : 0;
+    var state = box.dataset.icTristate === "partial" ? 2 : box.checked ? 1 : 0;
 
     function apply() {
       box.checked = state === 1;
       box.indeterminate = state === 2;
-      box.dataset.nvState = states[state];
+      box.dataset.icState = states[state];
     }
 
     box.addEventListener("click", function () {
@@ -1308,46 +1132,60 @@
 
   function dismissTooltips(event) {
     if (event.key !== "Escape") return;
-    document.querySelectorAll(".nv-tooltip:focus-within, .nv-tooltip:hover").forEach(function (tooltip) {
-      tooltip.setAttribute("data-nv-tooltip-dismissed", "");
+    document.querySelectorAll(".ic-tooltip:focus-within, .ic-tooltip:hover").forEach(function (tooltip) {
+      tooltip.setAttribute("data-ic-tooltip-dismissed", "");
     });
   }
 
   function rearmTooltip(event) {
-    var tooltip = event.target.closest && event.target.closest(".nv-tooltip[data-nv-tooltip-dismissed]");
+    var tooltip = event.target.closest && event.target.closest(".ic-tooltip[data-ic-tooltip-dismissed]");
     if (!tooltip || tooltip.contains(event.relatedTarget)) return;
 
     // Reopen on the next interaction once both focus and pointer have left.
     if (event.type === "focusout" ? !tooltip.matches(":hover") : !tooltip.matches(":focus-within")) {
-      tooltip.removeAttribute("data-nv-tooltip-dismissed");
+      tooltip.removeAttribute("data-ic-tooltip-dismissed");
     }
+  }
+
+  // wire() may be called again after content is added: each element is bound once.
+  var bound = new WeakMap();
+
+  function each(scope, selector, key, action) {
+    scope.querySelectorAll(selector).forEach(function (element) {
+      var keys = bound.get(element) || {};
+      if (keys[key]) return;
+      keys[key] = true;
+      bound.set(element, keys);
+      action(element);
+    });
   }
 
   function wire(scope) {
     scope = scope || document;
 
-    scope.querySelectorAll("[data-nv-theme]").forEach(function (control) {
+    each(scope, "[data-ic-theme]", "theme", function (control) {
       control.addEventListener("click", function () {
-        setTheme(control.dataset.nvTheme);
+        setTheme(control.dataset.icTheme);
       });
     });
 
-    scope.querySelectorAll("[data-nv-dialog]").forEach(function (trigger) {
+    each(scope, "[data-ic-dialog]", "dialog", function (trigger) {
       trigger.addEventListener("click", function () {
-        openDialog(trigger.dataset.nvDialog, trigger);
+        openDialog(trigger.dataset.icDialog);
       });
     });
 
-    scope.querySelectorAll("[data-nv-tabs]").forEach(initTabs);
-    scope.querySelectorAll("[data-nv-scroller]").forEach(initScroller);
-    scope.querySelectorAll(".nv-slider").forEach(initSlider);
-    scope.querySelectorAll("input[data-nv-tristate]").forEach(initTristate);
-    scope.querySelectorAll("[data-nv-calendar]").forEach(initCalendar);
-    scope.querySelectorAll("[data-nv-timepicker]").forEach(initTimePicker);
-    scope.querySelectorAll(".nv-menu--listbox").forEach(initListbox);
+    each(scope, "[data-ic-tabs]", "tabs", initTabs);
+    each(scope, "[data-ic-scroller]", "scroller", initScroller);
+    scope.querySelectorAll(".ic-slider").forEach(initSlider);
+    scope.querySelectorAll("input[data-ic-tristate]").forEach(initTristate);
+    scope.querySelectorAll("[data-ic-calendar]").forEach(initCalendar);
+    scope.querySelectorAll("[data-ic-timepicker]").forEach(initTimePicker);
+    scope.querySelectorAll(".ic-menu--listbox").forEach(initListbox);
+    each(scope, ".ic-menu:not(.ic-menu--listbox)", "menu", initMenu);
     initReveal(scope);
 
-    scope.querySelectorAll("[data-nv-close]").forEach(function (control) {
+    each(scope, "[data-ic-close]", "close", function (control) {
       control.addEventListener("click", function () {
         var owner = control.closest("dialog, [popover]");
         if (!owner) return;
@@ -1358,26 +1196,24 @@
 
     // A dialog closes when the scrim is clicked, but not when a drag merely
     // ends there.
-    scope.querySelectorAll("dialog.nv-dialog").forEach(function (dialog) {
+    each(scope, "dialog.ic-dialog", "scrim", function (dialog) {
       dialog.addEventListener("mousedown", function (event) {
         if (event.target === dialog) dialog.close();
       });
     });
   }
 
-  global.nv = {
-    transition: transition,
+  global.ic = {
     setTheme: setTheme,
-    setLighting: setLighting,
     syncThemeControls: syncThemeControls,
     openDialog: openDialog,
     selectTab: selectTab,
+    toast: toast,
     initScroller: initScroller,
     initSlider: initSlider,
     initCalendar: initCalendar,
     initTimePicker: initTimePicker,
     initListbox: initListbox,
-    liftLabels: liftLabels,
     wire: wire,
     prefersReducedMotion: prefersReducedMotion,
   };
@@ -1386,16 +1222,6 @@
   document.addEventListener("keydown", dismissTooltips);
   document.addEventListener("focusout", rearmTooltip);
   document.addEventListener("pointerout", rearmTooltip);
-  document.addEventListener("pointermove", trackLight, { passive: true });
-  document.addEventListener("pointerdown", trackLight, { passive: true });
-  root.addEventListener("pointerleave", clearLight);
-  global.addEventListener("blur", clearLight);
-  global.addEventListener("resize", scheduleLight, { passive: true });
-  global.addEventListener("scroll", scheduleLight, { capture: true, passive: true });
-  [reducedMotion, reducedTransparency, forcedColors].forEach(function (preference) {
-    preference.addEventListener("change", clearLight);
-  });
-
 
   if (document.readyState === "loading") {
     document.addEventListener("DOMContentLoaded", function () { wire(); });

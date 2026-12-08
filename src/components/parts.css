@@ -1,62 +1,62 @@
-.nv-badge {
-  display: inline-flex; align-items: center; gap: var(--nv-space-1);
-  min-block-size: 24px; padding: 0 var(--nv-space-2); box-sizing: border-box;
+.ic-badge {
+  display: inline-flex; align-items: center; gap: var(--ic-space-1);
+  min-block-size: 24px; padding: 0 var(--ic-space-2); box-sizing: border-box;
   border-radius: var(--ic-shape-sm); border: 1px solid var(--ic-color-outline-variant);
   color: var(--ic-color-on-surface-variant); font: var(--ic-type-label-md);
 }
-.nv-badge--accent { background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container); border-color: transparent; }
-.nv-badge--solid { background: var(--ic-color-primary); color: var(--ic-color-on-primary); border-color: transparent; }
+.ic-badge--accent { background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container); border-color: transparent; }
+.ic-badge--solid { background: var(--ic-color-primary); color: var(--ic-color-on-primary); border-color: transparent; }
 
-.nv-avatar {
-  --nv-avatar-tint: var(--ic-color-primary);
+.ic-avatar {
+  --ic-avatar-tint: var(--ic-color-primary);
   position: relative; display: inline-grid; place-items: center; flex: none;
   inline-size: 40px; block-size: 40px; border-radius: 50%;
   background: var(--ic-color-primary-container); color: var(--ic-color-on-primary-container); font-weight: 500;
 }
-.nv-avatar--sm { inline-size: 28px; block-size: 28px; }
-.nv-avatar--lg { inline-size: 64px; block-size: 64px; }
-.nv-avatar--ring { box-shadow: 0 0 0 2px var(--ic-color-surface-container-high), 0 0 0 4px var(--nv-avatar-tint); }
+.ic-avatar--sm { inline-size: 28px; block-size: 28px; }
+.ic-avatar--lg { inline-size: 64px; block-size: 64px; }
+.ic-avatar--ring { box-shadow: 0 0 0 2px var(--ic-color-surface-container-high), 0 0 0 4px var(--ic-avatar-tint); }
 
-.nv-tile {
+.ic-tile {
   display: inline-grid; place-items: center; inline-size: 44px; block-size: 44px; border-radius: var(--ic-shape-md);
   background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
 }
 
 /* steps: numbered circles on a line; done ones and the current one in the primary colour */
-.nv-steps { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
-.nv-steps__item { display: flex; align-items: center; flex: 1; }
-.nv-steps__item:last-child { flex: none; }
-.nv-steps__item:not(:last-child)::after {
-  content: ""; flex: 1; block-size: 4px; margin-inline: var(--nv-space-2); border-radius: 2px;
+.ic-steps { display: flex; align-items: center; margin: 0; padding: 0; list-style: none; }
+.ic-steps__item { display: flex; align-items: center; flex: 1; }
+.ic-steps__item:last-child { flex: none; }
+.ic-steps__item:not(:last-child)::after {
+  content: ""; flex: 1; block-size: 4px; margin-inline: var(--ic-space-2); border-radius: 2px;
   background: var(--ic-color-surface-container-highest);
   transition: background-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-steps__item[data-state="done"]:not(:last-child)::after { background: var(--ic-color-primary); }
-.nv-steps__marker {
+.ic-steps__item[data-state="done"]:not(:last-child)::after { background: var(--ic-color-primary); }
+.ic-steps__marker {
   display: grid; place-items: center; inline-size: 32px; block-size: 32px; border-radius: 50%;
   background: var(--ic-color-surface-container-highest); color: var(--ic-color-on-surface-variant);
   font: var(--ic-type-label-lg);
   transition: background-color var(--ic-duration-quick) var(--ic-easing-effects), border-radius var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
-.nv-steps__item[data-state="done"] .nv-steps__marker { background: var(--ic-color-primary); color: var(--ic-color-on-primary); }
+.ic-steps__item[data-state="done"] .ic-steps__marker { background: var(--ic-color-primary); color: var(--ic-color-on-primary); }
 /* the current step is marked in the 'you are here' colour */
-.nv-steps__item[aria-current="step"] .nv-steps__marker {
+.ic-steps__item[aria-current="step"] .ic-steps__marker {
   background: var(--ic-color-tertiary); color: var(--ic-color-on-tertiary);
   border-radius: var(--ic-shape-md); border-start-end-radius: var(--ic-shape-drift);
 }
 
-.nv-disclosure { border-radius: var(--ic-shape-lg); background: var(--ic-color-surface-container-low); }
-.nv-disclosure__summary { padding: var(--nv-space-4); cursor: pointer; }
-.nv-disclosure__body { padding: 0 var(--nv-space-4) var(--nv-space-4); }
+.ic-disclosure { border-radius: var(--ic-shape-lg); background: var(--ic-color-surface-container-low); }
+.ic-disclosure__summary { padding: var(--ic-space-4); cursor: pointer; }
+.ic-disclosure__body { padding: 0 var(--ic-space-4) var(--ic-space-4); }
 
-.nv-table { border-collapse: collapse; inline-size: 100%; }
-.nv-table th, .nv-table td { padding: var(--nv-space-3); border-block-end: 1px solid var(--ic-color-outline-variant); text-align: start; }
+.ic-table { border-collapse: collapse; inline-size: 100%; }
+.ic-table th, .ic-table td { padding: var(--ic-space-3); border-block-end: 1px solid var(--ic-color-outline-variant); text-align: start; }
 
 /* Chips: small rounded choices, filters or tags. A chosen chip fills with the calm accent and its
    forward corner gets sharper, like every chosen thing. */
-.nv-chip {
-  position: relative; display: inline-flex; align-items: center; gap: var(--nv-space-2);
-  min-block-size: 32px; padding: 0 var(--nv-space-4); box-sizing: border-box;
+.ic-chip {
+  position: relative; display: inline-flex; align-items: center; gap: var(--ic-space-2);
+  min-block-size: 32px; padding: 0 var(--ic-space-4); box-sizing: border-box;
   border: 0; border-radius: var(--ic-shape-sm); background: none; cursor: pointer;
   box-shadow: inset 0 0 0 1px var(--ic-color-outline-variant);
   color: var(--ic-color-on-surface-variant); font: var(--ic-type-label-lg);
@@ -64,12 +64,12 @@
               border-start-end-radius var(--ic-spring-default-duration) var(--ic-spring-default),
               background-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-chip:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
-.nv-chip[aria-pressed="true"], .nv-chip[aria-selected="true"] {
+.ic-chip:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, transparent); }
+.ic-chip[aria-pressed="true"], .ic-chip[aria-selected="true"] {
   background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
   box-shadow: none; border-start-end-radius: var(--ic-shape-xs);
 }
-.nv-chip:active { border-radius: var(--ic-shape-md); }
+.ic-chip:active { border-radius: var(--ic-shape-md); }
 
 /* Progress: a rounded track and a bar that fades from the accent to its opposite colour.
    Without a value it keeps moving, to say 'working on it'. */

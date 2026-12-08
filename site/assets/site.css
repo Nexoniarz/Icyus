@@ -11,8 +11,8 @@
 .site-settings { inline-size: 20rem; max-inline-size: 20rem; padding: var(--ic-space-4); position-area: block-end span-inline-start; }
 .site-settings p { margin: var(--ic-space-4) 0 var(--ic-space-2); color: var(--ic-color-on-surface-variant); }
 .site-settings p:first-child { margin-block-start: 0; }
-.site-settings .nv-button-group { display: flex; }
-.site-settings .nv-button-group > .nv-button { flex: 1; padding-inline: var(--ic-space-2); }
+.site-settings .ic-button-group { display: flex; }
+.site-settings .ic-button-group > .ic-button { flex: 1; padding-inline: var(--ic-space-2); }
 .site-accents { display: flex; flex-wrap: wrap; gap: var(--ic-space-2); }
 .site-accent { position: relative; inline-size: 32px; block-size: 32px; padding: 0; border: 0; border-radius: 50%; cursor: pointer;
   background: var(--c); box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.12);
@@ -28,13 +28,13 @@
 .site-section { margin-block-start: var(--ic-space-12); }
 .site-section > h2 { margin-block-end: var(--ic-space-4); }
 .site-section > p, .site-section > ul { max-inline-size: 70ch; }
-.site-section .nv-cluster + .nv-cluster { margin-block-start: var(--ic-space-3); }
+.site-section .ic-cluster + .ic-cluster { margin-block-start: var(--ic-space-3); }
 .site-sub { margin-block: var(--ic-space-8) var(--ic-space-3); }
 .site-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--ic-space-4); }
-.site-grid .nv-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
+.site-grid .ic-card__body p { margin: 0; color: var(--ic-color-on-surface-variant); }
 .site-code { padding: var(--ic-space-4); border-radius: var(--ic-shape-md); background: var(--ic-color-surface-container); overflow-x: auto; }
 .site-play-grid { display: grid; grid-template-columns: minmax(280px, 1fr) minmax(280px, 1fr); gap: var(--ic-space-4); align-items: start; }
-.site-play-controls .nv-stack { gap: var(--ic-space-3); }
+.site-play-controls .ic-stack { gap: var(--ic-space-3); }
 /* the hue slider shows the wheel itself, at the current colourfulness */
 .site-hue::-webkit-slider-runnable-track {
   background: linear-gradient(to right in oklch longer hue, oklch(0.62 0.14 0), oklch(0.62 0.14 359.9));
@@ -86,9 +86,9 @@
   .site { grid-template-columns: 1fr; }
   /* on a phone the pages are one scrolling row at the top */
   .site-nav { position: static; inline-size: auto; block-size: auto; flex-direction: row; align-items: center; overflow-x: auto; padding: var(--ic-space-2); }
-  .site-nav .nv-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
-  .site-nav .nv-nav__list { flex-direction: row; }
-  .site-nav .nv-nav__item { white-space: nowrap; }
-  .site-nav .site-version, .site-nav .nv-nav__spacer { display: none; }
+  .site-nav .ic-nav__brand { margin: 0; padding-inline: var(--ic-space-2); flex: none; }
+  .site-nav .ic-nav__list { flex-direction: row; }
+  .site-nav .ic-nav__item { white-space: nowrap; }
+  .site-nav .site-version, .site-nav .ic-nav__spacer { display: none; }
   .site-type-row { grid-template-columns: 1fr; }
 }

@@ -1,15 +1,15 @@
 /* Text fields are filled boxes with rounded corners and no border line; a hover tint, and when
    you type in one, a 2px accent line around it. */
 
-.nv-field { display: flex; flex-direction: column; gap: var(--nv-space-1); }
-.nv-field__label { font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); color: var(--ic-color-on-surface-variant); }
-.nv-field__hint { font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }
-.nv-field__error { margin: 0; font: var(--ic-type-body-sm); color: var(--ic-color-error); min-block-size: 1em; }
+.ic-field { display: flex; flex-direction: column; gap: var(--ic-space-1); }
+.ic-field__label { font: var(--ic-type-label-lg); letter-spacing: var(--ic-type-label-lg-tracking); color: var(--ic-color-on-surface-variant); }
+.ic-field__hint { font: var(--ic-type-body-sm); color: var(--ic-color-on-surface-variant); }
+.ic-field__error { margin: 0; font: var(--ic-type-body-sm); color: var(--ic-color-error); min-block-size: 1em; }
 
-.nv-input {
+.ic-input {
   box-sizing: border-box;
   min-block-size: var(--ic-field);
-  padding: 0 var(--nv-space-4);
+  padding: 0 var(--ic-space-4);
   border: 0;
   border-radius: var(--ic-shape-md);
   background: var(--ic-color-surface-container-highest);
@@ -18,49 +18,49 @@
   transition: background-color var(--ic-duration-quick) var(--ic-easing-effects),
               box-shadow var(--ic-duration-quick) var(--ic-easing-effects);
 }
-textarea.nv-input { padding-block: var(--nv-space-3); }
-.nv-input::placeholder { color: var(--ic-color-on-surface-variant); }
-.nv-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 6%, var(--ic-color-surface-container-highest)); }
-.nv-input:focus, .nv-input:focus-visible {
+textarea.ic-input { padding-block: var(--ic-space-3); }
+.ic-input::placeholder { color: var(--ic-color-on-surface-variant); }
+.ic-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 6%, var(--ic-color-surface-container-highest)); }
+.ic-input:focus, .ic-input:focus-visible {
   outline: none; box-shadow: inset 0 0 0 2px var(--ic-color-primary);
 }
-.nv-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-error); }
-.nv-input:disabled { opacity: 0.38; }
-.nv-input--sm { min-block-size: var(--ic-control-md); font: var(--ic-type-body-md); }
-.nv-input--lg { min-block-size: var(--ic-control-lg); }
-input[type="search"].nv-input { border-radius: var(--ic-shape-full); background: var(--ic-color-surface-container-high); }
-input[type="search"].nv-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, var(--ic-color-surface-container-high)); }
-.nv-input--color {
+.ic-input[aria-invalid="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-error); }
+.ic-input:disabled { opacity: 0.38; }
+.ic-input--sm { min-block-size: var(--ic-control-md); font: var(--ic-type-body-md); }
+.ic-input--lg { min-block-size: var(--ic-control-lg); }
+input[type="search"].ic-input { border-radius: var(--ic-shape-full); background: var(--ic-color-surface-container-high); }
+input[type="search"].ic-input:hover { background: color-mix(in srgb, var(--ic-color-on-surface) 8%, var(--ic-color-surface-container-high)); }
+.ic-input--color {
   inline-size: 48px; padding: 4px; border-radius: var(--ic-shape-md); cursor: pointer;
 }
-.nv-input--color::-webkit-color-swatch-wrapper { padding: 0; }
-.nv-input--color::-webkit-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
-.nv-input--color::-moz-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
+.ic-input--color::-webkit-color-swatch-wrapper { padding: 0; }
+.ic-input--color::-webkit-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
+.ic-input--color::-moz-color-swatch { border: 0; border-radius: var(--ic-shape-sm); }
 
-.nv-input-group { display: flex; align-items: center; position: relative; }
-.nv-input-group > .nv-input { flex: 1; }
-.nv-input-group__affix { position: absolute; inset-inline-end: var(--nv-space-4); color: var(--ic-color-on-surface-variant); }
-.nv-input-group__affix:first-child { inset-inline: var(--nv-space-4) auto; }
+.ic-input-group { display: flex; align-items: center; position: relative; }
+.ic-input-group > .ic-input { flex: 1; }
+.ic-input-group__affix { position: absolute; inset-inline-end: var(--ic-space-4); color: var(--ic-color-on-surface-variant); }
+.ic-input-group__affix:first-child { inset-inline: var(--ic-space-4) auto; }
 
-.nv-select { position: relative; display: block; }
-.nv-select > select.nv-input { appearance: none; inline-size: 100%; padding-inline-end: 40px; }
-.nv-select::after {
+.ic-select { position: relative; display: block; }
+.ic-select > select.ic-input { appearance: none; inline-size: 100%; padding-inline-end: 40px; }
+.ic-select::after {
   content: ""; position: absolute; inset-inline-end: 18px; inset-block-start: 50%;
   border: 5px solid transparent; border-block-start-color: var(--ic-color-on-surface-variant);
   translate: 0 -25%; pointer-events: none;
 }
 
 /* the picker: a field that opens a list, its arrow turning */
-.nv-picker {
+.ic-picker {
   display: flex; align-items: center; justify-content: space-between; text-align: start; cursor: pointer;
   padding-inline-end: 44px; position: relative;
 }
-.nv-picker::after {
+.ic-picker::after {
   content: ""; position: absolute; inset-inline-end: 18px; inset-block-start: 50%;
   border: 5px solid transparent; border-block-start-color: var(--ic-color-on-surface-variant);
   translate: 0 -25%;
   transition: rotate var(--ic-spring-fast-duration) var(--ic-spring-fast), translate var(--ic-spring-fast-duration) var(--ic-spring-fast);
 }
-.nv-picker[aria-expanded="true"]::after { rotate: 180deg; translate: 0 -75%; }
-.nv-picker[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-primary); border-end-start-radius: var(--ic-shape-xs); border-end-end-radius: var(--ic-shape-xs); }
-.nv-picker[data-empty] { color: var(--ic-color-on-surface-variant); }
+.ic-picker[aria-expanded="true"]::after { rotate: 180deg; translate: 0 -75%; }
+.ic-picker[aria-expanded="true"] { box-shadow: inset 0 0 0 2px var(--ic-color-primary); border-end-start-radius: var(--ic-shape-xs); border-end-end-radius: var(--ic-shape-xs); }
+.ic-picker[data-empty] { color: var(--ic-color-on-surface-variant); }

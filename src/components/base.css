@@ -45,24 +45,24 @@ h4, .ic-title-md { font: var(--ic-type-title-md); letter-spacing: var(--ic-type-
 .ic-label-md { font: var(--ic-type-label-md); letter-spacing: var(--ic-type-label-md-tracking); }
 .ic-label-sm { font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); font-stretch: var(--ic-type-label-sm-width); text-transform: uppercase; }
 
-.nv-text-secondary, .ic-text-secondary { color: var(--ic-color-on-surface-variant); }
-.nv-text-danger { color: var(--ic-color-error); }
-.nv-visually-hidden {
+.ic-text-secondary { color: var(--ic-color-on-surface-variant); }
+.ic-text-danger { color: var(--ic-color-error); }
+.ic-visually-hidden {
   position: absolute !important; inline-size: 1px; block-size: 1px; overflow: hidden;
   clip-path: inset(50%); white-space: nowrap;
 }
-.nv-stack { display: flex; flex-direction: column; gap: var(--nv-space-4); }
-.nv-stack--loose { gap: var(--nv-space-6); }
-.nv-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--nv-space-2); }
-.nv-divider { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--nv-space-2) 0; }
+.ic-stack { display: flex; flex-direction: column; gap: var(--ic-space-4); }
+.ic-stack--loose { gap: var(--ic-space-6); }
+.ic-cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ic-space-2); }
+.ic-divider { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--ic-space-2) 0; }
 
 /* ---- motion ----
    Things that appear grow in from a little smaller with a spring, settling into place: never
    slide in from the side. Lists come in one after another (icyus.js marks them; so does
    motion.js for [data-ic-arrive] lists). */
-.nv-reveal-group > [data-nv-reveal="pending"], [data-ic-arrive] > .ic-pending { opacity: 0; }
-.nv-reveal-group > [data-nv-reveal="shown"], [data-ic-arrive] > .ic-shown {
-  animation: ic-arrive var(--ic-spring-default-duration) var(--ic-spring-default) calc(var(--nv-reveal-index, var(--ic-index, 0)) * 35ms) backwards;
+.ic-reveal-group > [data-ic-reveal="pending"], [data-ic-arrive] > .ic-pending { opacity: 0; }
+.ic-reveal-group > [data-ic-reveal="shown"], [data-ic-arrive] > .ic-shown {
+  animation: ic-arrive var(--ic-spring-default-duration) var(--ic-spring-default) calc(var(--ic-reveal-index, var(--ic-index, 0)) * 35ms) backwards;
 }
 @keyframes ic-arrive { from { opacity: 0; scale: 0.94; } }
 
@@ -81,5 +81,5 @@ h4, .ic-title-md { font: var(--ic-type-title-md); letter-spacing: var(--ic-type-
 
 @media (prefers-reduced-motion: reduce) {
   .ic-wave { display: none; }
-  .nv-reveal-group > [data-nv-reveal="shown"], [data-ic-arrive] > .ic-shown { animation: none; }
+  .ic-reveal-group > [data-ic-reveal="shown"], [data-ic-arrive] > .ic-shown { animation: none; }
 }

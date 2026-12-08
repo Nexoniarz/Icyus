@@ -30,6 +30,14 @@
 - One `display` line per page at most. Headings are wide and bold; reading text isn't.
 - Use the `ic-` text style classes (or the `--ic-type-*` tokens), not your own sizes.
 
+## Messages
+
+- A toast is for news that can be missed: "Saved", "Moved to the bin". Offer Undo instead of
+  asking "are you sure?" when the action can be taken back.
+- A dialog is for things that must be answered before going on.
+- A tooltip is a short extra hint. Never put something people need only in a tooltip.
+- A skeleton holds the place of content that is loading; use a progress bar when you know how far along it is.
+
 ## Surfaces
 
 - Flat: tell boxes apart with the container colours and the thin rim. Shadows only for things

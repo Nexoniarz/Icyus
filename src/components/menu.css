@@ -1,46 +1,46 @@
-.nv-menu-trigger { anchor-name: var(--nv-anchor); }
-.nv-menu {
+.ic-menu-trigger { anchor-name: var(--ic-anchor); }
+.ic-menu {
   position: fixed; inset: auto; margin: 0;
-  position-anchor: var(--nv-anchor);
+  position-anchor: var(--ic-anchor);
   position-area: block-end span-inline-end;
   position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
-  margin-block-start: var(--nv-space-1);
+  margin-block-start: var(--ic-space-1);
   min-inline-size: 12rem; max-inline-size: min(20rem, calc(100vw - 32px));
   max-block-size: min(24rem, calc(100svh - 48px)); overflow-y: auto;
-  padding: var(--nv-space-1);
+  padding: var(--ic-space-1);
   border: 0; border-radius: var(--ic-shape-lg);
   background: var(--ic-color-surface-container);
   color: var(--ic-color-on-surface);
   box-shadow: var(--ic-elevation-2);
   transform-origin: top left;
 }
-.nv-menu:dir(rtl) { transform-origin: top right; }
+.ic-menu:dir(rtl) { transform-origin: top right; }
 /* A menu opens out of the corner nearest its button, with a spring; its rows follow just after. */
-.nv-menu:popover-open { animation: ic-menu-open var(--ic-spring-default-duration) var(--ic-spring-default); }
-.nv-menu:popover-open > * { animation: ic-menu-row var(--ic-spring-default-duration) var(--ic-easing-enter) 40ms backwards; }
+.ic-menu:popover-open { animation: ic-menu-open var(--ic-spring-default-duration) var(--ic-spring-default); }
+.ic-menu:popover-open > * { animation: ic-menu-row var(--ic-spring-default-duration) var(--ic-easing-enter) 40ms backwards; }
 @keyframes ic-menu-open { from { opacity: 0; scale: 0.85 0.6; } }
 @keyframes ic-menu-row { from { opacity: 0; translate: 0 -4px; } }
-@supports not (anchor-name: --ic-test) { .nv-menu { inset: 0; margin: auto; } }
-.nv-menu--listbox { min-inline-size: anchor-size(width); }
-.nv-menu__item {
+@supports not (anchor-name: --ic-test) { .ic-menu { inset: 0; margin: auto; } }
+.ic-menu--listbox { min-inline-size: anchor-size(width); }
+.ic-menu__item {
   position: relative; isolation: isolate;
-  display: flex; align-items: center; gap: var(--nv-space-3); inline-size: 100%;
-  min-block-size: 44px; box-sizing: border-box; padding: 0 var(--nv-space-3); overflow: hidden;
+  display: flex; align-items: center; gap: var(--ic-space-3); inline-size: 100%;
+  min-block-size: 44px; box-sizing: border-box; padding: 0 var(--ic-space-3); overflow: hidden;
   border: 0; border-radius: var(--ic-shape-md); background: none;
   color: var(--ic-color-on-surface); font: var(--ic-type-label-lg); text-align: start; cursor: pointer;
 }
-.nv-menu__item::before {
+.ic-menu__item::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: var(--ic-color-on-surface); opacity: 0;
 }
-.nv-menu__item:hover::before, .nv-menu__item:focus-visible::before { opacity: var(--ic-state-hover); }
-.nv-menu__item:focus-visible { outline: none; }
-.nv-menu__item[aria-selected="true"], .nv-menu__item[aria-checked="true"] {
+.ic-menu__item:hover::before, .ic-menu__item:focus-visible::before { opacity: var(--ic-state-hover); }
+.ic-menu__item:focus-visible { outline: none; }
+.ic-menu__item[aria-selected="true"], .ic-menu__item[aria-checked="true"] {
   background: var(--ic-color-secondary-container); color: var(--ic-color-on-secondary-container);
   border-start-end-radius: var(--ic-shape-drift);
 }
-.nv-menu__item--danger { color: var(--ic-color-error); }
-.nv-menu__separator { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--nv-space-1) var(--nv-space-3); }
-.nv-menu__label { padding: var(--nv-space-2) var(--nv-space-3); font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); text-transform: uppercase; color: var(--ic-color-on-surface-variant); }
-.nv-menu__shortcut { margin-inline-start: auto; color: var(--ic-color-on-surface-variant); }
-.nv-menu__search { margin-block-end: var(--nv-space-1); inline-size: 100%; }
+.ic-menu__item--danger { color: var(--ic-color-error); }
+.ic-menu__separator { border: 0; border-block-start: 1px solid var(--ic-color-outline-variant); margin: var(--ic-space-1) var(--ic-space-3); }
+.ic-menu__label { padding: var(--ic-space-2) var(--ic-space-3); font: var(--ic-type-label-sm); letter-spacing: var(--ic-type-label-sm-tracking); text-transform: uppercase; color: var(--ic-color-on-surface-variant); }
+.ic-menu__shortcut { margin-inline-start: auto; color: var(--ic-color-on-surface-variant); }
+.ic-menu__search { margin-block-end: var(--ic-space-1); inline-size: 100%; }

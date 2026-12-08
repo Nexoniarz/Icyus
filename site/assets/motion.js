@@ -8,7 +8,7 @@
 (() => {
   "use strict";
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  const PRESSABLE = ".nv-button, .nv-card--interactive, .nv-menu__item, .nv-nav__item, .nv-chip, [data-ic-ripple]";
+  const PRESSABLE = ".ic-button, .ic-card--interactive, .ic-menu__item, .ic-nav__item, .ic-chip, [data-ic-ripple]";
 
   document.addEventListener("pointerdown", (event) => {
     if (still.matches || event.button !== 0) return;

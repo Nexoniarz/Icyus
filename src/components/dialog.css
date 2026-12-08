@@ -1,22 +1,22 @@
-.nv-dialog {
+.ic-dialog {
   box-sizing: border-box; inline-size: min(35rem, calc(100vw - 48px)); max-block-size: calc(100svh - 48px);
   padding: 0; border: 0; border-radius: var(--ic-shape-xl);
   background: var(--ic-color-surface-container-high); color: var(--ic-color-on-surface);
   box-shadow: var(--ic-elevation-3);
 }
 /* A dialog grows in from a little smaller with a spring; its forward corner is sharp. */
-.nv-dialog { border-start-end-radius: var(--ic-shape-md); }
-.nv-dialog[open] { animation: ic-dialog-open var(--ic-spring-default-duration) var(--ic-spring-default); }
-.nv-dialog[open]::backdrop { animation: ic-fade var(--ic-duration-short) var(--ic-easing-effects); }
+.ic-dialog { border-start-end-radius: var(--ic-shape-md); }
+.ic-dialog[open] { animation: ic-dialog-open var(--ic-spring-default-duration) var(--ic-spring-default); }
+.ic-dialog[open]::backdrop { animation: ic-fade var(--ic-duration-short) var(--ic-easing-effects); }
 @keyframes ic-dialog-open { from { opacity: 0; scale: 0.88; } }
 @keyframes ic-fade { from { opacity: 0; } }
-.nv-dialog::backdrop { background: color-mix(in srgb, var(--ic-color-scrim) 40%, transparent); }
-.nv-dialog--compact { inline-size: min(24rem, calc(100vw - 48px)); }
-.nv-dialog--wide { inline-size: min(44rem, calc(100vw - 48px)); }
-.nv-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: var(--nv-space-4); padding: var(--nv-space-6) var(--nv-space-6) var(--nv-space-4); }
-.nv-dialog__title { margin: 0; font: var(--ic-type-headline-sm); letter-spacing: var(--ic-type-headline-sm-tracking); font-stretch: var(--ic-type-headline-sm-width); }
-.nv-dialog__description { color: var(--ic-color-on-surface-variant); font: var(--ic-type-body-md); }
-.nv-dialog__body { padding: 0 var(--nv-space-6); overflow-y: auto; }
-.nv-dialog__footer { display: flex; justify-content: flex-end; gap: var(--nv-space-2); padding: var(--nv-space-6); }
-.nv-dialog__footer .nv-button:not(.nv-button--primary):not(.nv-button--danger) { border-color: transparent; padding-inline: var(--nv-space-3); }
-.nv-dialog__close { margin-inline-end: calc(-1 * var(--nv-space-2)); }
+.ic-dialog::backdrop { background: color-mix(in srgb, var(--ic-color-scrim) 40%, transparent); }
+.ic-dialog--compact { inline-size: min(24rem, calc(100vw - 48px)); }
+.ic-dialog--wide { inline-size: min(44rem, calc(100vw - 48px)); }
+.ic-dialog__header { display: flex; align-items: center; justify-content: space-between; gap: var(--ic-space-4); padding: var(--ic-space-6) var(--ic-space-6) var(--ic-space-4); }
+.ic-dialog__title { margin: 0; font: var(--ic-type-headline-sm); letter-spacing: var(--ic-type-headline-sm-tracking); font-stretch: var(--ic-type-headline-sm-width); }
+.ic-dialog__description { color: var(--ic-color-on-surface-variant); font: var(--ic-type-body-md); }
+.ic-dialog__body { padding: 0 var(--ic-space-6); overflow-y: auto; }
+.ic-dialog__footer { display: flex; justify-content: flex-end; gap: var(--ic-space-2); padding: var(--ic-space-6); }
+.ic-dialog__footer .ic-button:not(.ic-button--primary):not(.ic-button--danger) { border-color: transparent; padding-inline: var(--ic-space-3); }
+.ic-dialog__close { margin-inline-end: calc(-1 * var(--ic-space-2)); }

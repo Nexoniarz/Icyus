@@ -2,16 +2,16 @@
    press and every corner tightens (shape morphing). The main button 'drifts' under the pointer:
    its forward corner sharpens, so it leans the way you read. */
 
-.nv-button {
+.ic-button {
   --_bg: transparent;
   --_fg: var(--ic-color-primary);
   --_layer: var(--_fg);
   position: relative;
   isolation: isolate;
-  display: inline-flex; align-items: center; justify-content: center; gap: var(--nv-space-2);
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--ic-space-2);
   box-sizing: border-box;
   min-block-size: var(--ic-control-md);
-  padding: 0 var(--nv-space-6);
+  padding: 0 var(--ic-space-6);
   border: 1px solid var(--ic-color-outline-variant);
   --_h: var(--ic-control-md);
   --_pill: calc(var(--_h) / 2); /* half the height: a real pill, not 999px, so presses animate smoothly */
@@ -26,60 +26,59 @@
               box-shadow var(--ic-duration-quick) var(--ic-easing-effects),
               background-color var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-button::before {
+.ic-button::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
   background: var(--_layer); opacity: 0;
   transition: opacity var(--ic-duration-quick) var(--ic-easing-effects);
 }
-.nv-button:hover::before { opacity: var(--ic-state-hover); }
-.nv-button:focus-visible::before { opacity: var(--ic-state-focus); }
-.nv-button:active::before { opacity: var(--ic-state-pressed); }
-.nv-button:active:not(:disabled) { border-radius: var(--ic-shape-press); }
-.nv-button:disabled, .nv-button[aria-disabled="true"] {
+.ic-button:hover::before { opacity: var(--ic-state-hover); }
+.ic-button:focus-visible::before { opacity: var(--ic-state-focus); }
+.ic-button:active::before { opacity: var(--ic-state-pressed); }
+.ic-button:active:not(:disabled) { border-radius: var(--ic-shape-press); }
+.ic-button:disabled, .ic-button[aria-disabled="true"] {
   cursor: default; opacity: 0.38; pointer-events: none;
 }
-.nv-button[aria-busy="true"] { cursor: progress; opacity: 0.7; }
+.ic-button[aria-busy="true"] { cursor: progress; opacity: 0.7; }
 
-.nv-button--primary {
+.ic-button--primary {
   --_bg: var(--ic-color-primary); --_fg: var(--ic-color-on-primary);
   border-color: transparent;
 }
-.nv-button--primary:hover { box-shadow: var(--ic-elevation-1); border-start-end-radius: var(--ic-shape-drift); }
-.nv-button--subtle {
+.ic-button--primary:hover { box-shadow: var(--ic-elevation-1); border-start-end-radius: var(--ic-shape-drift); }
+.ic-button--subtle {
   --_bg: var(--ic-color-secondary-container); --_fg: var(--ic-color-on-secondary-container);
   border-color: transparent;
 }
-.nv-button--ghost { border-color: transparent; padding-inline: var(--nv-space-3); }
-.nv-button--danger {
+.ic-button--ghost { border-color: transparent; padding-inline: var(--ic-space-3); }
+.ic-button--danger {
   --_bg: var(--ic-color-error); --_fg: var(--ic-color-on-error); border-color: transparent;
 }
-/* no glass in Icyus: the first Icyus's frosted button is a tonal one here */
-.nv-button--frosted, .nv-button--tonal {
+.ic-button--tonal {
   --_bg: var(--ic-color-primary-container); --_fg: var(--ic-color-on-primary-container); border-color: transparent;
 }
-.nv-button--float { box-shadow: var(--ic-elevation-3); }
-.nv-button--sm { --_h: var(--ic-control-sm); min-block-size: var(--_h); padding-inline: var(--nv-space-4); font: var(--ic-type-label-md); }
-.nv-button--lg { --_h: var(--ic-control-lg); min-block-size: var(--_h); padding-inline: var(--nv-space-8); font: var(--ic-type-title-md); }
-.nv-button--icon {
+.ic-button--float { box-shadow: var(--ic-elevation-3); }
+.ic-button--sm { --_h: var(--ic-control-sm); min-block-size: var(--_h); padding-inline: var(--ic-space-4); font: var(--ic-type-label-md); }
+.ic-button--lg { --_h: var(--ic-control-lg); min-block-size: var(--_h); padding-inline: var(--ic-space-8); font: var(--ic-type-title-md); }
+.ic-button--icon {
   --_fg: var(--ic-color-on-surface-variant);
   inline-size: var(--ic-control-md); padding: 0; border-color: transparent;
 }
-.nv-button--icon.nv-button--sm { inline-size: var(--ic-control-sm); }
-.nv-button--pill { border-radius: var(--_pill); }
-.nv-button--block { display: flex; inline-size: 100%; }
-.nv-button__icon { inline-size: 18px; block-size: 18px; flex: none; }
-.nv-button--icon .nv-button__icon { inline-size: 24px; block-size: 24px; }
+.ic-button--icon.ic-button--sm { inline-size: var(--ic-control-sm); }
+.ic-button--pill { border-radius: var(--_pill); }
+.ic-button--block { display: flex; inline-size: 100%; }
+.ic-button__icon { inline-size: 18px; block-size: 18px; flex: none; }
+.ic-button--icon .ic-button__icon { inline-size: 24px; block-size: 24px; }
 
 /* A connected button group: one row, the outer corners round; the chosen one filled, round,
    and drifted. */
-.nv-button-group { display: inline-flex; gap: 2px; }
-.nv-button-group > .nv-button {
+.ic-button-group { display: inline-flex; gap: 2px; }
+.ic-button-group > .ic-button {
   --_bg: var(--ic-color-surface-container-highest); --_fg: var(--ic-color-on-surface-variant);
-  border-color: transparent; border-radius: var(--ic-shape-sm); padding-inline: var(--nv-space-4);
+  border-color: transparent; border-radius: var(--ic-shape-sm); padding-inline: var(--ic-space-4);
 }
-.nv-button-group > .nv-button:first-child { border-start-start-radius: var(--_pill); border-end-start-radius: var(--_pill); }
-.nv-button-group > .nv-button:last-child { border-start-end-radius: var(--_pill); border-end-end-radius: var(--_pill); }
-.nv-button-group > .nv-button[aria-pressed="true"] {
+.ic-button-group > .ic-button:first-child { border-start-start-radius: var(--_pill); border-end-start-radius: var(--_pill); }
+.ic-button-group > .ic-button:last-child { border-start-end-radius: var(--_pill); border-end-end-radius: var(--_pill); }
+.ic-button-group > .ic-button[aria-pressed="true"] {
   --_bg: var(--ic-color-primary); --_fg: var(--ic-color-on-primary);
   border-radius: var(--_pill); border-start-end-radius: var(--ic-shape-drift);
 }

@@ -3,6 +3,38 @@
 All notable changes to Icyus. Versions follow semantic versioning: the first number goes up when a
 change could break your work, the second for new things, the third for fixes.
 
+## 3.0.0
+
+Everything is named `ic` now, and the pieces that had no look got one.
+
+Breaking:
+
+- Every `nv-` name is now `ic-`: classes, `data-ic-` settings, `ic:` events and the `ic` object.
+  The old names no longer work.
+- `--nv-` alias variables are gone: use the tokens (`--ic-space-4`, `--ic-color-primary`, ...).
+- Removed the leftovers of the first Icyus: `ic.transition`, `ic.liftLabels`, `ic.setLighting` and the
+  frosted and glass class names.
+
+New:
+
+- Toasts: `ic.toast("Saved")`, with an optional Undo-style button.
+- Styles for the calendar, time picker, tooltip, scroller and spotlight card: the script ran them, but they had no look.
+- Skeletons (loading placeholders) and stats (big numbers).
+- Arrow keys, Home and End move through menus.
+
+Fixed:
+
+- Searching in a list now hides the rows that don't match, and `hidden` works on buttons, chips and cards.
+- Switches, sliders and scrollers work in right-to-left pages.
+- The endless progress bar moves in Firefox.
+- Disabled switches, checkboxes, radios, sliders and menu rows look disabled.
+- Calendar: Page Up and Page Down no longer skip a month; the keyboard can't get stuck outside the allowed dates.
+- Time picker: changing the format with the keyboard keeps focus.
+- Things revealed on scroll are tidied up afterwards, and a single `ic-reveal` now animates.
+- Calling `ic.wire()` again no longer makes buttons act twice.
+- OLED black is in `icyus.lua` and the token file too.
+- `build.py check` writes nothing; releasing 2.0.0 is no longer satisfied by a 2.0.0-alpha section.
+
 ## 2.0.0
 
 Icyus 2: a new design system. It looks and moves like Material 3 Expressive, but it is its own
